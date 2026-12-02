@@ -1328,18 +1328,18 @@ I'm bad at it, but I like it - у меня плохо получается, но
 several times - несколько раз - 🔁
 I fell several times - я упал несколько раз - 🤕
 over the last few years - за последние несколько лет - 📅
-I have been there several times over the last few years - я был там несколько раз за последние несколько лет - 📅
+I have been there several times over the last few years - я был там несколько раз за последние годы - 📅
 
 // --- 2. С кем и один ---
 a group - группа, компания - 👥
 a team - команда - 🏒
 a party - вечеринка - 🎉
-We went with a big group of friends - мы пошли большой компанией друзей - 👥
+We went with a big group of friends - мы ходили туда большой компанией друзей - 👥
 by myself - сам, в одиночку - 🙋
-alone - один, без никого - 🚶
+alone - один, в одиночестве - 🚶
 lonely - одинокий, когда грустно одному - 😔
 alone / lonely - один / одинокий (не перепутай!) - ⚠️
-I went there by myself - я пошёл туда один - 🙋
+I went there by myself - я ходил туда один - 🙋
 I like to be alone sometimes - иногда мне нравится побыть одному - 🎧
 He felt lonely in a new city - ему было одиноко в новом городе - 😔
 
@@ -1347,7 +1347,7 @@ He felt lonely in a new city - ему было одиноко в новом го
 a movie - фильм - 🎬
 a scary movie - страшный фильм - 😱
 the scariest - самый страшный - 😱
-It's the scariest movie I've ever seen - это самый страшный фильм, который я видел - 🎬
+It's the scariest movie I've ever seen - это самый страшный фильм, который я видел в жизни - 🎬
 a villain - злодей - 🦹
 a clown - клоун - 🤡
 a jumpscare - скример, резкий пугающий момент - 😱
