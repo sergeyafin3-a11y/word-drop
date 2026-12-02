@@ -1315,6 +1315,70 @@ the main thing - самое главное - 📌
 That's the thing - вот в этом и дело - 📌
 The main thing is to keep talking - самое главное, не переставать говорить - 📌
 
+# NEW WORDS | Lesson 1 Dec | 1 Dec
+
+// --- 1. На катке ---
+ice skating - катание на коньках - ⛸️
+an ice rink - каток - 🧊
+to go ice skating - пойти кататься на коньках - ⛸️
+to be good at ice skating - хорошо кататься на коньках - 👍
+to be bad at ice skating - плохо кататься на коньках - 👎
+I'm good at ice skating - я хорошо катаюсь на коньках - ⛸️
+I'm bad at it, but I like it - у меня плохо получается, но мне нравится - 😅
+several times - несколько раз - 🔁
+I fell several times - я упал несколько раз - 🤕
+over the last few years - за последние несколько лет - 📅
+I have been there several times over the last few years - я был там несколько раз за последние годы - 📅
+
+// --- 2. С кем и один ---
+a group - группа, компания - 👥
+a team - команда - 🏒
+a party - вечеринка - 🎉
+We went with a big group of friends - мы ходили туда большой компанией друзей - 👥
+by myself - сам, в одиночку - 🙋
+alone - один, в одиночестве - 🚶
+lonely - одинокий, когда грустно одному - 😔
+alone / lonely - один / одинокий (не перепутай!) - ⚠️
+I went there by myself - я ходил туда один - 🙋
+I like to be alone sometimes - иногда мне нравится побыть одному - 🎧
+He felt lonely in a new city - ему было одиноко в новом городе - 😔
+
+// --- 3. Фильмы ужасов ---
+a movie - фильм - 🎬
+a scary movie - страшный фильм - 😱
+the scariest - самый страшный - 😱
+It's the scariest movie I've ever seen - это самый страшный фильм, который я видел в жизни - 🎬
+a villain - злодей - 🦹
+a clown - клоун - 🤡
+a jumpscare - скример, резкий пугающий момент - 😱
+There are too many jumpscares in this movie - в этом фильме слишком много скримеров - 😱
+to appear - появляться - 👻
+on the screen - на экране - 📺
+The clown appears on the screen - на экране появляется клоун - 🤡
+banned - запрещённый - 🚫
+This movie was banned in some countries - этот фильм запретили в некоторых странах - 🚫
+a hint - подсказка, намёк - 💡
+Give me a hint! - дай подсказку! - 💡
+nostalgia - ностальгия - 📼
+This song is pure nostalgia - эта песня — чистая ностальгия - 📼
+the same - тот же самый, такой же - 🟰
+We watched the same movie - мы смотрели один и тот же фильм - 🟰
+
+// --- 4. Разное ---
+to try - пробовать, пытаться - 🎯
+Try again! - попробуй ещё раз! - 🔁
+I tried to skate, but I fell - я пытался кататься, но упал - ⛸️
+last - последний - 🔚
+the last time - в последний раз - 🔚
+to last - длиться - ⏳
+The movie lasts two hours - фильм длится два часа - ⏳
+a letter - письмо; буква - ✉️
+a mood - настроение - 🌤️
+I'm in a good mood today - у меня сегодня хорошее настроение - 😊
+10/10 - читается ten out of ten, десять из десяти - 💯
+a saint - святой - 😇
+He is not a saint - он не святой - 😇
+
 # TOPIC | Travel · Hotel & City | 🏨 | 🏨🗺️🚏
 = frames
 At the hotel I
