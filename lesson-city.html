@@ -272,6 +272,8 @@ p{margin:0 0 12px}
 .qzn{font-family:var(--hero);font-size:30px;color:var(--accent);line-height:1}
 .qzhint{font-size:13px;font-weight:800;background:var(--accent-soft);border-radius:999px;padding:5px 10px}
 .qzq{font-weight:700;font-size:17.5px;line-height:1.4}
+.qzphrase{margin-top:11px;background:#FBF0D8;border-radius:12px;padding:8px 11px;font-size:15px;font-weight:600}
+.qzphrase b{color:var(--accent)}
 .qztell{margin-top:11px;font-weight:700;font-size:15px;color:var(--muted)}
 .qzround{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:26px;
   letter-spacing:.01em;color:var(--accent);margin:26px 0 10px}
@@ -2207,7 +2209,7 @@ function initSome(){
 }
 
 /* ---------- квиз по сериалу ----------
-   [подсказка, вопрос, [ВЕРНЫЙ ответ первым, …], что рассказать, картинка]
+   [подсказка, вопрос, [ВЕРНЫЙ ответ первым, …], что рассказать, картинка, [новая фраза, перевод]]
    строка из одного элемента — заголовок раунда; варианты перемешиваются */
 var QUIZ = [
   ['The four friends'],
@@ -2237,17 +2239,35 @@ var QUIZ = [
   ['🎬 Movie 1', 'In the end, Carrie and Big get married at…', ['City Hall', 'the library', 'a beach'], '', 'quiz-cityhall.jpg'],
   ['🎬 Movie 2', 'The four friends travel to…', ['Abu Dhabi', 'Mexico', 'Rome'], '', 'quiz-abudhabi.jpg'],
   ['🎬 Movie 2', 'At a market there, Carrie meets…', ['Aidan', 'Big', 'Steve'], 'Should she tell Big? Give advice.'],
+  ['Back to the series'],
+  ['📺 Season 1', 'Where do the four friends usually meet to talk?', ['at brunch', 'at the gym', 'at work'], '🎙 Voice message to a friend: invite them to brunch on Sunday.', '', ['Let’s catch up!', 'давай поболтаем, расскажем новости']],
+  ['📝 Present Continuous', 'Look! Carrie ___ her column at the window.', ['is writing', 'writes', 'wrote'], 'What are you doing right now? Three sentences.', '', ['at the moment', 'в данный момент']],
+  ['📺 Seasons 1–3', 'Charlotte’s big dream is…', ['to get married', 'to be a lawyer', 'to live in Paris'], 'Your dream: three sentences.', '', ['My dream is to…', 'моя мечта — …']],
+  ['📺 Season 3', 'Charlotte marries Trey. Trey is…', ['a doctor', 'a lawyer', 'a teacher'], 'Charlotte’s perfect husband: what is he like? Five words.', '', ['to get married', 'пожениться']],
+  ['📺 Season 4', 'Aidan gives Carrie a ring. Where does she wear it?', ['on a necklace', 'on her finger', 'in her bag'], 'Why? Give Aidan advice: You should…', '', ['I’m not ready', 'я не готова']],
+  ['📝 Past Simple', 'Carrie’s laptop broke. She ___ a copy of her work.', ['didn’t have', 'doesn’t have', 'didn’t had'], 'Have you ever lost something important? Tell the story.', '', ['to back up', 'сохранить копию']],
+  ['📺 Season 4', 'Carrie has no money to buy her apartment. She spent it all on…', ['shoes', 'travel', 'a car'], 'What do you spend your money on? And what never?', 'quiz-shoes.jpg', ['to spend money on', 'тратить деньги на']],
+  ['📺 Season 4', 'Who helps Carrie with the money?', ['Charlotte', 'Samantha', 'Big'], 'Be Carrie: say thank you to her in three sentences.', '', ['I owe you one', 'я твоя должница']],
+  ['📝 The most…', 'Samantha is the ___ of the four.', ['loudest', 'louder', 'most loud'], 'The funniest, the kindest, the most confident: who is who?', '', ['the loudest', 'самая громкая']],
+  ['📺 Season 5', 'Carrie’s columns become…', ['a book', 'a film', 'a song'], 'Your own book: what will it be about? Think of a title.', '', ['to publish a book', 'издать книгу']],
+  ['📺 Seasons 5–6', 'Harry, Charlotte’s husband, is…', ['bald', 'blonde', 'very tall'], 'Describe Harry: appearance and character.', '', ['bald', 'лысый']],
+  ['📺 Season 6', 'Aleksandr, the man Carrie goes to Paris with, is…', ['an artist', 'a chef', 'a lawyer'], 'Would you move to another country? Where and why?', '', ['an exhibition', 'выставка']],
+  ['More from the movies'],
+  ['🎬 Movie 1', 'On New Year’s Eve, Carrie goes to see…', ['Miranda', 'Big', 'Samantha'], 'Who is always there for you? Tell a story.', '', ['to be there for somebody', 'быть рядом, поддержать']],
+  ['🎬 Movie 1', 'Miranda and Steve make up. Where do they meet?', ['on Brooklyn Bridge', 'in Paris', 'at a party'], 'Is it easy for you to forgive? Why?', 'quiz-brooklyn.jpg', ['to forgive', 'прощать']],
+  ['🎬 Movie 1', 'Big news from Charlotte: she is…', ['pregnant', 'moving to Paris', 'getting a dog'], 'Tell the news like a friend. Start: Guess what!', '', ['Guess what!', 'представляешь!']],
+  ['🎬 Movie 2', 'In Abu Dhabi, the four friends…', ['sing karaoke', 'go skiing', 'play football'], 'Your karaoke song? Why this one?', '', ['to sing karaoke', 'петь караоке']],
   ['And Just Like That'],
-  ['✨ Season 1 · Episode 1', 'What happens to Big?', ['He dies', 'He leaves Carrie', 'He moves to Paris'], 'How does Carrie feel? Use -ed words.'],
+  ['✨ Season 1 · Episode 1', 'What happens to Big?', ['He dies', 'He leaves Carrie', 'He moves to Paris'], 'How does Carrie feel? Use -ed words.', '', ['to miss somebody', 'скучать по кому-то']],
   ['📝 -ing or -ed', 'The first episode was really…', ['shocking', 'shocked']],
-  ['✨ Season 1', 'Samantha lives in…', ['London', 'Los Angeles', 'Paris'], 'Why don’t Carrie and Samantha talk now?', 'quiz-london.jpg'],
+  ['✨ Season 1', 'Samantha lives in…', ['London', 'Los Angeles', 'Paris'], 'Why don’t Carrie and Samantha talk now?', 'quiz-london.jpg', ['to fall out', 'поссориться и перестать общаться']],
   ['📝 some · any · no', 'Samantha didn’t come, but she sent ___: flowers.', ['something', 'anything', 'nothing']],
-  ['✨ Season 1', 'Carrie starts…', ['a podcast', 'a TV show', 'a shop']],
+  ['✨ Season 1', 'Carrie starts…', ['a podcast', 'a TV show', 'a shop'], 'Your own podcast: what is it about?', '', ['to host a podcast', 'вести подкаст']],
   ['✨ Season 1', 'Miranda goes back to…', ['university', 'a hospital', 'a gym']],
   ['✨ Season 1', 'Lily, Charlotte’s daughter, plays…', ['the piano', 'football', 'the guitar']],
   ['✨ Season 1', 'Stanford moves to…', ['Tokyo', 'London', 'Los Angeles'], '', 'quiz-tokyo.jpg'],
   ['✨ Season 1 · last episode', 'Carrie says goodbye to Big in…', ['Paris', 'London', 'New York'], '', 'quiz-paris.jpg'],
-  ['✨ Season 2', 'Who comes back into Carrie’s life?', ['Aidan', 'Big', 'Steve'], 'A second chance: yes or no? Why?']
+  ['✨ Season 2', 'Who comes back into Carrie’s life?', ['Aidan', 'Big', 'Steve'], 'A second chance: yes or no? Why?', '', ['a second chance', 'второй шанс']]
 ];
 var qzRight = 0, qzTotal = 0;
 function qzShuffle(a){
@@ -2283,7 +2303,8 @@ function buildQuiz(){
       '<span class="qzhint">' + q[0] + '</span></div>' +
       '<div class="qzq">' + q[1] + '</div>' +
       '<div class="sopts">' + opts + '</div>' +
-      (q[3] ? '<div class="qztell">🗣 ' + q[3] + '</div>' : '') +
+      (q[5] ? '<div class="qzphrase">💬 <b>' + q[5][0] + '</b> — ' + q[5][1] + '</div>' : '') +
+      (q[3] ? '<div class="qztell">' + (/^🎙/.test(q[3]) ? '' : '🗣 ') + q[3] + '</div>' : '') +
       '</div></div>';
   });
   if (open) h += '</div>';
