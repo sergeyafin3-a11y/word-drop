@@ -274,6 +274,7 @@ p{margin:0 0 12px}
 .qzq{font-weight:700;font-size:17.5px;line-height:1.4}
 .qzphrase{margin-top:11px;background:#FBF0D8;border-radius:12px;padding:8px 11px;font-size:15px;font-weight:600}
 .qzphrase b{color:var(--accent)}
+.qz:not(.done) .qzphrase{display:none}   /* фраза открывается после ответа, иначе она подсказка */
 .qztell{margin-top:11px;font-weight:700;font-size:15px;color:var(--muted)}
 .qzround{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:26px;
   letter-spacing:.01em;color:var(--accent);margin:26px 0 10px}
@@ -2240,14 +2241,14 @@ var QUIZ = [
   ['🎬 Movie 2', 'The four friends travel to…', ['Abu Dhabi', 'Mexico', 'Rome'], '', 'quiz-abudhabi.jpg'],
   ['🎬 Movie 2', 'At a market there, Carrie meets…', ['Aidan', 'Big', 'Steve'], 'Should she tell Big? Give advice.'],
   ['Back to the series'],
-  ['📺 Season 1', 'Where do the four friends usually meet to talk?', ['at brunch', 'at the gym', 'at work'], '🎙 Voice message to a friend: invite them to brunch on Sunday.', '', ['Let’s catch up!', 'давай поболтаем, расскажем новости']],
+  ['📺 Season 1', 'Where do the four friends usually meet to talk?', ['at brunch', 'at the gym', 'at work'], '🎙 Voice message to a friend: invite them to meet on Sunday.', '', ['Let’s catch up!', 'давай встретимся и поболтаем']],
   ['📝 Present Continuous', 'Look! Carrie ___ her column at the window.', ['is writing', 'writes', 'wrote'], 'What are you doing right now? Three sentences.', '', ['at the moment', 'в данный момент']],
   ['📺 Seasons 1–3', 'Charlotte’s big dream is…', ['to get married', 'to be a lawyer', 'to live in Paris'], 'Your dream: three sentences.', '', ['My dream is to…', 'моя мечта — …']],
   ['📺 Season 3', 'Charlotte marries Trey. Trey is…', ['a doctor', 'a lawyer', 'a teacher'], 'Charlotte’s perfect husband: what is he like? Five words.', '', ['to get married', 'пожениться']],
   ['📺 Season 4', 'Aidan gives Carrie a ring. Where does she wear it?', ['on a necklace', 'on her finger', 'in her bag'], 'Why? Give Aidan advice: You should…', '', ['I’m not ready', 'я не готова']],
-  ['📝 Past Simple', 'Carrie’s laptop broke. She ___ a copy of her work.', ['didn’t have', 'doesn’t have', 'didn’t had'], 'Have you ever lost something important? Tell the story.', '', ['to back up', 'сохранить копию']],
-  ['📺 Season 4', 'Carrie has no money to buy her apartment. She spent it all on…', ['shoes', 'travel', 'a car'], 'What do you spend your money on? And what never?', 'quiz-shoes.jpg', ['to spend money on', 'тратить деньги на']],
-  ['📺 Season 4', 'Who helps Carrie with the money?', ['Charlotte', 'Samantha', 'Big'], 'Be Carrie: say thank you to her in three sentences.', '', ['I owe you one', 'я твоя должница']],
+  ['📝 Past Simple', 'Carrie’s laptop broke. She ___ a copy of her work.', ['didn’t have', 'don’t have', 'didn’t had'], 'Have you ever lost something important? Tell the story.', '', ['to back up', 'сделать резервную копию']],
+  ['📺 Season 4', 'Carrie has no money to buy her apartment. She spent it all on…', ['shoes', 'travel', 'a car'], 'What do you spend your money on? And what never?', '', ['to spend money on', 'тратить деньги на']],
+  ['📺 Season 4', 'Who gives Carrie her ring to help with the money?', ['Charlotte', 'Samantha', 'Miranda'], 'Be Carrie: say thank you to her in three sentences.', '', ['I owe you one', 'я твоя должница']],
   ['📝 The most…', 'Samantha is the ___ of the four.', ['loudest', 'louder', 'most loud'], 'The funniest, the kindest, the most confident: who is who?', '', ['the loudest', 'самая громкая']],
   ['📺 Season 5', 'Carrie’s columns become…', ['a book', 'a film', 'a song'], 'Your own book: what will it be about? Think of a title.', '', ['to publish a book', 'издать книгу']],
   ['📺 Seasons 5–6', 'Harry, Charlotte’s husband, is…', ['bald', 'blonde', 'very tall'], 'Describe Harry: appearance and character.', '', ['bald', 'лысый']],
@@ -2262,7 +2263,7 @@ var QUIZ = [
   ['📝 -ing or -ed', 'The first episode was really…', ['shocking', 'shocked']],
   ['✨ Season 1', 'Samantha lives in…', ['London', 'Los Angeles', 'Paris'], 'Why don’t Carrie and Samantha talk now?', 'quiz-london.jpg', ['to fall out', 'поссориться и перестать общаться']],
   ['📝 some · any · no', 'Samantha didn’t come, but she sent ___: flowers.', ['something', 'anything', 'nothing']],
-  ['✨ Season 1', 'Carrie starts…', ['a podcast', 'a TV show', 'a shop'], 'Your own podcast: what is it about?', '', ['to host a podcast', 'вести подкаст']],
+  ['✨ Season 1', 'Carrie’s new job: she talks on…', ['a podcast', 'a TV show', 'the radio'], 'Your own podcast: what is it about?', '', ['to be on a podcast', 'участвовать в подкасте']],
   ['✨ Season 1', 'Miranda goes back to…', ['university', 'a hospital', 'a gym']],
   ['✨ Season 1', 'Lily, Charlotte’s daughter, plays…', ['the piano', 'football', 'the guitar']],
   ['✨ Season 1', 'Stanford moves to…', ['Tokyo', 'London', 'Los Angeles'], '', 'quiz-tokyo.jpg'],
