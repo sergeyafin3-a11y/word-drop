@@ -19,6 +19,14 @@
 
 window.LESSONS = [
   {
+    id: 'skins',
+    title: 'Skins',
+    sub: 'Lesson 1 · Hanging Out',
+    emoji: '🎸',
+    file: 'lesson-skins.html',
+    date: '8 Dec'
+  },
+  {
     id: 'city',
     title: 'And Just Like That',
     sub: 'Speaking course · A1–A2 · 3 lessons + homework + final test + grammar',
