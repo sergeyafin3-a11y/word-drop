@@ -1665,7 +1665,7 @@ Who always supports you, whatever happens?
 
 = words
 to celebrate New Year's Eve - встречать Новый год, отмечать 31 декабря - 🌃
-to count down to midnight - считать секунды до полуночи - 🕛
+to count down to midnight - вести обратный отсчёт до полуночи - 🕛
 to make a wish - загадать желание - 🌠
 to watch the fireworks - смотреть салют - 🎆
 to light a sparkler - зажечь бенгальский огонь - ✨
@@ -1676,7 +1676,7 @@ to put up string lights - повесить гирлянду - 💡
 to wrap a present - упаковать подарок - 🎀
 to unwrap a present - распаковать подарок - 🎁
 to play Secret Santa - играть в тайного Санту - 🎅
-to have a holiday dinner - устроить праздничный ужин - 🍽️
+to have a holiday dinner - сесть за праздничный ужин - 🍽️
 to set the table - накрыть на стол - 🍴
 to make Olivier salad - делать оливье - 🥗
 to peel tangerines - чистить мандарины - 🍊
@@ -1687,7 +1687,7 @@ to go to the ice rink - пойти на каток - ⛸️
 to have a snowball fight - играть в снежки - ❄️
 to build a snowman - слепить снеговика - ⛄
 to take holiday photos - делать праздничные фото - 📸
-to wear a holiday sweater - надеть новогодний свитер - 🧶
+to wear a holiday sweater - носить новогодний свитер - 🧶
 to have a cozy night at home - провести уютный вечер дома - 🛋️
 to watch a holiday movie - смотреть новогодний фильм - 🎬
 to sleep in - отоспаться, поспать подольше - 😴
