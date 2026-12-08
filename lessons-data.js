@@ -19,6 +19,14 @@
 
 window.LESSONS = [
   {
+    id: 'newyear',
+    title: 'Happy New Year',
+    sub: 'Holiday lesson · bingo, reading, video',
+    emoji: '🎄',
+    file: 'lesson-newyear.html',
+    date: '8 Dec'
+  },
+  {
     id: 'skins',
     title: 'Skins',
     sub: 'Lesson 1 · Hanging Out',

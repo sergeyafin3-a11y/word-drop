@@ -1727,4 +1727,64 @@ Have you ever bailed on a friend?
 Is it OK to cancel plans at the last minute?
 Where do you and your friends usually meet?
 Are you usually on time or running late?
+# TOPIC | New Year | 🎄 | 🎄🎆🎁
+
+= words
+New Year's Eve - 31 декабря, канун Нового года - 🕛
+at midnight - в полночь - 🕛
+the countdown - обратный отсчёт - ⏱️
+fireworks - салют, фейерверк - 🎆
+a sparkler - бенгальский огонь - ✨
+to make a wish - загадать желание - 🌠
+to stay up late - не ложиться допоздна - 🌙
+to decorate the tree - наряжать ёлку - 🎄
+ornaments - ёлочные игрушки - 🔴
+string lights - гирлянда - 💡
+to wrap a present - упаковать подарок - 🎁
+to unwrap a present - распаковать подарок - 🎁
+Secret Santa - тайный Санта - 🎅
+a holiday dinner - праздничный ужин - 🍽️
+to set the table - накрыть на стол - 🍴
+tangerines - мандарины - 🍊
+hot chocolate - горячий шоколад - ☕
+leftovers - остатки еды на следующий день - 🥡
+to go sledding - кататься на санках - 🛷
+a snowball fight - игра в снежки - ❄️
+to build a snowman - слепить снеговика - ⛄
+to sleep in - отоспаться, поспать подольше - 😴
+cozy - уютный - 🧣
+festive - праздничный - 🎉
+a resolution - обещание себе на новый год - 📝
+a tradition - традиция - 🏮
+to celebrate - праздновать - 🥳
+to count down - считать обратно - ⏱️
+to hug - обниматься - 🤗
+to cheer - радостно кричать - 📣
+grapes - виноград - 🍇
+good luck - удача - 🍀
+a temple - храм - ⛩️
+waves - волны - 🌊
+
+= phrases
+Happy New Year! - с Новым годом! - 🎆
+Happy holidays! - с праздниками! - 🎄
+Same to you! - и тебя тоже! - 🙌
+What are you doing for New Year's? - что делаешь на Новый год? - 📅
+I can't wait! - жду не дождусь! - 🤩
+My New Year's resolution is to get up earlier - я обещаю себе в новом году вставать раньше - 📝
+We always decorate the tree on the 30th - мы всегда наряжаем ёлку тридцатого - 🎄
+This year we're going to my grandma's - в этом году мы едем к бабушке - 🏡
+I'll help you! - я помогу! - 🤝
+I won't eat chips every day - я не буду есть чипсы каждый день - 🙅
+When the clock strikes twelve, everybody makes a wish - когда часы бьют двенадцать, все загадывают желание - 🌠
+It's supposed to bring good luck - считается, что это приносит удачу - 🍀
+
+= questions
+What are you doing for New Year's?
+How does your family celebrate?
+What is the best present you ever got?
+Do you stay up until midnight?
+What is your New Year's resolution?
+Which New Year tradition from another country would you like to try?
+What do you usually eat on New Year's Eve?
 `;

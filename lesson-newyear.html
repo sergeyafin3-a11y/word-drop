@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;900&family=Karla:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<style>
+:root{
+  --ink:#171320; --muted:#6B6379; --line:#E7DFEC; --white:#fff; --paper:#F7F3F9;
+  --accent:#D6246E; --accent-soft:#FCE4EF;
+  --grad:linear-gradient(140deg,#2A0F33 0%,#6B1B4E 45%,#D6246E 100%);
+  --display:'Archivo','Helvetica Neue',system-ui,sans-serif;
+  --hero:'Anton','Archivo',system-ui,sans-serif;
+  --body:'Karla','Helvetica Neue',system-ui,sans-serif;
+}
+/* у каждой главы свой цвет — урок листается как журнал */
+.t1{--accent:#D6246E;--accent-soft:#FCE4EF;--grad:linear-gradient(140deg,#2A0F33,#6B1B4E 45%,#D6246E)}
+.t2{--accent:#2456C6;--accent-soft:#E2EAFB;--grad:linear-gradient(140deg,#0E1B3F,#23408F 45%,#2F7BE0)}
+.t3{--accent:#DC5A26;--accent-soft:#FCE8DE;--grad:linear-gradient(140deg,#3A1408,#8C3413 45%,#E2742F)}
+.t4{--accent:#7A34C8;--accent-soft:#EEE3FB;--grad:linear-gradient(140deg,#230C3D,#5A1F94 45%,#9A4FE0)}
+.t5{--accent:#0F7355;--accent-soft:#DAF0E7;--grad:linear-gradient(140deg,#06251C,#0E5E46 45%,#1E9B72)}
+.t6{--accent:#B3123C;--accent-soft:#FCE1E8;--grad:linear-gradient(140deg,#2E0310,#7C0A28 45%,#D1274F)}
+.t8{--accent:#B7791F;--accent-soft:#FBF0D8;--grad:linear-gradient(140deg,#2E1A02,#7A4B08 45%,#D99A1E)}
+.t7{--accent:#0E6E82;--accent-soft:#DDF1F6;--grad:linear-gradient(140deg,#03222A,#0A5263 45%,#1498B4)}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.05}
+h1{font-family:var(--hero);font-size:clamp(40px,9.5vw,78px);font-weight:400;
+  text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+h2{font-family:var(--display);font-size:clamp(25px,5.2vw,37px);font-weight:900;
+  letter-spacing:-.02em;color:var(--accent)}
+h3{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.01em;margin:22px 0 10px}
+h4{font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.wrap{max-width:1080px;margin:0 auto;padding:14px}
+
+.topnav{position:sticky;top:0;z-index:20;background:rgba(247,243,249,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:0 -14px 14px;padding:10px 14px}
+.navrow{max-width:1080px;margin:auto;display:flex;gap:8px;overflow:auto;scrollbar-width:none}
+.navrow::-webkit-scrollbar{display:none}
+.navbtn{white-space:nowrap;border:1px solid var(--line);background:var(--white);color:var(--ink);
+  padding:10px 16px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;
+  font-family:var(--body);transition:transform .12s ease}
+.navbtn:hover{transform:translateY(-1px)}
+.navbtn.active{color:#fff;border-color:transparent}
+
+.hero{position:relative;border-radius:28px;overflow:hidden;padding:44px 26px 34px;color:#fff;
+  background:linear-gradient(140deg, rgba(26,6,34,.94) 0%, rgba(107,27,78,.82) 45%, rgba(214,36,110,.62) 100%),
+    url('city-four.jpg') center/cover no-repeat}
+.hero .kicker{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:#FFD0E4}
+.hero h1{margin:12px 0 16px;color:#fff}
+.hero p{max-width:34ch;color:#FCE7F2;font-size:18px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero .chips span{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.34);
+  border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700}
+.hero .glow{position:absolute;right:-60px;bottom:-70px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,#FFB6D5 0%,transparent 65%);opacity:.5}
+
+.poster{margin:18px auto;max-width:470px}
+.poster img{width:100%;display:block;aspect-ratio:736/946;border-radius:20px;border:1px solid var(--line)}
+.poster .pcap{margin-top:12px;font-family:var(--display);font-weight:700;font-size:16.5px;
+  line-height:1.4;text-align:center}
+.banner{position:relative;border-radius:22px;overflow:hidden;margin:18px 0}
+.banner img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.banner .cap{position:absolute;left:0;right:0;bottom:0;padding:16px;color:#fff;
+  background:linear-gradient(transparent,rgba(18,6,24,.9));font-family:var(--display);
+  font-size:clamp(17px,3.4vw,24px);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+
+.section{background:var(--white);border:1px solid var(--line);border-radius:24px;
+  padding:26px;margin:18px 0;box-shadow:0 10px 30px rgba(60,20,70,.07)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.time{font-size:13px;font-weight:800;color:#fff;background:var(--accent);padding:6px 12px;border-radius:999px}
+.teacher{color:var(--muted);font-size:15.5px;background:var(--accent-soft);border-radius:16px;
+  padding:13px 15px;border-left:4px solid var(--accent)}
+
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.who{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--white);
+  transition:transform .14s ease,box-shadow .14s ease}
+.who:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(60,20,70,.14)}
+.who img{aspect-ratio:3/4;object-fit:cover;width:100%;object-position:50% 22%}
+.who img.top{object-position:50% 8%}
+.who .body{padding:14px 15px}
+.who h4{font-size:21px;margin-bottom:2px;letter-spacing:-.015em}
+.who .job{color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.who p{font-size:15px;margin:6px 0 0;color:var(--muted)}
+
+.match{margin-top:8px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;min-height:44px}
+.chip{background:var(--accent-soft);border:1px solid transparent;border-radius:999px;padding:10px 14px;
+  font-weight:800;font-size:15px;cursor:pointer;font-family:var(--body);color:var(--ink);
+  transition:transform .1s ease}
+.chip:hover{transform:translateY(-1px)}
+.bank .chip:nth-child(4n+2){background:#E2EAFB}
+.bank .chip:nth-child(4n+3){background:#FCE8DE}
+.bank .chip:nth-child(4n+4){background:#DAF0E7}
+.chip.sel{background:var(--accent);color:#fff}
+.chip.ok{background:#DAF0E7;color:#0F7355}
+.chip.no{background:#FBE0E4;color:#C2323F}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.slot{border:2px dashed var(--line);border-radius:20px;padding:13px;min-height:118px;cursor:pointer;
+  background:#FCFAFD}
+.slot.armed{border-color:var(--accent);background:var(--accent-soft)}
+.slot h4{font-size:18px;margin-bottom:8px;color:var(--accent)}
+.slot .in{display:flex;flex-wrap:wrap;gap:7px}
+.row-btn{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.score{font-weight:800;color:var(--accent);align-self:center}
+
+.grid{display:grid;gap:14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.card{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--white)}
+.card h4{font-size:18px;margin-bottom:3px;color:var(--accent)}
+.card .ru{color:var(--muted);font-size:15px}
+.phrase{background:var(--accent-soft);border-radius:14px;padding:11px 13px;margin-top:9px;font-weight:700}
+.speak{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:7px 11px;
+  font-weight:800;cursor:pointer;font-family:var(--body);font-size:14px}
+.speak:hover{filter:brightness(1.1)}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.wordbank span{border-radius:999px;padding:9px 13px;font-weight:800;font-size:15px;background:var(--accent-soft)}
+.wordbank span:nth-child(4n+2){background:#E2EAFB}
+.wordbank span:nth-child(4n+3){background:#FCE8DE}
+.wordbank span:nth-child(4n+4){background:#FBF0D8}
+
+.gram{border-radius:24px;padding:24px;background:var(--grad);color:#fff;margin:18px 0}
+.gram h3{color:#fff;margin:0 0 10px;font-size:22px;letter-spacing:-.01em}
+.gram table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px}
+.gram td{padding:9px 10px 9px 0;border-bottom:1px solid rgba(255,255,255,.2);vertical-align:top}
+.gram td:first-child{font-weight:800;color:#FFD9EA;white-space:nowrap}
+.gram .ex{font-family:var(--display);font-weight:700;font-size:17.5px;margin-top:14px;color:#fff;opacity:.95}
+
+.task{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:0 18px 18px 0;
+  padding:14px 16px;margin:16px 0;font-weight:600}
+.task b{color:var(--accent);font-family:var(--display);font-weight:900;font-size:16.5px;
+  text-transform:uppercase;letter-spacing:.04em}
+.qrow{padding:12px 0;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+.qrow:first-child{border-top:0}
+.qn{font-family:var(--display);font-weight:900;color:var(--accent);min-width:22px;font-size:17px}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-weight:800;
+  cursor:pointer;font-family:var(--body);font-size:15px}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:var(--white);color:var(--accent);border:2px solid var(--accent)}
+.reveal{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;background:#E9F5EF;
+  border:1px solid #C6E3D6;color:#0F4733;font-weight:700}
+.reveal.on{display:block}
+.pair{display:grid;gap:10px;margin-top:10px}
+.line{background:var(--accent-soft);border-radius:16px;padding:12px 14px}
+.line b{color:var(--accent);font-family:var(--display);font-weight:800}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.check:first-of-type{border-top:0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.progress-wrap{height:10px;border-radius:999px;background:#EDE6F2;overflow:hidden;margin:12px 0}
+.progress{height:100%;width:0;background:var(--grad);transition:width .2s}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:12px}
+.role{border-radius:22px;padding:18px;color:#fff;background:var(--grad)}
+.role.b{background:linear-gradient(140deg,#0E1B3F,#23408F 45%,#2F7BE0)}
+.role h4{color:#fff;font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
+.role p{font-size:15px;margin:0;color:rgba(255,255,255,.92)}
+/* перетаскивание: порядок истории */
+.sortbox{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.sort-item{display:flex;align-items:center;gap:11px;background:var(--white);border:2px solid var(--line);
+  border-radius:16px;padding:13px;font-weight:600;touch-action:pan-y;user-select:none}
+.sort-item .grip{color:var(--accent);font-size:22px;line-height:1;flex:0 0 auto;cursor:grab;
+  touch-action:none;display:flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;margin:-9px -6px -9px -9px;border-radius:12px}
+.sort-item.dragging{cursor:grabbing;border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:0 12px 26px rgba(40,10,50,.2)}
+.sort-item.ok{border-color:#2C7A5B}
+.sort-item.no{border-color:#C2323F}
+
+/* перетаскивание: слова в пропуски */
+.dbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px;min-height:46px}
+.dchip{background:var(--accent-soft);border:2px solid transparent;border-radius:999px;padding:12px 15px;
+  font-weight:800;font-size:15px;cursor:grab;touch-action:pan-y;user-select:none;font-family:var(--body)}
+.dchip.sel{background:var(--accent);color:#fff}
+.dchip.used{opacity:.22;pointer-events:none}
+.dchip.fly{position:fixed;z-index:99;pointer-events:none;background:var(--accent);color:#fff;
+  box-shadow:0 14px 28px rgba(30,10,40,.32);transform:translate(-50%,-50%)}
+.band{border-radius:16px;padding:13px 16px;margin:20px 0;font-family:var(--display);
+  font-weight:800;font-size:16px;line-height:1.4}
+.band.hw{background:#FFF3D6;border:1px solid #EFD28F;color:#6B4A05}
+/* поля, в которые ученик печатает ответ сам */
+.tline{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px;
+  font-weight:600;line-height:2.2;margin-bottom:10px}
+.tline .n{font-family:var(--display);font-weight:900;color:var(--accent);margin-right:8px}
+.tline .was{font-weight:800;color:#C2323F;text-decoration:underline wavy #C2323F 2px;
+  text-underline-offset:4px}
+.ti{font:inherit;font-weight:800;font-size:16px;color:var(--accent);background:#fff;
+  border:0;border-bottom:3px solid var(--accent);border-radius:8px 8px 0 0;padding:4px 8px;
+  width:9.5em;max-width:100%}
+.ti:focus{outline:3px solid var(--accent);outline-offset:3px}
+.ti.ok{border-color:#2C7A5B;color:#2C7A5B}
+.ti.no{border-color:#C2323F;color:#C2323F}
+.ts{font:inherit;font-weight:800;font-size:16px;color:var(--accent);background:#fff;
+  border:2px solid var(--accent);border-radius:12px;padding:8px 10px;max-width:100%}
+.ts.ok{border-color:#2C7A5B;color:#2C7A5B}
+.ts.no{border-color:#C2323F;color:#C2323F}
+/* объяснение показывается только если ответ неверный */
+.why{display:none;margin-top:8px;padding:10px 12px;border-radius:12px;background:#FDE8EC;
+  color:#8C1F2B;font-weight:700;font-size:15px;line-height:1.45}
+.why.on{display:block}
+.dlines{display:flex;flex-direction:column;gap:10px}
+.dline{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px;font-weight:600}
+.gap{display:inline-block;min-width:112px;min-height:32px;line-height:30px;vertical-align:middle;
+  border-bottom:3px solid var(--accent);text-align:center;font-weight:800;color:var(--accent);
+  padding:0 8px;cursor:pointer;border-radius:8px 8px 0 0}
+.gap.over{background:var(--accent-soft);outline:3px solid var(--accent);outline-offset:4px}
+.gap.ok{border-color:#2C7A5B;color:#2C7A5B}
+.gap.no{border-color:#C2323F;color:#C2323F}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.tlab{font-family:var(--display);font-weight:800;font-size:15px;color:var(--muted);margin-right:4px}
+.tick{width:42px;height:42px;border-radius:13px;border:2px solid var(--line);background:#fff;
+  font-family:var(--display);font-weight:900;font-size:16px;color:var(--muted);cursor:pointer}
+.tick.on{background:#2C7A5B;border-color:#2C7A5B;color:#fff}
+.tscore{font-weight:800;color:var(--accent);margin-left:8px;font-size:17px}
+.fpic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sline{background:var(--white);border:1px solid var(--line);border-radius:18px;
+  padding:14px;margin-bottom:12px}
+.sline.done{border-color:#2C7A5B}
+.stext{font-weight:600;line-height:1.6;font-size:16.5px}
+.stext .sgap{display:inline-block;min-width:92px;border-bottom:3px solid var(--accent);
+  text-align:center;font-weight:900;color:var(--accent);padding:0 6px}
+.sopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opt{background:var(--accent-soft);border:2px solid transparent;border-radius:999px;
+  padding:11px 15px;font-weight:800;font-size:15px;font-family:var(--body);cursor:pointer}
+.opt.ok{background:#2C7A5B;color:#fff}
+.opt.no{background:#FDE8EC;border-color:#C2323F;color:#8C1F2B}
+.opt.off{opacity:.35;pointer-events:none}
+.fwords{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fwords span{border-radius:999px;padding:6px 10px;font-weight:800;font-size:13.5px;
+  background:var(--accent-soft)}
+.fwords span:nth-child(3n+2){background:#E2EAFB}
+.fwords span:nth-child(3n+3){background:#FBF0D8}
+.fcards{display:grid;gap:14px;margin:14px 0}
+@media(min-width:720px){.fcards{grid-template-columns:1fr 1fr}}
+.fcard{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--white);
+  box-shadow:0 10px 26px rgba(30,10,40,.07)}
+.fscene{background:var(--accent-soft);padding:22px 16px;text-align:center;font-size:34px;letter-spacing:5px}
+.fbody{padding:14px 16px}
+.flabel{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;
+  padding:7px 13px;font-family:var(--display);font-weight:900;font-size:15px;margin-bottom:9px}
+.fsit{font-weight:600;line-height:1.5}
+.fcard .ru{color:var(--muted);font-size:14px;font-weight:700;margin-top:12px}
+.credits{color:var(--muted);font-size:13px;line-height:1.5;padding:18px 4px 34px}
+.lesson{display:none}
+.lesson.active{display:block}
+/* квиз по сериалу: тык — и сразу видно, верно или нет */
+.qzbar{display:flex;justify-content:space-between;align-items:center;
+  gap:10px;background:var(--accent);color:#fff;border-radius:999px;padding:9px 9px 9px 18px;
+  font-weight:800;margin:16px 0;box-shadow:0 8px 20px rgba(60,30,0,.18)}
+.qzbar .btn{background:#fff;color:var(--accent);padding:7px 13px;border-radius:999px;font-size:14px}
+.qzgrid{display:grid;gap:12px}
+@media(min-width:720px){.qzgrid{grid-template-columns:1fr 1fr}}
+.qz{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--white);
+  box-shadow:0 8px 22px rgba(30,10,40,.06)}
+.qz.done{border-color:var(--accent)}
+.qz .fpic{aspect-ratio:16/8}
+.qz .fpic.face{aspect-ratio:4/3;object-position:50% 18%}
+.qzb{padding:13px 15px 15px}
+.qzhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.qzn{font-family:var(--hero);font-size:30px;color:var(--accent);line-height:1}
+.qzhint{font-size:13px;font-weight:800;background:var(--accent-soft);border-radius:999px;padding:5px 10px}
+.qzq{font-weight:700;font-size:17.5px;line-height:1.4}
+.qzphrase{margin-top:11px;background:#FBF0D8;border-radius:12px;padding:8px 11px;font-size:15px;font-weight:600}
+.qzphrase b{color:var(--accent)}
+.qz:not(.done) .qzphrase{display:none}   /* фраза открывается после ответа, иначе она подсказка */
+.qztell{margin-top:11px;font-weight:700;font-size:15px;color:var(--muted)}
+.qzround{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:26px;
+  letter-spacing:.01em;color:var(--accent);margin:26px 0 10px}
+@media(prefers-reduced-motion:reduce){.who,.chip,.navbtn{transition:none}}
+@media(max-width:800px){
+  .wrap{padding:10px}
+  .gram td:first-child{white-space:normal}
+  .ti{width:100%;max-width:18em}
+  .tline{line-height:1.95}
+  .topnav{margin:0 -10px 12px;padding:9px 10px}
+  .hero{padding:32px 20px 26px;border-radius:22px}
+  .section{padding:18px;border-radius:20px}
+  .gram{padding:18px;border-radius:20px}
+  .banner img{aspect-ratio:16/10}
+}
+/* ---- общее для новых уроков ---- */
+.hero h1{font-size:clamp(46px,11vw,88px)}
+.phrase{cursor:pointer;padding:9px 12px;margin-top:7px}
+.phrase .en::after{content:" 🔊";font-size:12px;opacity:.45}
+.phrase .ru{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:1px}
+.phrase:active{filter:brightness(.95)}
+.vgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.vcard{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--white)}
+.vcard h4{font-size:18px;color:var(--accent);margin-bottom:4px}
+.vcard .ex{color:var(--muted);font-size:14.5px;margin-top:6px}
+.chat{display:flex;flex-direction:column;gap:8px;background:#EFEAF3;border-radius:22px;padding:14px;margin:14px 0}
+.msg{max-width:82%;background:#fff;border-radius:18px 18px 18px 4px;padding:8px 12px;font-weight:600;font-size:15.5px;
+  box-shadow:0 2px 6px rgba(30,10,40,.06)}
+.msg b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-radius:18px 18px 4px 18px}
+.msg.me b{color:#fff;opacity:.85}
+.msg .t{font-size:11.5px;opacity:.6;font-weight:700;margin-left:6px}
+.chq .qzhint{display:none}
+.say-tip{font-size:13px;color:var(--muted);font-weight:700;margin:-4px 0 10px}
+.invite{display:flex;gap:12px;align-items:flex-start}
+.invite .ic{font-size:24px;line-height:1.2;flex:0 0 auto}
+.slang td:first-child{white-space:nowrap}
+.cast.mini{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.cast.mini .who{display:flex;align-items:stretch}
+.cast.mini .fscene{flex:0 0 66px;padding:0;display:flex;align-items:center;justify-content:center;font-size:30px;letter-spacing:0}
+.cast.mini .body{padding:10px 13px}
+.cast.mini h4{font-size:18px}
+.cast.mini p{margin-top:2px;font-size:14.5px}
+:root{--accent:#1E4FA8;--accent-soft:#E3ECFA;--grad:linear-gradient(140deg,#0A1633,#1E3A7A 50%,#C9962B 100%)}
+.navrow .navbtn.active{background:#1E4FA8}
+.hero{background:linear-gradient(160deg, rgba(8,16,40,.86) 0%, rgba(30,58,122,.7) 55%, rgba(201,150,43,.55) 100%),
+  url('ny-fireworks.jpg') center/cover no-repeat}
+.hero .kicker{color:#FFE7A8}
+.hero p{color:#E8EEFB}
+.hero .glow{background:radial-gradient(circle,#FFE29A 0%,transparent 65%)}
+/* снег */
+.snow{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:hidden;z-index:30}
+.flake{position:absolute;color:#9DB7E8;opacity:0;animation:fall linear infinite;user-select:none;
+  text-shadow:0 0 4px rgba(255,255,255,.9)}
+@keyframes fall{0%{transform:translate(0,-140px) rotate(0);opacity:0}
+  20%{opacity:.95}80%{opacity:.95}100%{transform:translate(40px,260px) rotate(180deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+/* бинго */
+.bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+.bcell{min-height:92px;min-width:0;overflow-wrap:anywhere;hyphens:auto;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:5px 3px;font-weight:800;font-size:11.5px;line-height:1.15;font-family:var(--body);color:var(--ink)}
+.bcell .e{font-size:24px;margin-bottom:3px}
+.bcell.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bcell.win{background:#C9962B;border-color:#C9962B}
+.bingo-msg{display:none;text-align:center;font-family:var(--hero);font-size:42px;color:#C9962B;letter-spacing:.03em}
+.bingo-msg.on{display:block}
+@media(min-width:720px){.bcell{font-size:14px}.bcell .e{font-size:30px}}
+/* чтение */
+.article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 18px 8px;font-size:17.5px;line-height:1.7}
+.article h4{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:28px;color:var(--accent);margin-bottom:8px}
+.article mark{background:#FFF1C9;border-radius:5px;padding:0 3px;font-weight:700;color:inherit}
+.article p{margin-bottom:14px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 14px;margin:12px 0;
+  background:var(--accent-soft);border-radius:18px;padding:14px 16px;font-size:15px}
+.gloss b{color:var(--accent)}
+.video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;margin:14px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gifts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gifts span{background:#FFF1C9;border-radius:999px;padding:9px 13px;font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main id="lesson1" class="lesson active">
+    <div class="hero">
+      <div class="glow"></div>
+      <div class="kicker">Winter special 🎄</div>
+      <h1>Happy<br>New Year!</h1>
+      <p>Bingo, a story from around the world, a video and a lot of talking about the best holiday of the year.</p>
+      <div class="chips"><span>bingo</span><span>traditions</span><span>plans &amp; promises</span><span>presents</span></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div><div class="kicker">Holiday lesson</div><h2>New Year</h2></div>
+        <span class="time">60 min</span>
+      </div>
+      <p class="teacher">Tap any phrase to hear it.</p>
+
+      <h3>Warm-up · New Year bingo · 10 min</h3>
+      <div class="task"><b>Tap a square and talk.</b> Two or three sentences about it, then it’s mine.
+        We take turns. Three in a row — <b>BINGO!</b></div>
+      <div class="bingo" id="bingo"></div>
+      <div class="bingo-msg" id="bingoMsg">BINGO! 🎉</div>
+      <div class="row-btn"><button class="btn ghost" onclick="buildBingo()">New card</button></div>
+
+      <h3>The words · 10 min</h3>
+      <div class="banner"><img src="ny-tree.jpg" alt="A big Christmas tree in New York">
+        <div class="cap">Rockefeller Center, New York</div></div>
+      <div class="vgrid">
+        <div class="vcard"><h4>🕛 The big night</h4>
+          <div class="phrase"><span class="en">New Year’s Eve</span><span class="ru">31 декабря, канун Нового года</span></div>
+          <div class="phrase"><span class="en">at midnight</span><span class="ru">в полночь</span></div>
+          <div class="phrase"><span class="en">the countdown</span><span class="ru">обратный отсчёт</span></div>
+          <div class="phrase"><span class="en">fireworks</span><span class="ru">салют, фейерверк</span></div>
+          <div class="phrase"><span class="en">a sparkler</span><span class="ru">бенгальский огонь</span></div>
+          <div class="phrase"><span class="en">to make a wish</span><span class="ru">загадать желание</span></div>
+          <div class="phrase"><span class="en">to stay up late</span><span class="ru">не ложиться допоздна</span></div>
+        </div>
+        <div class="vcard"><h4>🎄 The tree &amp; presents</h4>
+          <div class="phrase"><span class="en">to decorate the tree</span><span class="ru">наряжать ёлку</span></div>
+          <div class="phrase"><span class="en">ornaments</span><span class="ru">ёлочные игрушки</span></div>
+          <div class="phrase"><span class="en">string lights</span><span class="ru">гирлянда</span></div>
+          <div class="phrase"><span class="en">to wrap a present</span><span class="ru">упаковать подарок</span></div>
+          <div class="phrase"><span class="en">to unwrap a present</span><span class="ru">распаковать подарок</span></div>
+          <div class="phrase"><span class="en">Secret Santa</span><span class="ru">тайный Санта</span></div>
+        </div>
+        <div class="vcard"><h4>🍊 Food</h4>
+          <div class="phrase"><span class="en">a holiday dinner</span><span class="ru">праздничный ужин</span></div>
+          <div class="phrase"><span class="en">to set the table</span><span class="ru">накрыть на стол</span></div>
+          <div class="phrase"><span class="en">tangerines</span><span class="ru">мандарины</span></div>
+          <div class="phrase"><span class="en">hot chocolate</span><span class="ru">горячий шоколад</span></div>
+          <div class="phrase"><span class="en">leftovers</span><span class="ru">остатки еды на следующий день</span></div>
+        </div>
+        <div class="vcard"><h4>⛄ Winter fun</h4>
+          <div class="phrase"><span class="en">to go sledding</span><span class="ru">кататься на санках</span></div>
+          <div class="phrase"><span class="en">a snowball fight</span><span class="ru">игра в снежки</span></div>
+          <div class="phrase"><span class="en">to build a snowman</span><span class="ru">слепить снеговика</span></div>
+          <div class="phrase"><span class="en">to sleep in</span><span class="ru">отоспаться, поспать подольше</span></div>
+          <div class="phrase"><span class="en">cozy</span><span class="ru">уютный</span></div>
+          <div class="phrase"><span class="en">festive</span><span class="ru">праздничный</span></div>
+        </div>
+        <div class="vcard"><h4>💬 Say it</h4>
+          <div class="phrase"><span class="en">Happy New Year!</span><span class="ru">с Новым годом!</span></div>
+          <div class="phrase"><span class="en">Happy holidays!</span><span class="ru">с праздниками!</span></div>
+          <div class="phrase"><span class="en">Same to you!</span><span class="ru">и тебя тоже!</span></div>
+          <div class="phrase"><span class="en">What are you doing for New Year’s?</span><span class="ru">что делаешь на Новый год?</span></div>
+          <div class="phrase"><span class="en">I can’t wait!</span><span class="ru">жду не дождусь!</span></div>
+          <div class="phrase"><span class="en">My New Year’s resolution is…</span><span class="ru">моё обещание себе на новый год…</span></div>
+        </div>
+      </div>
+
+      <h3>Task 1 · Read: New Year around the world · 10 min</h3>
+      <div class="task"><b>Read it out loud.</b> The yellow words are below with a translation. Then answer the questions.</div>
+      <div class="article">
+        <h4>New Year around the world</h4>
+        <p>In Russia, New Year is <mark>the biggest holiday</mark> of the year. Families <mark>decorate</mark> a tree,
+          cook a big dinner and wait for midnight. When the clock <mark>strikes twelve</mark>, everybody
+          <mark>makes a wish</mark>. Then people go outside to watch the fireworks.</p>
+        <img class="fpic" src="ny-ball.jpg" alt="Times Square on New Year’s Eve" style="border-radius:14px;margin:0 0 14px">
+        <p>In the USA, Christmas is <mark>the main</mark> winter holiday, but New Year’s Eve is a big party night.
+          <mark>Thousands of</mark> people go to Times Square in New York. At 11:59 p.m. a <mark>giant</mark> ball starts to
+          <mark>drop</mark>, and everybody <mark>counts down</mark>: “Ten, nine, eight…” At midnight people
+          <mark>hug</mark>, <mark>cheer</mark> and shout “Happy New Year!”</p>
+        <p>In Spain, people eat twelve <mark>grapes</mark> at midnight — one grape for every <mark>chime</mark> of the clock.
+          <mark>It’s supposed to</mark> bring <mark>good luck</mark> for the twelve months of the new year.</p>
+        <p>In Japan, many families visit a <mark>temple</mark>, and the temple <mark>bells ring</mark> 108 times.</p>
+        <p>In Brazil, lots of people <mark>wear</mark> white clothes and go to the beach. Some of them jump over seven
+          <mark>waves</mark> and make seven wishes.</p>
+        <p>And you? How do you celebrate?</p>
+      </div>
+      <div class="gloss">
+        <span><b>the biggest holiday</b> — самый большой праздник</span>
+        <span><b>to decorate</b> — украшать, наряжать</span>
+        <span><b>the clock strikes twelve</b> — часы бьют двенадцать</span>
+        <span><b>to make a wish</b> — загадать желание</span>
+        <span><b>the main</b> — главный</span>
+        <span><b>thousands of</b> — тысячи</span>
+        <span><b>giant</b> — огромный</span>
+        <span><b>to drop</b> — опускаться, падать</span>
+        <span><b>to count down</b> — считать обратно</span>
+        <span><b>to hug</b> — обниматься</span>
+        <span><b>to cheer</b> — радостно кричать</span>
+        <span><b>grapes</b> — виноград</span>
+        <span><b>a chime</b> — удар часов</span>
+        <span><b>it’s supposed to</b> — считается, что</span>
+        <span><b>good luck</b> — удача</span>
+        <span><b>a temple</b> — храм</span>
+        <span><b>bells ring</b> — колокола звонят</span>
+        <span><b>to wear</b> — носить, надевать</span>
+        <span><b>waves</b> — волны</span>
+      </div>
+      <div id="ny1"></div>
+      <div class="row-btn"><button class="btn ghost" onclick="buildChoice('ny1')">Start again</button>
+        <span class="score" id="ny1-score"></span></div>
+
+      <h3>Task 2 · Talk about the text · 6 min</h3>
+      <div class="pair">
+        <div class="line"><b>Your favourite.</b> Which tradition do you like most? Why?</div>
+        <div class="line"><b>Try it.</b> Which one would you like to try one day? Twelve grapes, 108 bells or seven waves?</div>
+        <div class="line"><b>Your family.</b> How do you celebrate? Tell me your 31st, step by step.</div>
+        <div class="line"><b>Your idea.</b> Invent a new tradition for your family. What do people do at midnight?</div>
+      </div>
+      <div class="ticks" data-n="4"></div>
+
+      <h3>Task 3 · Watch: a Christmas show · 6 min</h3>
+      <div class="task"><b>A trailer — about two minutes.</b> Sabrina Carpenter made a Christmas show with lots of famous guests.
+        Watch it once without stopping, then talk.</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/fd5Pz38FDQs" title="A Nonsense Christmas with Sabrina Carpenter — trailer"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <div class="pair">
+        <div class="line"><b>Before.</b> What do you know about Sabrina Carpenter? Do you know any of her songs?</div>
+        <div class="line"><b>While you watch.</b> Find five things: colours, clothes, places, decorations. Say them with <b>there is / there are</b>.</div>
+        <div class="line"><b>After.</b> Is the show cozy, crazy or boring? Would you watch the whole show? Why or why not?</div>
+      </div>
+      <div class="ticks" data-n="3"></div>
+
+      <h3>The rule · three ways to talk about holidays · 4 min</h3>
+      <div class="gram">
+        <h3>Every year · this year · I promise</h3>
+        <table>
+          <tr><td>every year</td><td>Present Simple — a tradition<br><i>We always <b>decorate</b> the tree on the 30th.</i></td></tr>
+          <tr><td>this year</td><td>Present Continuous — a plan<br><i>This year we<b>’re going</b> to my grandma’s.</i></td></tr>
+          <tr><td>I promise</td><td>will / won’t — a promise or a decision now<br><i>I<b>’ll help</b> you! · I <b>won’t eat</b> chips every day.</i></td></tr>
+        </table>
+        <div class="ex">Traditions — Present Simple. Plans — -ing. Promises and resolutions — will.</div>
+      </div>
+
+      <h3>Task 4 · Every year, this year or a promise? · 6 min</h3>
+      <div class="task"><b>Tap the right form.</b> A wrong tap shows you why.</div>
+      <div id="ny2"></div>
+      <div class="row-btn"><button class="btn ghost" onclick="buildChoice('ny2')">Start again</button>
+        <span class="score" id="ny2-score"></span></div>
+
+      <h3>Task 5 · My resolutions · 5 min</h3>
+      <div class="banner"><img src="ny-lights.jpg" alt="A tree with lights in the snow">
+        <div class="cap">Five promises for next year</div></div>
+      <div class="task"><b>Five promises to yourself.</b> Three with <b>I will…</b> and two with <b>I won’t…</b>
+        Then I make three predictions about your next year: <i>I think you will…</i> — agree or disagree!</div>
+      <div class="ticks" data-n="5"></div>
+
+      <h3>Task 6 · Secret Santa · 6 min</h3>
+      <div class="task"><b>Choose a present for every person</b> and say why: <i>I’d give her… because she…</i></div>
+      <div class="gifts"><span>🧦 funny socks</span><span>🎧 headphones</span><span>📚 a book</span><span>🎟️ concert tickets</span>
+        <span>🧣 a cozy scarf</span><span>🎲 a board game</span><span>☕ a mug</span><span>🧁 cupcakes</span><span>🪴 a plant</span></div>
+      <div class="pair">
+        <div class="line">👩 your mom</div>
+        <div class="line">🤝 your best friend</div>
+        <div class="line">👩‍🏫 your teacher</div>
+        <div class="line">🌟 your favourite singer</div>
+        <div class="line">🙃 somebody who has everything</div>
+      </div>
+      <div class="ticks" data-n="5"></div>
+
+      <h3>Extra · Would you rather?</h3>
+      <div class="wordbank">
+        <span>snow every day or no snow at all?</span><span>presents or a trip?</span><span>stay up all night or sleep in all day?</span>
+        <span>New Year in New York or in Tokyo?</span><span>open presents now or wait a week?</span><span>a big party or a quiet night at home?</span>
+      </div>
+      <div class="ticks" data-n="6"></div>
+
+      <div class="band hw">Homework 🎧 · Learn → ☰ Menu → 🎄 New Year → New words: Cards, Match, Type it ·
+        🎙 Send me a voice message: your plans for the 31st and three resolutions.</div>
+    </div>
+  </main>
+
+  <div class="credits">
+    Photos via Wikimedia Commons under free licences: fireworks — wongwt, CC BY-SA 2.0 ·
+    Times Square — Anthony Quintano, CC BY 2.0 · Rockefeller Center tree — Daniel Dimitrov, CC BY-SA 4.0 ·
+    tree lights — epSos.de, CC BY 2.0. Video — the official trailer on Netflix’s YouTube channel.
+  </div>
+</div>
+
+<script>
+/* ---------- главы ---------- */
+function showLesson(n, btn){
+  if (typeof dropDragReset === 'function') dropDragReset();   /* палец мог держать слово при смене главы */
+  document.querySelectorAll('.lesson').forEach(function(x){ x.classList.remove('active'); });
+  document.getElementById('lesson' + n).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(function(x){ x.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function flip(id){ var el = document.getElementById(id); if (el) el.classList.toggle('on'); }
+
+/* ---------- озвучка ---------- */
+var voice = null;
+function pickVoice(){
+  var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  voice = vs.filter(function(v){ return /en-US|en-GB/.test(v.lang); })[0] || vs[0] || null;
+}
+if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text){
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  if (voice) u.voice = voice;
+  u.rate = .95;
+  speechSynthesis.speak(u);
+}
+
+/* устное задание проверяет преподаватель: отмечает верные ответы и видит счёт */
+function buildTicks(){
+  document.querySelectorAll('.ticks').forEach(function(box){
+    var n = parseInt(box.dataset.n, 10) || 0;
+    if (!n || box.dataset.ready) return;
+    var h = '<span class="tlab">Score</span>';
+    for (var i = 1; i <= n; i++) h += '<button class="tick" type="button">' + i + '</button>';
+    box.innerHTML = h + '<span class="tscore">0 / ' + n + '</span>';
+    box.dataset.ready = '1';
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.tick');
+      if (!b) return;
+      b.classList.toggle('on');
+      box.querySelector('.tscore').textContent =
+        box.querySelectorAll('.tick.on').length + ' / ' + n;
+    });
+  });
+}
+
+/* ---------- ответы, которые ученик печатает сам ---------- */
+function tnorm(s){
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[\u2019\u2018`\u00b4]/g, "'")
+    .replace(/\s+/g, ' ').trim()
+    .replace(/[.!?,;:]+$/, '');
+}
+function checkType(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  var ins = [].slice.call(box.querySelectorAll('input.ti, select.ts')), right = 0;
+  ins.forEach(function(i){
+    var typed = tnorm(i.value);
+    var ok = typed !== '' && String(i.dataset.a || '').split('|').some(function(a){
+      return tnorm(a) === typed;
+    });
+    i.classList.toggle('ok', ok);
+    i.classList.toggle('no', !ok && typed !== '');
+    if (ok) right++;
+  });
+  /* объяснение показываем только там, где ученик ответил и ошибся */
+  box.querySelectorAll('.tline').forEach(function(l){
+    var w = l.querySelector('.why');
+    if (!w) return;
+    var fs = [].slice.call(l.querySelectorAll('input.ti, select.ts'));
+    var answered = fs.some(function(x){ return tnorm(x.value) !== ''; });
+    var wrong = fs.some(function(x){ return !x.classList.contains('ok'); });
+    w.classList.toggle('on', answered && wrong);
+  });
+  var sc = box.querySelector('.score');
+  if (sc) sc.textContent = right + ' / ' + ins.length;
+}
+function clearType(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.querySelectorAll('input.ti, select.ts').forEach(function(i){
+    i.value = '';
+    i.classList.remove('ok', 'no');
+  });
+  box.querySelectorAll('.why').forEach(function(w){ w.classList.remove('on'); });
+  var sc = box.querySelector('.score');
+  if (sc) sc.textContent = '';
+}
+
+/* ---------- выбор ответа: learn — ошибка объясняет и даёт ещё попытку; quiz — одна попытка ---------- */
+var CH = {};
+function chShuffle(a){
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function chScore(id){
+  var c = CH[id], s = document.getElementById(id + '-score');
+  if (s) s.textContent = c.right + ' / ' + c.items.length;
+}
+function buildChoice(id){
+  var box = document.getElementById(id), c = CH[id];
+  if (!box || !c) return;
+  c.right = 0;
+  box.innerHTML = c.items.map(function (it, i) {
+    var q = it.q.split('___');
+    var text = q.length > 1 ? q[0] + '<span class="sgap">&nbsp;</span>' + q[1] : it.q;
+    var opts = chShuffle(it.o).map(function (o) {
+      return '<button class="opt" type="button"' + (o === it.o[0] ? ' data-r="1"' : '') + '>' + o + '</button>';
+    }).join('');
+    return '<div class="sline chq" data-i="' + i + '">' +
+      (it.img ? '<img class="fpic" src="' + it.img + '" alt="" loading="lazy" style="border-radius:12px;margin-bottom:10px">' : '') +
+      '<div class="stext"><span class="qn">' + (i + 1) + '</span> ' + text + '</div>' +
+      '<div class="sopts">' + opts + '</div>' +
+      '<div class="why"></div>' +
+      (it.tell ? '<div class="qztell" style="display:none">🗣 ' + it.tell + '</div>' : '') +
+      '</div>';
+  }).join('');
+  chScore(id);
+}
+function initChoice(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt');
+    if (!b || !box.contains(b)) return;
+    var row = b.closest('.sline');
+    if (!row || row.classList.contains('done') || b.classList.contains('no')) return;
+    var c = CH[id], it = c.items[+row.dataset.i], why = row.querySelector('.why');
+    var good = row.querySelector('.opt[data-r]');
+    var gap = row.querySelector('.sgap');
+    if (b !== good && c.mode === 'learn'){
+      b.classList.add('no');
+      if (it.why){ why.textContent = it.why; why.classList.add('on'); }
+      return;
+    }
+    row.classList.add('done');
+    if (b === good && !row.querySelector('.opt.no')) c.right++;   /* очко — только с первой попытки */
+    else b.classList.add('no');
+    good.classList.add('ok');
+    if (gap) gap.textContent = it.o[0];
+    if (c.mode === 'learn') why.classList.remove('on');
+    else if (b !== good && it.why){ why.textContent = it.why; why.classList.add('on'); }
+    row.querySelectorAll('.opt').forEach(function (x) { if (x !== b && x !== good) x.classList.add('off'); });
+    var t = row.querySelector('.qztell'); if (t) t.style.display = '';
+    chScore(id);
+  });
+}
+/* тык по фразе — она звучит */
+document.addEventListener('click', function (e) {
+  var p = e.target.closest('.phrase');
+  if (!p) return;
+  var en = p.querySelector('.en');
+  say((en || p).textContent);
+});
+
+CH.ny1 = { mode: 'quiz', items: [
+  { q: 'In Russia, what do people do when the clock strikes twelve?', o: ['make a wish', 'eat grapes', 'go to the beach'] },
+  { q: 'Where do thousands of Americans go on New Year’s Eve?', o: ['Times Square', 'a temple', 'the beach'] },
+  { q: 'When does the giant ball start to drop?', o: ['at 11:59 p.m.', 'at midnight', 'at 11 p.m.'] },
+  { q: 'How many grapes do people eat in Spain?', o: ['twelve', 'seven', '108'] },
+  { q: 'Why do they eat the grapes?', o: ['for good luck', 'because they are hungry', 'it’s a game for kids'] },
+  { q: 'In Japan, the temple bells ring…', o: ['108 times', '12 times', 'all night'] },
+  { q: 'In Brazil, lots of people wear…', o: ['white clothes', 'red clothes', 'costumes'] },
+  { q: 'How many waves do they jump over?', o: ['seven', 'twelve', 'three'] }
+]};
+CH.ny2 = { mode: 'learn', items: [
+  { q: 'Every year my mom ___ the tree on December 30th.', o: ['decorates', 'is decorating'], why: 'Every year — это традиция, каждый год. Present Simple, и у mom (she) окончание -s.' },
+  { q: 'This year ___ to my grandma’s for New Year’s.', o: ['we’re going', 'we go'], why: 'This year — это уже договорённый план. -ing.' },
+  { q: 'I promise I ___ my phone at the table!', o: ['won’t use', 'don’t use'], why: 'I promise — это обещание. Обещания — will / won’t.' },
+  { q: 'In Spain, people ___ twelve grapes at midnight.', o: ['eat', 'are eating'], why: 'Это традиция, так делают каждый год. Present Simple.' },
+  { q: 'What ___ on the 31st? Any plans?', o: ['are you doing', 'do you do'], why: 'Спрашиваем про планы на конкретный день — -ing.' },
+  { q: 'Your bag is so heavy! ___ you.', o: ['I’ll help', 'I help'], why: 'Решение прямо сейчас, в момент разговора — will.' },
+  { q: 'Look! ___ outside!', o: ['It’s snowing', 'It snows'], why: 'Look! — это происходит прямо сейчас. -ing.' },
+  { q: 'We always ___ tangerines on New Year’s Eve.', o: ['eat', 'will eat'], why: 'Always — всегда, традиция. Present Simple.' }
+]};
+var BINGO = [
+  ['🎁', 'the best present you ever got'], ['🍊', 'your favourite holiday food'], ['🎄', 'a tradition in your family'],
+  ['❄️', 'snow'], ['🎆', 'fireworks'], ['🎬', 'a holiday movie'], ['🎵', 'a song you love in December'],
+  ['🕛', 'last New Year’s Eve'], ['📅', 'your plans for the holidays'], ['⛸️', 'a winter sport'],
+  ['🌠', 'a wish for next year'], ['🙅', 'something you never do in winter'], ['😬', 'the worst present ever'],
+  ['👨‍👩‍👦', 'who you celebrate with'], ['😂', 'a funny winter story'], ['🧣', 'something cozy'],
+  ['🍫', 'a sweet you can’t stop eating'], ['🛷', 'sledding'], ['📸', 'a holiday photo'], ['😴', 'sleeping in']
+];
+function buildBingo(){
+  var box = document.getElementById('bingo');
+  if (!box) return;
+  box.innerHTML = chShuffle(BINGO).slice(0, 16).map(function (b) {
+    return '<button class="bcell" type="button"><span class="e">' + b[0] + '</span>' + b[1] + '</button>';
+  }).join('');
+  document.getElementById('bingoMsg').classList.remove('on');
+}
+function bingoCheck(){
+  var cells = [].slice.call(document.querySelectorAll('#bingo .bcell'));
+  var on = cells.map(function (c) { return c.classList.contains('on'); });
+  var lines = [];
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 2; c++) lines.push([r*4+c, r*4+c+1, r*4+c+2]);
+  for (var c2 = 0; c2 < 4; c2++) for (var r2 = 0; r2 < 2; r2++) lines.push([r2*4+c2, (r2+1)*4+c2, (r2+2)*4+c2]);
+  for (var d = 0; d < 2; d++) { lines.push([d*4, d*4+5, d*4+10]); lines.push([d*4+3, d*4+6, d*4+9]); }
+  lines.push([1, 6, 11]); lines.push([2, 5, 8]); lines.push([5, 10, 15]); lines.push([6, 9, 12]);
+  cells.forEach(function (c) { c.classList.remove('win'); });
+  var win = false;
+  lines.forEach(function (l) {
+    if (l.every(function (i) { return on[i]; })) { win = true; l.forEach(function (i) { cells[i].classList.add('win'); }); }
+  });
+  document.getElementById('bingoMsg').classList.toggle('on', win);
+}
+function makeSnow(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var old = document.querySelector('.snow'); if (old) old.remove();
+  var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+  var s = document.createElement('div'); s.className = 'snow'; s.style.height = h + 'px';
+  var n = Math.min(260, Math.round(h / 32));
+  for (var i = 0; i < n; i++){
+    var f = document.createElement('span'); f.className = 'flake'; f.textContent = Math.random() < .5 ? '❄' : '•';
+    f.style.left = (Math.random() * 100) + '%';
+    f.style.top = (Math.random() * h) + 'px';
+    f.style.fontSize = (8 + Math.random() * 14) + 'px';
+    f.style.animationDuration = (6 + Math.random() * 7) + 's';
+    f.style.animationDelay = (-Math.random() * 12) + 's';
+    s.appendChild(f);
+  }
+  document.body.appendChild(s);
+}
+document.addEventListener('DOMContentLoaded', function(){
+  buildTicks();
+  buildChoice('ny1'); initChoice('ny1');
+  buildChoice('ny2'); initChoice('ny2');
+  buildBingo();
+  document.getElementById('bingo').addEventListener('click', function (e) {
+    var c = e.target.closest('.bcell'); if (!c) return;
+    c.classList.toggle('on'); bingoCheck();
+  });
+  document.body.style.position = 'relative';
+  makeSnow();
+  window.addEventListener('load', makeSnow);
+
+});
+</script>
+</body>
+</html>
