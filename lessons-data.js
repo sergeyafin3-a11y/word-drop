@@ -21,7 +21,7 @@ window.LESSONS = [
   {
     id: 'skins',
     title: 'Skins',
-    sub: 'Speaking course · A2 · Lesson 1: Hanging Out',
+    sub: 'Lesson 1 · Hanging Out',
     emoji: '🎸',
     file: 'lesson-skins.html',
     date: '8 Dec'
