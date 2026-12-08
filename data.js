@@ -1694,7 +1694,7 @@ Are you down? - ты в деле? идёшь? - 🙌
 Want to come with us? - хочешь с нами? - 👥
 I'm in! - я в деле! - ✅
 Count me in - я с вами - ✅
-Sounds good - звучит неплохо, давай - 👍
+Sounds good - отлично, давай - 👍
 Sure, why not? - конечно, почему нет? - 🤷
 I'd love to - с удовольствием - 😊
 I can't make it - я не смогу прийти - ❌
@@ -1702,7 +1702,7 @@ Maybe next time - может, в следующий раз - 🔜
 Sorry, I have plans - прости, у меня планы - 📅
 I'll pass - я пас - 🙅
 Can I take a rain check? - давай перенесём? - ☔
-I have to study - мне надо учиться - 📚
+I have to study - мне надо делать уроки - 📚
 My parents won't let me - родители не пустят - 🚫
 I'm not feeling well - я плохо себя чувствую - 🤒
 I'm broke - я на мели - 💸
