@@ -1730,7 +1730,7 @@ Are you usually on time or running late?
 # TOPIC | New Year | 🎄 | 🎄🎆🎁
 
 = words
-New Year's Eve - 31 декабря, канун Нового года - 🕛
+New Year's Eve - 31 декабря, канун Нового года - 🌃
 at midnight - в полночь - 🕛
 the countdown - обратный отсчёт - ⏱️
 fireworks - салют, фейерверк - 🎆
@@ -1740,7 +1740,7 @@ to stay up late - не ложиться допоздна - 🌙
 to decorate the tree - наряжать ёлку - 🎄
 ornaments - ёлочные игрушки - 🔴
 string lights - гирлянда - 💡
-to wrap a present - упаковать подарок - 🎁
+to wrap a present - упаковать подарок - 🎀
 to unwrap a present - распаковать подарок - 🎁
 Secret Santa - тайный Санта - 🎅
 a holiday dinner - праздничный ужин - 🍽️
@@ -1757,12 +1757,12 @@ festive - праздничный - 🎉
 a resolution - обещание себе на новый год - 📝
 a tradition - традиция - 🏮
 to celebrate - праздновать - 🥳
-to count down - считать обратно - ⏱️
+to count down - вести обратный отсчёт - 🔢
 to hug - обниматься - 🤗
 to cheer - радостно кричать - 📣
 grapes - виноград - 🍇
 good luck - удача - 🍀
-a temple - храм - ⛩️
+a temple - храм - 🛕
 waves - волны - 🌊
 
 = phrases

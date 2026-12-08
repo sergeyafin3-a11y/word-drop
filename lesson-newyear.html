@@ -318,9 +318,8 @@ p{margin:0 0 12px}
 .hero p{color:#E8EEFB}
 .hero .glow{background:radial-gradient(circle,#FFE29A 0%,transparent 65%)}
 /* снег */
-.snow{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:hidden;z-index:30}
-.flake{position:absolute;color:#9DB7E8;opacity:0;animation:fall linear infinite;user-select:none;
-  text-shadow:0 0 4px rgba(255,255,255,.9)}
+.snow{position:absolute;left:0;top:0;bottom:0;width:100%;pointer-events:none;overflow:hidden;z-index:30}
+.flake{position:absolute;color:#9DB7E8;opacity:0;animation:fall linear infinite;user-select:none}
 @keyframes fall{0%{transform:translate(0,-140px) rotate(0);opacity:0}
   20%{opacity:.95}80%{opacity:.95}100%{transform:translate(40px,260px) rotate(180deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
@@ -367,9 +366,9 @@ p{margin:0 0 12px}
       </div>
       <p class="teacher">Tap any phrase to hear it.</p>
 
-      <h3>Warm-up · New Year bingo · 10 min</h3>
+      <h3>Warm-up · New Year bingo · 8 min</h3>
       <div class="task"><b>Tap a square and talk.</b> Two or three sentences about it, then it’s mine.
-        We take turns. Three in a row — <b>BINGO!</b></div>
+        We take turns. Four in a row — <b>BINGO!</b></div>
       <div class="bingo" id="bingo"></div>
       <div class="bingo-msg" id="bingoMsg">BINGO! 🎉</div>
       <div class="row-btn"><button class="btn ghost" onclick="buildBingo()">New card</button></div>
@@ -448,7 +447,7 @@ p{margin:0 0 12px}
         <span><b>thousands of</b> — тысячи</span>
         <span><b>giant</b> — огромный</span>
         <span><b>to drop</b> — опускаться, падать</span>
-        <span><b>to count down</b> — считать обратно</span>
+        <span><b>to count down</b> — вести обратный отсчёт</span>
         <span><b>to hug</b> — обниматься</span>
         <span><b>to cheer</b> — радостно кричать</span>
         <span><b>grapes</b> — виноград</span>
@@ -457,7 +456,7 @@ p{margin:0 0 12px}
         <span><b>good luck</b> — удача</span>
         <span><b>a temple</b> — храм</span>
         <span><b>bells ring</b> — колокола звонят</span>
-        <span><b>to wear</b> — носить, надевать</span>
+        <span><b>to wear</b> — носить (одежду), быть одетым в</span>
         <span><b>waves</b> — волны</span>
       </div>
       <div id="ny1"></div>
@@ -474,14 +473,14 @@ p{margin:0 0 12px}
       <div class="ticks" data-n="4"></div>
 
       <h3>Task 3 · Watch: a Christmas show · 6 min</h3>
-      <div class="task"><b>A trailer — about two minutes.</b> Sabrina Carpenter made a Christmas show with lots of famous guests.
+      <div class="task"><b>A trailer — about a minute and a half.</b> Sabrina Carpenter made a Christmas show with lots of famous guests.
         Watch it once without stopping, then talk.</div>
       <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/fd5Pz38FDQs" title="A Nonsense Christmas with Sabrina Carpenter — trailer"
         allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
       <div class="pair">
-        <div class="line"><b>Before.</b> What do you know about Sabrina Carpenter? Do you know any of her songs?</div>
+        <div class="line"><b>Before.</b> What do you know about Sabrina Carpenter? What makes a show feel like Christmas?</div>
         <div class="line"><b>While you watch.</b> Find five things: colours, clothes, places, decorations. Say them with <b>there is / there are</b>.</div>
-        <div class="line"><b>After.</b> Is the show cozy, crazy or boring? Would you watch the whole show? Why or why not?</div>
+        <div class="line"><b>After.</b> Is the trailer cozy, crazy or boring? Which moment was the funniest? Why?</div>
       </div>
       <div class="ticks" data-n="3"></div>
 
@@ -509,7 +508,7 @@ p{margin:0 0 12px}
         Then I make three predictions about your next year: <i>I think you will…</i> — agree or disagree!</div>
       <div class="ticks" data-n="5"></div>
 
-      <h3>Task 6 · Secret Santa · 6 min</h3>
+      <h3>Task 6 · Secret Santa · 5 min</h3>
       <div class="task"><b>Choose a present for every person</b> and say why: <i>I’d give her… because she…</i></div>
       <div class="gifts"><span>🧦 funny socks</span><span>🎧 headphones</span><span>📚 a book</span><span>🎟️ concert tickets</span>
         <span>🧣 a cozy scarf</span><span>🎲 a board game</span><span>☕ a mug</span><span>🧁 cupcakes</span><span>🪴 a plant</span></div>
@@ -704,7 +703,7 @@ CH.ny1 = { mode: 'quiz', items: [
   { q: 'Where do thousands of Americans go on New Year’s Eve?', o: ['Times Square', 'a temple', 'the beach'] },
   { q: 'When does the giant ball start to drop?', o: ['at 11:59 p.m.', 'at midnight', 'at 11 p.m.'] },
   { q: 'How many grapes do people eat in Spain?', o: ['twelve', 'seven', '108'] },
-  { q: 'Why do they eat the grapes?', o: ['for good luck', 'because they are hungry', 'it’s a game for kids'] },
+  { q: 'Why do they eat the grapes?', o: ['for good luck', 'because they are hungry', 'because it’s a game for kids'] },
   { q: 'In Japan, the temple bells ring…', o: ['108 times', '12 times', 'all night'] },
   { q: 'In Brazil, lots of people wear…', o: ['white clothes', 'red clothes', 'costumes'] },
   { q: 'How many waves do they jump over?', o: ['seven', 'twelve', 'three'] }
@@ -716,7 +715,7 @@ CH.ny2 = { mode: 'learn', items: [
   { q: 'In Spain, people ___ twelve grapes at midnight.', o: ['eat', 'are eating'], why: 'Это традиция, так делают каждый год. Present Simple.' },
   { q: 'What ___ on the 31st? Any plans?', o: ['are you doing', 'do you do'], why: 'Спрашиваем про планы на конкретный день — -ing.' },
   { q: 'Your bag is so heavy! ___ you.', o: ['I’ll help', 'I help'], why: 'Решение прямо сейчас, в момент разговора — will.' },
-  { q: 'Look! ___ outside!', o: ['It’s snowing', 'It snows'], why: 'Look! — это происходит прямо сейчас. -ing.' },
+  { q: 'Tomorrow ___ my cousins.', o: ['we’re visiting', 'we visit'], why: 'Tomorrow — это план на конкретный день. Для планов — am / is / are + -ing.' },
   { q: 'We always ___ tangerines on New Year’s Eve.', o: ['eat', 'will eat'], why: 'Always — всегда, традиция. Present Simple.' }
 ]};
 var BINGO = [
@@ -739,10 +738,8 @@ function bingoCheck(){
   var cells = [].slice.call(document.querySelectorAll('#bingo .bcell'));
   var on = cells.map(function (c) { return c.classList.contains('on'); });
   var lines = [];
-  for (var r = 0; r < 4; r++) for (var c = 0; c < 2; c++) lines.push([r*4+c, r*4+c+1, r*4+c+2]);
-  for (var c2 = 0; c2 < 4; c2++) for (var r2 = 0; r2 < 2; r2++) lines.push([r2*4+c2, (r2+1)*4+c2, (r2+2)*4+c2]);
-  for (var d = 0; d < 2; d++) { lines.push([d*4, d*4+5, d*4+10]); lines.push([d*4+3, d*4+6, d*4+9]); }
-  lines.push([1, 6, 11]); lines.push([2, 5, 8]); lines.push([5, 10, 15]); lines.push([6, 9, 12]);
+  for (var k = 0; k < 4; k++) { lines.push([k*4, k*4+1, k*4+2, k*4+3]); lines.push([k, k+4, k+8, k+12]); }
+  lines.push([0, 5, 10, 15]); lines.push([3, 6, 9, 12]);   /* четыре в ряд: строки, столбцы, две диагонали */
   cells.forEach(function (c) { c.classList.remove('win'); });
   var win = false;
   lines.forEach(function (l) {
@@ -754,12 +751,12 @@ function makeSnow(){
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var old = document.querySelector('.snow'); if (old) old.remove();
   var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-  var s = document.createElement('div'); s.className = 'snow'; s.style.height = h + 'px';
-  var n = Math.min(260, Math.round(h / 32));
+  var s = document.createElement('div'); s.className = 'snow';   /* высота — по body (top:0;bottom:0), сама подстраивается */
+  var n = Math.min(140, Math.round(h / 70));
   for (var i = 0; i < n; i++){
-    var f = document.createElement('span'); f.className = 'flake'; f.textContent = Math.random() < .5 ? '❄' : '•';
+    var f = document.createElement('span'); f.className = 'flake'; f.textContent = Math.random() < .5 ? '❄\uFE0E' : '•';
     f.style.left = (Math.random() * 100) + '%';
-    f.style.top = (Math.random() * h) + 'px';
+    f.style.top = (Math.random() * 100) + '%';
     f.style.fontSize = (8 + Math.random() * 14) + 'px';
     f.style.animationDuration = (6 + Math.random() * 7) + 's';
     f.style.animationDelay = (-Math.random() * 12) + 's';

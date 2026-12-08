@@ -77,7 +77,7 @@
       '<button class="jump" id="ljump">☰</button>' +
       '</div>' +
       '<div class="lframe-wrap"><iframe class="lframe" id="lframe" ' +
-      'src="' + withVer(l.file) + '" title="' + esc(l.title) + '"></iframe></div>' +
+      'allow="fullscreen" allowfullscreen src="' + withVer(l.file) + '" title="' + esc(l.title) + '"></iframe></div>' +
       '<div class="jumplist hidden" id="ljlist"></div>';
     document.body.appendChild(scr);
     document.body.style.overflow = 'hidden';
