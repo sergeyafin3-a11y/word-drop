@@ -1661,4 +1661,70 @@ Do you say sorry first, or do you wait?
 Have you ever broken a promise?
 What do you do when somebody interrupts you?
 Who always supports you, whatever happens?
+# TOPIC | Skins · Hanging Out | 🎸 | 🎳🍔📱
+
+= words
+to hang out - тусоваться, проводить время вместе - 🛋️
+to grab something to eat - перекусить где-нибудь - 🍔
+to be free - быть свободным, без дел - 🗓️
+to be busy - быть занятым - ⏳
+plans - планы - 📅
+to cancel - отменить - ❌
+to bail on somebody - кинуть кого-то, не прийти - 🏃
+flaky - ненадёжный, вечно отменяет - 🌀
+at the last minute - в последний момент - ⏰
+an excuse - отговорка, оправдание - 🙈
+broke - без денег, на мели - 💸
+exhausted - без сил, очень уставший - 😴
+practice - тренировка, репетиция - 🏋️
+a rain check - перенос на потом - ☔
+a group chat - общий чат - 💬
+on my way - уже еду, уже иду - 🚶
+to run late - опаздывать - 🏃
+mate - друг (так говорят в Британии) - 🇬🇧
+skint - на мели (британское) - 🇬🇧
+knackered - без сил (британское) - 🇬🇧
+
+= phrases
+What are you up to tonight? - что делаешь вечером? - 🌙
+Are you free on Friday? - ты свободен в пятницу? - 🗓️
+Do you want to hang out? - хочешь потусить? - 🛋️
+Wanna grab something to eat? - перекусим где-нибудь? - 🍔
+Are you down? - ты в деле? идёшь? - 🙌
+Want to come with us? - хочешь с нами? - 👥
+I'm in! - я в деле! - ✅
+Count me in - я с вами - ✅
+Sounds good - звучит неплохо, давай - 👍
+Sure, why not? - конечно, почему нет? - 🤷
+I'd love to - с удовольствием - 😊
+I can't make it - я не смогу прийти - ❌
+Maybe next time - может, в следующий раз - 🔜
+Sorry, I have plans - прости, у меня планы - 📅
+I'll pass - я пас - 🙅
+Can I take a rain check? - давай перенесём? - ☔
+I have to study - мне надо учиться - 📚
+My parents won't let me - родители не пустят - 🚫
+I'm not feeling well - я плохо себя чувствую - 🤒
+I'm broke - я на мели - 💸
+Where should we meet? - где встретимся? - 📍
+Let's meet at the station at seven - встретимся у вокзала в семь - 🚉
+I'm on my way - я уже еду - 🚶
+I'm running late - я опаздываю - 🏃
+I'll be there in ten minutes - буду через десять минут - ⏱️
+I'm outside - я у входа - 🚪
+Text me when you get there - напиши, когда доберёшься - 📱
+Something came up - кое-что случилось - ⚡
+He always bails on us - он вечно нас кидает - 🏃
+What are you doing tonight? - какие планы на вечер? - 🌙
+I'm meeting Sid at seven - я встречаюсь с Сидом в семь - 🕖
+
+= questions
+What are you doing this weekend?
+What do you usually do on Friday nights?
+Who do you usually hang out with?
+What is your favourite excuse when you don't want to go?
+Have you ever bailed on a friend?
+Is it OK to cancel plans at the last minute?
+Where do you and your friends usually meet?
+Are you usually on time or running late?
 `;
