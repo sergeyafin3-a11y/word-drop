@@ -1664,40 +1664,42 @@ Who always supports you, whatever happens?
 # TOPIC | New Year | 🎄 | 🎄🎆🎁
 
 = words
-New Year's Eve - 31 декабря, канун Нового года - 🌃
-at midnight - в полночь - 🕛
-the countdown - обратный отсчёт - ⏱️
-fireworks - салют, фейерверк - 🎆
-a sparkler - бенгальский огонь - ✨
+to celebrate New Year's Eve - встречать Новый год, отмечать 31 декабря - 🌃
+to count down to midnight - вести обратный отсчёт до полуночи - 🕛
 to make a wish - загадать желание - 🌠
+to watch the fireworks - смотреть салют - 🎆
+to light a sparkler - зажечь бенгальский огонь - ✨
 to stay up late - не ложиться допоздна - 🌙
 to decorate the tree - наряжать ёлку - 🎄
-ornaments - ёлочные игрушки - 🔴
-string lights - гирлянда - 💡
+to hang ornaments - вешать ёлочные игрушки - 🔴
+to put up string lights - повесить гирлянду - 💡
 to wrap a present - упаковать подарок - 🎀
 to unwrap a present - распаковать подарок - 🎁
-Secret Santa - тайный Санта - 🎅
-a holiday dinner - праздничный ужин - 🍽️
+to play Secret Santa - играть в тайного Санту - 🎅
+to have a holiday dinner - сесть за праздничный ужин - 🍽️
 to set the table - накрыть на стол - 🍴
-tangerines - мандарины - 🍊
-hot chocolate - горячий шоколад - ☕
-leftovers - остатки еды на следующий день - 🥡
+to make Olivier salad - делать оливье - 🥗
+to peel tangerines - чистить мандарины - 🍊
+to drink hot chocolate - пить горячий шоколад - ☕
+to eat leftovers - доедать то, что осталось с праздника - 🥡
 to go sledding - кататься на санках - 🛷
-a snowball fight - игра в снежки - ❄️
+to go to the ice rink - пойти на каток - ⛸️
+to have a snowball fight - играть в снежки - ❄️
 to build a snowman - слепить снеговика - ⛄
+to take holiday photos - делать праздничные фото - 📸
+to wear a holiday sweater - носить новогодний свитер - 🧶
+to have a cozy night at home - провести уютный вечер дома - 🛋️
+to watch a holiday movie - смотреть новогодний фильм - 🎬
 to sleep in - отоспаться, поспать подольше - 😴
-cozy - уютный - 🧣
-festive - праздничный - 🎉
-a resolution - обещание себе на новый год - 📝
-a tradition - традиция - 🏮
-to celebrate - праздновать - 🥳
-to count down - вести обратный отсчёт - 🔢
-to hug - обниматься - 🤗
-to cheer - радостно кричать - 📣
-grapes - виноград - 🍇
-good luck - удача - 🍀
-a temple - храм - 🛕
-waves - волны - 🌊
+to spend time with family - проводить время с семьёй - 👨‍👩‍👧
+to call your grandparents - позвонить бабушке и дедушке - 📞
+to make a resolution - дать себе обещание на новый год - 📝
+to start a new tradition - начать новую традицию - 🏮
+to hug your family - обнять родных - 🤗
+to eat twelve grapes - съесть двенадцать виноградин - 🍇
+to bring good luck - приносить удачу - 🍀
+to visit a temple - сходить в храм - 🛕
+to jump over the waves - прыгать через волны - 🌊
 
 = phrases
 Happy New Year! - с Новым годом! - 🎆
