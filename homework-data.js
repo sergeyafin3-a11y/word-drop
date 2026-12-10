@@ -25,7 +25,7 @@ window.HOMEWORK = [
     id: 'hw-newyear',                 // id не менять: к нему привязан прогресс
     topic: 'New Year',
     title: 'Happy New Year: homework',
-    sub: 'Слова и фразы · текст и тест · видео · выступление · Task 4',
+    sub: 'Слова и фразы · текст и тест · видео · выступление · Task 4 · shadowing',
     emoji: '🎄',
     current: true,
     tasks: [
@@ -34,7 +34,7 @@ window.HOMEWORK = [
            'Листай карточки, пока не будешь знать каждое слово.',
         go: { topic: 'New Year', kind: 'words', act: 'flash' }, btn: '🃏 Open the words' },
       { title: 'New words · Match and Type it',
-        t: 'Там же сыграй в Match (find the pairs), а потом в Type it — пиши слова по памяти. ' +
+        t: 'Сначала Match (find the pairs): Learn → ☰ Menu → 🎄 New Year → 📕 New words → Match. Потом Type it — кнопка ниже, пиши слова по памяти. ' +
            'Готово, когда Type it проходишь почти без ошибок.',
         go: { topic: 'New Year', kind: 'words', act: 'type' }, btn: '⌨️ Type it' },
       { title: 'Speaking phrases',
@@ -47,8 +47,8 @@ window.HOMEWORK = [
         go: { lesson: 'newyear', part: 'Task 1' }, btn: '📖 Open Task 1' },
       { title: 'Task 3 · Watch the film again',
         t: 'Посмотри мультфильм The Invisible Horse ещё раз, внимательно. Подготовься рассказать историю ' +
-           'в 6–8 предложениях: First… Then… After that… In the end… И будь готов к вопросам: ' +
-           'why does Jack think he is too old for Christmas? How does he feel at the start and at the end?',
+           'минимум в пяти предложениях, как на уроке: First… Then… After that… In the end… И будь готов к вопросам: ' +
+           'How does Jack feel at the start and at the end? What changes? Can you be too old for Christmas?',
         go: { lesson: 'newyear', part: 'Task 3' }, btn: '🎬 Open the video' },
       { title: 'My talk · New Year with Jack',
         t: 'Выступление на уроке, 2–3 минуты. Представь: Jack из мультфильма приезжает к тебе на Новый год ' +
@@ -64,7 +64,7 @@ window.HOMEWORK = [
         go: { lesson: 'newyear', part: 'Task 4' }, btn: '✏️ Open Task 4' },
       { title: 'One shadowing (I will check!)',
         t: 'Не забывай про шэдоуинг! Сделай один: вкладка 📝 Homework → прокрути вниз до 🎧 Shadowing · every week → ' +
-           'выбери видео, включи и говори одновременно с человеком. В конце нажми «I did it three times» — ' +
+           'выбери видео, включи и говори одновременно с человеком. В конце нажми «I did it three times» (или «Done again», если видео уже было) — ' +
            'так я увижу дату. I will check!' }
     ]
   },
