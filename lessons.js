@@ -125,7 +125,7 @@
       try {
         var d = frame.contentDocument;
         if (!d) return [];
-        return Array.prototype.slice.call(d.querySelectorAll('h2'));
+        return Array.prototype.slice.call(d.querySelectorAll(l.heads || 'h2'));
       } catch (e) { return []; }
     }
 

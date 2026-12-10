@@ -24,7 +24,8 @@ window.LESSONS = [
     sub: 'Holiday lesson · bingo, reading, video',
     emoji: '🎄',
     file: 'lesson-newyear.html',
-    date: '8 Dec'
+    date: '8 Dec',
+    heads: '.section > h3'        // разделы этого урока — h3: по ним ☰ и кнопки домашки
   },
   {
     id: 'city',

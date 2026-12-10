@@ -19,6 +19,56 @@
    ============================================================ */
 
 window.HOMEWORK = [
+  /* Домашка-задание по новогоднему уроку: список заданий, у каждого кнопка «куда идти».
+     Галочки привязаны к тексту задания (t) — текст не переписывать без нужды. */
+  {
+    id: 'hw-newyear',                 // id не менять: к нему привязан прогресс
+    topic: 'New Year',
+    title: 'Happy New Year: homework',
+    sub: 'Слова и фразы · текст и тест · видео · выступление · Task 4',
+    emoji: '🎄',
+    current: true,
+    tasks: [
+      { title: 'New words · Cards',
+        t: 'Выучи все новогодние слова. Маршрут: Learn → ☰ Menu → 🎄 New Year → 📕 New words → Cards. ' +
+           'Листай карточки, пока не будешь знать каждое слово.',
+        go: { topic: 'New Year', kind: 'words', act: 'flash' }, btn: '🃏 Open the words' },
+      { title: 'New words · Match and Type it',
+        t: 'Там же сыграй в Match (find the pairs), а потом в Type it — пиши слова по памяти. ' +
+           'Готово, когда Type it проходишь почти без ошибок.',
+        go: { topic: 'New Year', kind: 'words', act: 'type' }, btn: '⌨️ Type it' },
+      { title: 'Speaking phrases',
+        t: 'Выучи фразы. Маршрут: Learn → ☰ Menu → 🎄 New Year → 💬 Speaking phrases → Cards. ' +
+           'Каждую фразу скажи вслух. На уроке я говорю по-русски — ты отвечаешь по-английски.',
+        go: { topic: 'New Year', kind: 'phrases', act: 'flash' }, btn: '💬 Open the phrases' },
+      { title: 'Task 1 · Read again and do the test',
+        t: 'Прочитай текст «New Year around the world» ещё раз вслух. Потом пройди тест под текстом. ' +
+           'Ошибся — нажми Start again и пройди заново, пока не будет всё правильно.',
+        go: { lesson: 'newyear', part: 'Task 1' }, btn: '📖 Open Task 1' },
+      { title: 'Task 3 · Watch the film again',
+        t: 'Посмотри мультфильм The Invisible Horse ещё раз, внимательно. Подготовься рассказать историю ' +
+           'в 6–8 предложениях: First… Then… After that… In the end… И будь готов к вопросам: ' +
+           'why does Jack think he is too old for Christmas? How does he feel at the start and at the end?',
+        go: { lesson: 'newyear', part: 'Task 3' }, btn: '🎬 Open the video' },
+      { title: 'My talk · New Year with Jack',
+        t: 'Выступление на уроке, 2–3 минуты. Представь: Jack из мультфильма приезжает к тебе на Новый год ' +
+           '(и его невидимый друг тоже 🐴). Jack думает, что он too old for Christmas. Докажи ему, что Новый год — ' +
+           'это всё ещё магия: расскажи, как вы проведёте 31 декабря и 1 января — утро, вечер, полночь, следующий день. ' +
+           'Возьми минимум 10 слов из темы New Year. Текст целиком не пиши: сделай план из 5 пунктов ' +
+           'с ключевыми словами. Можно показать 2–3 своих фото: ёлка, стол, улица. ' +
+           'Я буду задавать вопросы по ходу — отвечай и рассказывай дальше.',
+        go: { topic: 'New Year', kind: 'words', act: 'flash' }, btn: '📕 Words for the talk' },
+      { title: 'Task 4 · Every year, this year or a promise?',
+        t: 'Посмотри правило (The rule) и сделай Task 4 ещё раз. Если ошибся — прочитай подсказку, ' +
+           'нажми Start again и пройди без ошибок.',
+        go: { lesson: 'newyear', part: 'Task 4' }, btn: '✏️ Open Task 4' },
+      { title: 'One shadowing (I will check!)',
+        t: 'Не забывай про шэдоуинг! Сделай один: вкладка 📝 Homework → прокрути вниз до 🎧 Shadowing · every week → ' +
+           'выбери видео, включи и говори одновременно с человеком. В конце нажми «I did it three times» — ' +
+           'так я увижу дату. I will check!' }
+    ]
+  },
+
   {
     id: 'hw-travel-airport',          // id не менять: к нему привязан прогресс
     topic: 'Travel',
@@ -26,7 +76,7 @@ window.HOMEWORK = [
     title: 'Travel: the whole trip',
     sub: 'Аэропорт → отель → дорога → город · 25 минут',
     emoji: '✈️',
-    current: true,
+    current: false,
     mergeFrom: 'hw-travel-city',      // отметки прежней части 2 переносятся сюда
 
     storyTitle: 'From the Airport to Sunny Bay',

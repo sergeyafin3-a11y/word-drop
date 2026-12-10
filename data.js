@@ -1700,6 +1700,15 @@ to eat twelve grapes - съесть двенадцать виноградин - 
 to bring good luck - приносить удачу - 🍀
 to visit a temple - сходить в храм - 🛕
 to jump over the waves - прыгать через волны - 🌊
+the biggest holiday of the year - самый большой праздник в году - 🏆
+the main winter holiday - главный зимний праздник - ⭐
+thousands of people - тысячи людей - 👥
+a giant ball - огромный шар - 🔮
+the ball drops - шар опускается - ⬇️
+to cheer at midnight - радостно кричать в полночь - 🥳
+a chime of the clock - удар часов - 🔔
+to be too old for Christmas - быть слишком взрослым для Рождества - 🧑
+invisible - невидимый - 👻
 
 = phrases
 Happy New Year! - с Новым годом! - 🎆
