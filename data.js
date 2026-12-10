@@ -1379,6 +1379,90 @@ I'm in a good mood today - у меня сегодня хорошее настр�
 a saint - святой - 😇
 He is not a saint - он не святой - 😇
 
+# NEW WORDS | Lesson 8 Dec · New Year 🎄 | 8 Dec
+
+// --- 1. The big night ---
+to celebrate New Year's Eve - встречать Новый год, отмечать 31 декабря - 🌃
+to count down to midnight - вести обратный отсчёт до полуночи - 🕛
+to make a wish - загадать желание - 🌠
+to watch the fireworks - смотреть салют - 🎆
+to light a sparkler - зажечь бенгальский огонь - ✨
+to stay up late - не ложиться допоздна - 🌙
+
+// --- 2. The tree & presents ---
+to decorate the tree - наряжать ёлку - 🎄
+to hang ornaments - вешать ёлочные игрушки - 🔴
+to put up string lights - повесить гирлянду - 💡
+to wrap a present - упаковать подарок - 🎀
+to unwrap a present - распаковать подарок - 🎁
+to play Secret Santa - играть в тайного Санту - 🎅
+
+// --- 3. Food ---
+to have a holiday dinner - сесть за праздничный ужин - 🍽️
+to set the table - накрыть на стол - 🍴
+to make Olivier salad - делать оливье - 🥗
+to peel tangerines - чистить мандарины - 🍊
+to drink hot chocolate - пить горячий шоколад - ☕
+to eat leftovers - доедать то, что осталось с праздника - 🥡
+
+// --- 4. Winter fun ---
+to go sledding - кататься на санках - 🛷
+to go to the ice rink - пойти на каток - ⛸️
+to have a snowball fight - играть в снежки - ❄️
+to build a snowman - слепить снеговика - ⛄
+to take holiday photos - делать праздничные фото - 📸
+to wear a holiday sweater - носить новогодний свитер - 🧶
+
+// --- 5. Cozy days ---
+to have a cozy night at home - провести уютный вечер дома - 🛋️
+to watch a holiday movie - смотреть новогодний фильм - 🎬
+to sleep in - отоспаться, поспать подольше - 😴
+to spend time with family - проводить время с семьёй - 👨‍👩‍👧
+to call your grandparents - позвонить бабушке и дедушке - 📞
+to make a resolution - дать себе обещание на новый год - 📝
+
+// --- 6. Say it ---
+Happy New Year! - с Новым годом! - 🎆
+Happy holidays! - с праздниками! - 🎄
+Same to you! - и тебя тоже! - 🙌
+What are you doing for New Year's? - что делаешь на Новый год? - 📅
+I can't wait! - жду не дождусь! - 🤩
+My New Year's resolution is to get up earlier - я обещаю себе в новом году вставать раньше - 📝
+
+// --- 7. From the text: New Year around the world ---
+the biggest holiday - самый большой праздник - 🏆
+to decorate - украшать, наряжать - 🎄
+the clock strikes twelve - часы бьют двенадцать - 🕛
+When the clock strikes twelve, everybody makes a wish - когда часы бьют двенадцать, все загадывают желание - 🌠
+the main - главный - ⭐
+thousands of - тысячи - 👥
+giant - огромный - 🦣
+to drop - опускаться, падать - ⬇️
+to count down - вести обратный отсчёт - 🔟
+to hug - обниматься - 🤗
+to hug your family - обнять родных - 🤗
+to cheer - радостно кричать - 🥳
+grapes - виноград - 🍇
+to eat twelve grapes - съесть двенадцать виноградин - 🍇
+a chime - удар часов - 🔔
+it's supposed to - считается, что - 💭
+It's supposed to bring good luck - считается, что это приносит удачу - 🍀
+good luck - удача - 🍀
+to bring good luck - приносить удачу - 🍀
+a temple - храм - 🛕
+to visit a temple - сходить в храм - 🛕
+bells ring - колокола звонят - 🔔
+to wear - носить (одежду), быть одетым в - 👕
+waves - волны - 🌊
+to jump over the waves - прыгать через волны - 🌊
+to start a new tradition - начать новую традицию - 🏮
+
+// --- 8. Every year, this year or a promise? ---
+We always decorate the tree on the 30th - мы всегда наряжаем ёлку тридцатого - 🎄
+This year we're going to my grandma's - в этом году мы едем к бабушке - 🏡
+I'll help you! - я помогу! - 🤝
+I won't eat chips every day - я не буду есть чипсы каждый день - 🙅
+
 # TOPIC | Travel · Hotel & City | 🏨 | 🏨🗺️🚏
 = frames
 At the hotel I
