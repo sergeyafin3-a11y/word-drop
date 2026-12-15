@@ -620,7 +620,7 @@ window.GRAMMAR = [
         ['I wish I… (other verbs)', 'verb in the <b>Past</b>', 'I wish I <b>lived</b> by the sea · I wish I <b>knew</b> her number'],
         ['I wish it / you… (to be)', '<b>were</b>', 'I wish it <b>were</b> summer · I wish you <b>were</b> here']
       ],
-      note: 'The wish is about <b>now</b>, but the verb looks like the Past. It is not a real past — it shows that this is <b>not true now</b>. After <b>wish</b> we do not say can or have.'
+      note: 'The wish is about <b>now</b>, but the verb looks like the Past. It is not a real past — it shows that this is <b>not true now</b>. After <b>wish</b> we do not say <b>can</b> or <b>have / has</b> for the present.'
     },
     rule: 'Use I wish + a past form when you want something that you do not have now: I do not have time → I wish I had time.',
     bad: 'I wish I can sing · I wish I have more time',
@@ -629,7 +629,7 @@ window.GRAMMAR = [
       { en: 'I wish I could go back to that summer', ru: 'как бы я хотел вернуться в то лето' },
       { en: 'I wish I had more time with my friends', ru: 'жаль, что у меня мало времени с друзьями' },
       { en: 'I wish I lived by the sea', ru: 'как бы я хотел жить у моря' },
-      { en: 'I wish it were summer', ru: 'хоть бы сейчас было лето' }
+      { en: 'I wish it were summer', ru: 'вот бы сейчас было лето' }
     ],
     drill: [
       'I wish I ___ (can) play the guitar. | could | can / could / would',
@@ -663,7 +663,7 @@ window.GRAMMAR = [
       'I wish my friends ___ (live) in my city. | lived | live / lived / living',
       'I wish I ___ (have) a time machine. | had | have / had / having',
       'I wish I ___ (can) stay longer. | could | can / could / will can',
-      'I wish we ___ (have) a day off tomorrow. | had | have / had / would have',
+      'I wish we ___ (have) a day off tomorrow. | had | have / had / has',
       'It is cold today. I wish it ___ (be) warm. | were | is / were / will be',
       "I don't have a bike. I wish I ___ (have) one. | had | have / had / has",
       "I can't sing. I wish I ___ (can) sing. | could | can / could / will can",
@@ -672,10 +672,10 @@ window.GRAMMAR = [
     say: [
       { ru: 'как бы я хотел вернуться в то лето', en: 'I wish I could go back to that summer' },
       { ru: 'жаль, что у меня мало времени', en: 'I wish I had more time' },
-      { ru: 'хоть бы сейчас было лето', en: 'I wish it were summer' },
+      { ru: 'вот бы сейчас было лето', en: 'I wish it were summer' },
       { ru: 'как бы я хотел жить у моря', en: 'I wish I lived by the sea' },
       { ru: 'жаль, что тебя здесь нет', en: 'I wish you were here' },
-      { ru: 'как бы я хотела говорить по-французски', en: 'I wish I could speak French' }
+      { ru: 'как бы я хотел говорить по-французски', en: 'I wish I could speak French' }
     ]
   }
 
