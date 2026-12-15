@@ -1858,7 +1858,7 @@ This song makes me feel happy and nervous at the same time - от этой пе�
 Is "honeybee" a happy song or a sad song? Why?
 Can love be happy and scary at the same time?
 What animal or thing is your best friend like?
-What is the most important in a song: the words, the music or the voice?
+What is the most important thing in a song: the words, the music or the voice?
 Do you ever learn English words from songs?
 Do you keep your promises?
 Which song do you listen to the most? Why?
