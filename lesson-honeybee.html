@@ -347,21 +347,6 @@ p{margin:0 0 12px}
 .pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .pic figcaption{padding:9px 12px;font-weight:800;font-size:15px}
 .pic figcaption b{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;margin-right:6px;font-size:13px}
-/* части песни и словарь-справочник */
-.sec{border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0;background:var(--white)}
-.stag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#fff;background:var(--accent);border-radius:999px;padding:4px 11px}
-.sec h4{margin:9px 0 4px}
-.gist{margin:0 0 6px;font-weight:600}
-.hchip .t{display:block}
-.hchip small{display:block;font-weight:700;font-size:12.5px;opacity:.9;margin-top:3px}
-.hchip.no{text-decoration:none}
-.hchip.no .t{text-decoration:line-through}
-.srev{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-weight:700;line-height:1.45}
-.sec.open .srev{display:block}
-.wbank{margin:14px 0}
-.wbank summary{cursor:pointer;font-weight:800;padding:12px 14px;border-radius:14px;background:var(--accent-soft);list-style:none}
-.wbank summary::-webkit-details-marker{display:none}
-.wbank[open] summary{margin-bottom:12px}
 /* чтение */
 .article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 18px 8px;font-size:17.5px;line-height:1.7}
 .article h4{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:28px;color:var(--accent);margin-bottom:8px}
@@ -381,47 +366,26 @@ p{margin:0 0 12px}
       <div class="glow"></div>
       <div class="kicker">Song lesson · Olivia Rodrigo</div>
       <h1>honey<br>bee</h1>
-      <p>A new love song, a lot of talking — and one sneaky cricket.</p>
-      <div class="chips"><span>listening</span><span>reading</span><span>promises</span><span>talking</span></div>
+      <p>A new love song, a lot of new words, a lot of talking — and one sneaky cricket.</p>
+      <div class="chips"><span>listening</span><span>feelings</span><span>promises</span><span>your playlist</span></div>
     </div>
 
     <div class="section">
       <div class="section-head">
         <div><div class="kicker">Song lesson</div><h2>honeybee</h2></div>
-        <span class="time">40 min</span>
+        <span class="time">60 min</span>
       </div>
       <p class="teacher">Tap any phrase to hear it.</p>
 
-      <h3>Warm-up · New Year words · 5 min</h3>
+      <h3>Warm-up · New Year words · 6 min</h3>
       <div class="task"><b>Homework check.</b> Tap a verb, then its partner. Right pair — it turns green.
-        Then say a sentence with three of the pairs: <i>We always peel tangerines on December 31st.</i></div>
+        Then say one sentence with each of four pairs: <i>We always peel tangerines on December 31st.</i></div>
       <div id="mt1" class="mtch"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildMatch('mt1')">Start again</button>
         <span class="score" id="mt1-score"></span></div>
-      <div class="ticks" data-n="3"></div>
+      <div class="ticks" data-n="4"></div>
 
-      <h3>Task 1 · Listen: honeybee · 7 min</h3>
-      <div class="task"><b>The official lyric video.</b> Think first: when you really like somebody, do you feel happy, nervous or both?
-        Then listen once and enjoy it.</div>
-      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/60rlboK94mE" title="Olivia Rodrigo - honeybee (Lyric Video)"
-        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-      <div class="task"><b>Listen again · tap the words you hear.</b> Then press Check.</div>
-      <div id="hear1" class="hear"></div>
-      <div class="task"><b>Four quick questions.</b></div>
-      <div id="hb1"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hb1')">Start again</button>
-        <span class="score" id="hb1-score"></span></div>
-      <div class="pair">
-        <div class="line"><b>Did you know?</b> Olivia wrote “honeybee” alone at her piano, in about thirty minutes.
-          At the very start of the recording you can hear a cricket!</div>
-      </div>
-
-      <h3>Task 2 · Read &amp; translate the song · 12 min</h3>
-      <div class="task"><b>Four parts, three minutes each.</b> Open the lyric video and pause at the start of each part. Read it out loud and
-        find the ideas inside it: tap the phrases that match, then press Check. Translate the part in your own words —
-        and only then press <b>Show the meaning</b>.</div>
-      <div id="songmap"></div>
-      <details class="wbank"><summary>📚 Word bank — all the new words (tap to open)</summary>
+      <h3>The words · 8 min</h3>
       <div class="vgrid">
         <div class="vcard"><h4>💗 Feelings</h4>
           <div class="phrase"><span class="en">to be in love with someone</span><span class="ru">быть влюблённым в кого-то</span></div>
@@ -472,7 +436,75 @@ p{margin:0 0 12px}
           <div class="phrase"><span class="en">I can’t stop listening to it!</span><span class="ru">не могу перестать её слушать!</span></div>
         </div>
       </div>
-      </details>
+
+      <h3>Task 1 · Listen: honeybee · 10 min</h3>
+      <div class="task"><b>A new song from Olivia’s third album.</b> It is the official lyric video.
+        Listen once and just enjoy it. Then listen again and do the tasks.</div>
+      <div class="pair">
+        <div class="line"><b>Before.</b> When you really like somebody, do you feel happy, nervous or both? Why?</div>
+        <div class="line"><b>Listen 1.</b> Close your eyes. Is the mood happy, sad or both?</div>
+      </div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/60rlboK94mE" title="Olivia Rodrigo - honeybee (Lyric Video)"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="task"><b>Listen 2 · Which words do you hear?</b> Tap the words from the song. Then press Check.</div>
+      <div id="hear1" class="hear"></div>
+      <div class="task"><b>Listen 3 · Answer the questions.</b></div>
+      <div id="hb1"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hb1')">Start again</button>
+        <span class="score" id="hb1-score"></span></div>
+      <div class="pair">
+        <div class="line"><b>After.</b> Which part do you like most? Is the voice soft or strong? What is the music like?</div>
+      </div>
+      <div class="ticks" data-n="3"></div>
+
+      <h3>Task 2 · Read: the story behind the song · 7 min</h3>
+      <div class="task"><b>Read it out loud.</b> The pink words are below with a translation. Then answer the questions.</div>
+      <div class="article">
+        <h4>The story behind “honeybee”</h4>
+        <p>Olivia Rodrigo is an American singer and songwriter. In June 2026 she <mark>released</mark> her third
+          <mark>album</mark>: <i>you seem pretty sad for a girl so in love</i>. It has thirteen songs.</p>
+        <p>“honeybee” is the third song on the album. It is a love song, and Olivia wrote it
+          <mark>by herself</mark> — at her piano at home, in about thirty minutes! It was the first song she wrote for the album.</p>
+        <p>The song is sweet, but it is also a little scary. Olivia <mark>compares</mark> the person she loves to a
+          honeybee. A bee is sweet, but it can <mark>fly away</mark> — and it can <mark>sting</mark>. When you really love
+          somebody, you are happy, but you are also <mark>afraid to lose</mark> them.</p>
+        <p>There is a funny <mark>detail</mark> in the recording, too. At the beginning of the song you can hear a
+          <mark>cricket</mark>! Olivia says it tried to <mark>ruin</mark> a lot of her <mark>takes</mark>.</p>
+        <p>And you? Is it a happy song or a sad song for you?</p>
+      </div>
+      <div class="gloss">
+        <span><b>to release</b> — выпустить</span>
+        <span><b>an album</b> — альбом</span>
+        <span><b>by herself</b> — сама, без помощи</span>
+        <span><b>to compare</b> — сравнивать</span>
+        <span><b>to fly away</b> — улететь</span>
+        <span><b>to sting</b> — жалить</span>
+        <span><b>afraid to lose</b> — бояться потерять</span>
+        <span><b>a detail</b> — деталь</span>
+        <span><b>a cricket</b> — сверчок</span>
+        <span><b>to ruin</b> — испортить</span>
+        <span><b>a take</b> — дубль (запись)</span>
+      </div>
+      <div id="hb2"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hb2')">Start again</button>
+        <span class="score" id="hb2-score"></span></div>
+
+      <h3>Task 3 · Picture it · 7 min</h3>
+      <div class="task"><b>Choose a picture and describe it for 30 seconds.</b> What can you see? Where is it?
+        How does it feel? Then decide: which picture goes best with the song, and why?</div>
+      <div class="pics">
+        <figure class="pic"><img src="hb-stars.jpg" alt="Shooting stars and pink northern lights over a beach at night">
+          <figcaption><b>1</b> The night sky</figcaption></figure>
+        <figure class="pic"><img src="hb-bee.jpg" alt="A honey bee on a pink flower">
+          <figcaption><b>2</b> A honey bee</figcaption></figure>
+        <figure class="pic"><img src="hb-stage.jpg" alt="A singer on a stage covered with pink and white flowers">
+          <figcaption><b>3</b> A singer on stage</figcaption></figure>
+      </div>
+      <div class="wordbank">
+        <span>In the picture I can see…</span><span>In the background there is…</span><span>On the left / on the right…</span>
+        <span>It looks…</span><span>It makes me feel…</span><span>It goes with the song because…</span>
+      </div>
+      <div class="ticks" data-n="3"></div>
 
       <h3>The rule · promises and hopes · 3 min</h3>
       <div class="gram">
@@ -482,39 +514,46 @@ p{margin:0 0 12px}
           <tr><td>I’ll…</td><td>will — an offer, a decision now<br><i>It’s late! I<b>’ll walk</b> you home.</i></td></tr>
           <tr><td>I hope</td><td>I hope + will, or short answers<br><i>I hope you <b>will like</b> it. — I <b>hope so</b>!</i></td></tr>
         </table>
-        <div class="ex">Promises and offers — will / won’t. Plans — -ing. Habits — Present Simple.</div>
+        <div class="ex">Promises and offers — will / won’t. Plans and right now — -ing. Habits — Present Simple.</div>
       </div>
 
-      <h3>Task 3 · Promise, plan or habit? · 4 min</h3>
+      <h3>Task 4 · Promise, plan or habit? · 4 min</h3>
       <div class="task"><b>Tap the right form.</b> A wrong tap shows you why.</div>
       <div id="hb3"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hb3')">Start again</button>
         <span class="score" id="hb3-score"></span></div>
 
-      <h3>Task 4 · Talk about the song · 9 min</h3>
-      <div class="pics">
-        <figure class="pic"><img src="hb-bee.jpg" alt="A honey bee on a pink flower">
-          <figcaption><b>1</b> A honey bee</figcaption></figure>
-        <figure class="pic"><img src="hb-stage.jpg" alt="Olivia Rodrigo lying in pink and white flowers on a stage">
-          <figcaption><b>2</b> Lying in flowers</figcaption></figure>
-        <figure class="pic"><img src="dk-blue.jpg" alt="Olivia Rodrigo singing into a microphone on a blue stage, a guitarist behind her">
-          <figcaption><b>3</b> Blue light</figcaption></figure>
-      </div>
+      <h3>Task 5 · Talk about the song · 10 min</h3>
       <div class="pair">
-        <div class="line"><b>The cover.</b> Choose a photo for the cover of “honeybee”. Why that one?</div>
-        <div class="line"><b>Happy or sad?</b> Is “honeybee” a happy song or a sad song? Or both?</div>
-        <div class="line"><b>The honeybee.</b> A bee is sweet, but it can sting. What animal or thing is your best friend like?</div>
-        <div class="line"><b>Your part.</b> Which part of the song is yours? What does it make you think of?</div>
+        <div class="line"><b>Happy or sad?</b> Is “honeybee” a happy song or a sad song? Or both? Why?</div>
+        <div class="line"><b>Both at once.</b> The song is happy and scary at the same time. Can love be like that? When do you feel like that?</div>
+        <div class="line"><b>The honeybee.</b> A bee is sweet, but it can sting. What animal or thing is your best friend like? Why?</div>
+        <div class="line"><b>A good song.</b> Words, music or voice — what is the most important thing for you? Why?</div>
+        <div class="line"><b>English from songs.</b> Do you listen to the words? Tell me about one new English word you learned from a song.</div>
         <div class="line"><b>Promises.</b> Do you keep your promises? Tell me about a promise you made — and kept!</div>
       </div>
-      <div class="ticks" data-n="5"></div>
+      <div class="ticks" data-n="6"></div>
+
+      <h3>Task 6 · Recommend a song · 5 min</h3>
+      <div class="task"><b>Your turn.</b> Tell me about a song you love — in five sentences. Then I ask you three questions.</div>
+      <div class="wordbank">
+        <span>The song is called…</span><span>It’s by…</span><span>It’s about…</span><span>It makes me feel…</span>
+        <span>My favourite part is…</span><span>I recommend it because…</span>
+      </div>
+      <div class="pair">
+        <div class="line">❓ When do you listen to it?</div>
+        <div class="line">❓ Who showed you this song?</div>
+        <div class="line">❓ Would you like to see this singer live?</div>
+      </div>
+      <div class="ticks" data-n="3"></div>
 
       <h3>Extra · Would you rather?</h3>
       <div class="wordbank">
-        <span>write a song or sing a song on stage?</span><span>a love song or a party song?</span>
-        <span>listen to your favourite song every day or never again?</span><span>have a great voice or play an instrument really well?</span>
+        <span>write a song or sing a song on stage?</span><span>go to a concert alone or with friends?</span>
+        <span>a love song or a party song?</span><span>listen to your favourite song every day or never again?</span>
+        <span>have a great voice or play an instrument really well?</span><span>meet your favourite singer or get free concert tickets?</span>
       </div>
-      <div class="ticks" data-n="4"></div>
+      <div class="ticks" data-n="6"></div>
 
       <div class="band hw">Homework 🎧 · Learn → ☰ Menu → 🐝 Olivia Rodrigo → New words: Cards, Match, Type it ·
         🎙 Send me a voice message: your song in five sentences.</div>
@@ -523,9 +562,9 @@ p{margin:0 0 12px}
 
   <div class="credits">
     Photos via Wikimedia Commons under free licences: singer — Justin Higuchi, CC BY 2.0 ·
-    stage with flowers — TDKR Chicago 101, CC0 · blue stage — Justin Higuchi, CC BY 2.0 ·
+    stage with flowers — TDKR Chicago 101, CC0 · stars and northern lights — Stephan Sprinz, CC BY 4.0 ·
     honey bee — Conall, CC BY 4.0. Video — Olivia Rodrigo’s official YouTube channel (VEVO).
-    Facts about the song — Songfacts and Olivia’s interviews. The lyrics are not printed here: read them in the official lyric video.
+    Facts about the song — Songfacts and Olivia’s interviews. The lyrics are not printed here: listen to the song in the video.
   </div>
 </div>
 
@@ -689,8 +728,8 @@ document.addEventListener('click', function (e) {
 
 /* ---------- разминка: соедини пары (слова новогоднего урока) ---------- */
 var MT = { mt1: { pairs: [
-  ['to peel', 'tangerines'], ['to set', 'the table'], ['to hang', 'ornaments'],
-  ['to make', 'a wish'], ['to wrap', 'a present'], ['to go', 'sledding']
+  ['to peel', 'tangerines'], ['to set', 'the table'], ['to hang', 'ornaments'], ['to make', 'a wish'],
+  ['to wrap', 'a present'], ['to go', 'sledding'], ['to eat', 'leftovers'], ['to count down', 'to midnight']
 ]}};
 function matchScore(id){
   var m = MT[id], s = document.getElementById(id + '-score');
@@ -777,86 +816,27 @@ CH.hb1 = { mode: 'quiz', items: [
   { q: 'What animal can you hear at the very start of the song?', o: ['a cricket', 'a bird', 'a dog'] },
   { q: 'In the song, the “honeybee” is…', o: ['the person she loves', 'a real bee in the garden', 'her little sister'] },
   { q: 'Where do they go at night?', o: ['for a walk in the park', 'to a party', 'to the cinema'] },
+  { q: 'When she is with this person, in the dark she is…', o: ['not scared', 'very scared', 'angry'] },
+  { q: 'It is hard for her to describe her feelings. She wants to be…', o: ['honest', 'funny', 'short'] },
   { q: 'The song is happy, but it is also a little…', o: ['scary', 'funny', 'boring'] }
+]};
+CH.hb2 = { mode: 'quiz', items: [
+  { q: 'How many songs are on the album?', o: ['thirteen', 'nine', 'twenty'] },
+  { q: 'Which song on the album is “honeybee”?', o: ['the third', 'the first', 'the last'] },
+  { q: 'How long did Olivia need to write “honeybee”?', o: ['about thirty minutes', 'one week', 'a whole year'] },
+  { q: 'Where did she write it?', o: ['at her piano at home', 'in a hotel', 'on a plane'] },
+  { q: 'Who wrote “honeybee”?', o: ['Olivia, completely by herself', 'Olivia and her teacher', 'a famous band'] },
+  { q: 'Why does she compare the person to a honeybee?', o: ['A bee is sweet, but it can fly away and sting.', 'A bee is big and strong.', 'A bee makes music.'] }
 ]};
 CH.hb3 = { mode: 'learn', items: [
   { q: 'I promise I ___ your secret to anyone!', o: ['won’t tell', 'don’t tell'], why: 'I promise — это обещание. Обещания — will / won’t.' },
   { q: 'It’s dark and late! ___ you home.', o: ['I’ll walk', 'I walk'], why: 'Предлагаем помощь прямо сейчас, в момент разговора — will.' },
   { q: 'Every night my brother ___ me home from the park.', o: ['walks', 'will walk'], why: 'Every night — это привычка. Present Simple, и у brother (he) окончание -s.' },
+  { q: 'Look! They ___ at the stars right now.', o: ['are looking', 'look'], why: 'Right now — прямо сейчас, в эту минуту. Present Continuous: am / is / are + -ing.' },
   { q: 'I swear I ___ late again!', o: ['won’t be', 'don’t be'], why: 'I swear — это клятва, то есть обещание. will / won’t.' },
   { q: 'Tomorrow we ___ to a concert. We have the tickets!', o: ['are going', 'go'], why: 'Tomorrow и билеты уже есть — это план. Для планов — am / is / are + -ing.' },
   { q: 'She always ___ her promises.', o: ['keeps', 'is keeping'], why: 'Always — всегда, привычка. Present Simple, и у she окончание -s.' }
 ]};
-
-/* ---------- читаем и переводим: части песни ---------- */
-var SONG = [
-  { tag: 'Verse 1', title: 'Falling for someone',
-    gist: 'She meets someone special. They walk in the dark, climb a fence in the park, and she loves the way he looks at her.',
-    ru: 'Она встретила особенного человека: они гуляют в темноте, перелезают через забор в парке, и ей нравится, как он на неё смотрит.',
-    yes: [['to walk in the dark', 'гулять в темноте'], ['to climb over a fence', 'перелезть через забор'], ['the way he looks at you', 'то, как он на тебя смотрит']],
-    no: ['to miss the bus', 'to cook dinner'] },
-  { tag: 'Chorus', title: 'Hard to say',
-    gist: 'It is hard to describe her feelings honestly. Even when she is quiet, she promises that she loves him — and she is afraid of the day he goes away.',
-    ru: 'Ей трудно честно описать свои чувства. Даже молча она обещает, что любит его, и боится дня, когда он уйдёт.',
-    yes: [['hard to describe', 'трудно описать'], ['to make a promise', 'дать обещание'], ['to be afraid of losing someone', 'бояться потерять кого-то']],
-    no: ['to win a game', 'to be late for school'] },
-  { tag: 'Verse 2', title: 'Together',
-    gist: 'He picks her up and walks her home. She wants him to keep her company, and next to him she is not scared of the dark.',
-    ru: 'Он забирает её и провожает домой. Она просит составить ей компанию, и рядом с ним в темноте ей не страшно.',
-    yes: [['to pick someone up', 'забрать кого-то'], ['to walk someone home', 'проводить до дома'], ['to keep someone company', 'составить компанию']],
-    no: ['to ride a horse', 'to lose a key'] },
-  { tag: 'Verse 2 · end', title: 'Everything is ours',
-    gist: 'She sees shooting stars and fast cars, and everything she owns starts to feel shared.',
-    ru: 'Падающие звёзды, быстрые машины — и всё, что у неё есть, как будто стало общим.',
-    yes: [['a shooting star', 'падающая звезда'], ['a racing car', 'гоночная машина'], ['to share everything', 'делить всё на двоих']],
-    no: ['a sunny beach', 'a school bag'] }
-];
-function buildSong(){
-  var box = document.getElementById('songmap');
-  if (!box) return;
-  box.innerHTML = SONG.map(function (s, i) {
-    var items = chShuffle(s.yes.map(function (p) { return [p[0], p[1], 1]; }).concat(s.no.map(function (p) { return [p, '', 0]; })));
-    return '<div class="sec" data-i="' + i + '"><div class="stag">' + s.tag + '</div><h4>' + s.title + '</h4>' +
-      '<p class="gist">' + s.gist + '</p>' +
-      '<div class="hchips">' + items.map(function (x) {
-        return '<button class="hchip" type="button" data-y="' + x[2] + '" data-ru="' + x[1] + '"><span class="t">' + x[0] + '</span></button>';
-      }).join('') + '</div>' +
-      '<div class="row-btn"><button class="btn" type="button" data-act="check">Check</button>' +
-      '<button class="btn ghost" type="button" data-act="meaning">Show the meaning</button><span class="score"></span></div>' +
-      '<div class="srev">🇷🇺 ' + s.ru + '</div></div>';
-  }).join('');
-}
-function initSong(){
-  var box = document.getElementById('songmap');
-  if (!box) return;
-  function reset(sec){
-    sec.querySelectorAll('.hchip').forEach(function (c) {
-      c.classList.remove('ok', 'no', 'miss');
-      var sm = c.querySelector('small'); if (sm) sm.remove();
-    });
-    sec.querySelector('.score').textContent = '';
-  }
-  box.addEventListener('click', function (e) {
-    var sec = e.target.closest('.sec');
-    if (!sec || !box.contains(sec)) return;
-    var c = e.target.closest('.hchip'), a = e.target.closest('[data-act]');
-    if (c){ reset(sec); c.classList.toggle('on'); say(c.querySelector('.t').textContent); return; }
-    if (!a) return;
-    if (a.dataset.act === 'meaning'){ sec.classList.toggle('open'); return; }
-    var good = 0, total = 0;
-    sec.querySelectorAll('.hchip').forEach(function (x) {
-      var yes = x.dataset.y === '1', on = x.classList.contains('on');
-      x.classList.remove('ok', 'no', 'miss');
-      var sm = x.querySelector('small'); if (sm) sm.remove();
-      if (yes) total++;
-      if (yes && on){ x.classList.add('ok'); good++; }
-      else if (!yes && on){ x.classList.add('no'); }
-      else if (yes && !on){ x.classList.add('miss'); }
-      if (yes){ var s2 = document.createElement('small'); s2.textContent = x.dataset.ru; x.appendChild(s2); }
-    });
-    sec.querySelector('.score').textContent = good + ' / ' + total;
-  });
-}
 
 /* ---------- искры ---------- */
 function makeSparks(){
@@ -882,8 +862,8 @@ document.addEventListener('DOMContentLoaded', function(){
   buildMatch('mt1'); initMatch('mt1');
   buildHear('hear1'); initHear('hear1');
   buildChoice('hb1'); initChoice('hb1');
+  buildChoice('hb2'); initChoice('hb2');
   buildChoice('hb3'); initChoice('hb3');
-  buildSong(); initSong();
   document.body.style.position = 'relative';
   makeSparks();
   window.addEventListener('load', makeSparks);
