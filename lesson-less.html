@@ -363,6 +363,7 @@ body{background:var(--paper);color:var(--ink)}
 .mbtn.ok{border-color:#2C7A5B;background:#173D31;color:#8EE0BE;pointer-events:none}
 .mbtn.no{border-color:#D1274F;background:#3A1B2A;color:#FFB3C6;animation:shk .3s}
 @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.mbtn.no{animation:none}}
 /* прослушивание: какие слова слышишь */
 .hear .hchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .hchip{border:2px solid var(--line);background:var(--accent-soft);border-radius:999px;padding:9px 15px;
@@ -502,8 +503,8 @@ body{background:var(--paper);color:var(--ink)}
         <p>It is a sad <mark>ballad</mark> — a slow, quiet song. It is about one moment: you <mark>realize</mark> that your
           relationship is <mark>over</mark>, but you are not ready to say goodbye. The title has an idea inside:
           if two people loved each other <mark>less</mark>, it would hurt less.</p>
-        <p>The song comes from the darker second part of the album. The first part is full of excitement and new love.
-          In the second part the love slowly <mark>falls apart</mark>.</p>
+        <p>The song comes from the darker second part of the album. By this point the happy love from the first part is
+          slowly <mark>falling apart</mark>.</p>
         <p>There is also a small joke about the title. Olivia’s first two albums, <i>Sour</i> and <i>Guts</i>, both had
           four-letter names. For the new album she wanted to <mark>break the pattern</mark> — but “less” is the only title
           with four letters. The old pattern did not want to leave!</p>
@@ -516,7 +517,7 @@ body{background:var(--paper);color:var(--ink)}
         <span><b>to realize</b> — осознать, понять</span>
         <span><b>over</b> — закончено</span>
         <span><b>less</b> — меньше</span>
-        <span><b>to fall apart</b> — разваливаться</span>
+        <span><b>to fall apart</b> — разваливаться, рушиться</span>
         <span><b>to break the pattern</b> — сломать привычную схему</span>
       </div>
       <div id="hl2"></div>
@@ -527,12 +528,12 @@ body{background:var(--paper);color:var(--ink)}
       <div class="task"><b>Choose a photo and describe it for 30 seconds.</b> What can you see? What are the colours?
         How does it feel? Then decide: which photo is the best cover for a sad song, and why?</div>
       <div class="pics">
-        <figure class="pic"><img src="dk-purple.jpg" alt="Olivia Rodrigo lying on a raised platform on a stage in purple light">
-          <figcaption><b>1</b> Purple light</figcaption></figure>
+        <figure class="pic"><img src="hb-stage.jpg" alt="Olivia Rodrigo lying in pink and white flowers on a stage">
+          <figcaption><b>1</b> Lying in flowers</figcaption></figure>
         <figure class="pic"><img src="dk-red.jpg" alt="A big screen with Olivia playing a guitar above a stage full of red flowers">
           <figcaption><b>2</b> Red flowers</figcaption></figure>
         <figure class="pic"><img src="dk-singer.jpg" alt="Olivia Rodrigo with a microphone in a white dress, pink and white flowers in front of her">
-          <figcaption><b>3</b> White dress, white flowers</figcaption></figure>
+          <figcaption><b>3</b> A white dress and flowers</figcaption></figure>
       </div>
       <div class="wordbank">
         <span>foggy</span><span>empty</span><span>quiet</span><span>lonely</span><span>cold</span><span>calm</span><span>dark</span><span>warm</span>
@@ -542,10 +543,11 @@ body{background:var(--paper);color:var(--ink)}
 
       <h3>The rule · memories and wishes · 3 min</h3>
       <div class="gram">
-        <h3>Memory · no · wish</h3>
+        <h3>Memory · now · wish</h3>
         <table>
           <tr><td>last year · two years ago</td><td>Past Simple — a memory<br><i>Two years ago we <b>went</b> to the sea.</i></td></tr>
           <tr><td>didn’t + verb</td><td>a negative memory<br><i>I <b>didn’t call</b> him that day.</i></td></tr>
+          <tr><td>right now · look! · now</td><td>Present Continuous — what is happening now<br><i>Look! She <b>is looking</b> at the old photos.</i></td></tr>
           <tr><td>I wish I could… / I had…</td><td>a wish about now — it is not true now<br><i>I wish I <b>could</b> go back to that summer.</i></td></tr>
         </table>
         <div class="ex">Memories — Past Simple. Wishes — I wish + could / had. Right now — -ing.</div>
@@ -599,7 +601,7 @@ body{background:var(--paper);color:var(--ink)}
 
   <div class="credits">
     Photos via Wikimedia Commons under free licences: Olivia on stage in flowers — Uasminr, CC BY-SA 4.0 ·
-    purple light — Raph_PH, CC BY 2.0 · red flowers — TDKR Chicago 101, CC0 · blue stage — Justin Higuchi, CC BY 2.0 ·
+    lying in flowers and red flowers — TDKR Chicago 101, CC0 · blue stage — Justin Higuchi, CC BY 2.0 ·
     Bixby Bridge — James Donovan, CC0 · Big Sur in fog — Jeremiah Davis, CC0 · LAX at night — John Murphy, CC BY-SA 2.0.
     Video — Olivia Rodrigo’s official YouTube channel (VEVO). Facts about the song — Songfacts and Olivia’s interviews.
     The lyrics are not printed here: listen to the song in the video.
@@ -866,7 +868,7 @@ CH.hl2 = { mode: 'quiz', items: [
   { q: 'What is “less” about?', o: ['the end of a relationship', 'a happy trip', 'a school exam'] },
   { q: 'What does the title mean?', o: ['If they loved each other less, it would hurt less.', 'She wants to eat less.', 'She wants less homework.'] },
   { q: 'Olivia’s first two albums had…', o: ['four-letter names', 'very long names', 'no names'] },
-  { q: 'The second part of the album is…', o: ['darker', 'funnier', 'shorter'] }
+  { q: 'The second part of the album is…', o: ['darker', 'funnier', 'happier'] }
 ]};
 CH.hl3 = { mode: 'learn', items: [
   { q: 'Two years ago we ___ to the sea.', o: ['went', 'go'], why: 'Two years ago — это давно, воспоминание. Past Simple: go → went.' },
