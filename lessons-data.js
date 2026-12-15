@@ -19,6 +19,15 @@
 
 window.LESSONS = [
   {
+    id: 'honeybee',
+    title: 'Olivia Rodrigo · honeybee',
+    sub: 'Song lesson · listening, reading, speaking',
+    emoji: '🐝',
+    file: 'lesson-honeybee.html',
+    date: '15 Dec',
+    heads: '.section > h3'
+  },
+  {
     id: 'newyear',
     title: 'Happy New Year',
     sub: 'Holiday lesson · bingo, reading, video',
