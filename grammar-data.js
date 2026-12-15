@@ -604,6 +604,80 @@ window.GRAMMAR = [
       { ru: 'это лучшая песня на альбоме', en: 'This is the best song on the album' },
       { ru: 'я большой фанат The Weeknd', en: 'I am a big fan of The Weeknd' }
     ]
+  },
+
+  /* ==================== I WISH ==================== */
+  {
+    id: 'g-wish',
+    title: 'I wish…',
+    sub: 'wishes about now',
+    formula: 'I wish I <b>could</b> go back to that summer',
+    table: {
+      cols: ['I wish…', 'Form', 'Example'],
+      rows: [
+        ['I wish I… (an ability)', '<b>could</b> + verb', 'I wish I <b>could</b> sing like her'],
+        ['I wish I… (to have)', '<b>had</b>', 'I wish I <b>had</b> more time'],
+        ['I wish I… (other verbs)', 'verb in the <b>Past</b>', 'I wish I <b>lived</b> by the sea · I wish I <b>knew</b> her number'],
+        ['I wish it / you… (to be)', '<b>were</b>', 'I wish it <b>were</b> summer · I wish you <b>were</b> here']
+      ],
+      note: 'The wish is about <b>now</b>, but the verb looks like the Past. It is not a real past — it shows that this is <b>not true now</b>. After <b>wish</b> we do not say <b>can</b> or <b>have / has</b> for the present.'
+    },
+    rule: 'Use I wish + a past form when you want something that you do not have now: I do not have time → I wish I had time.',
+    bad: 'I wish I can sing · I wish I have more time',
+    ok: 'I wish I could sing · I wish I had more time',
+    examples: [
+      { en: 'I wish I could go back to that summer', ru: 'как бы я хотел вернуться в то лето' },
+      { en: 'I wish I had more time with my friends', ru: 'жаль, что у меня мало времени с друзьями' },
+      { en: 'I wish I lived by the sea', ru: 'как бы я хотел жить у моря' },
+      { en: 'I wish it were summer', ru: 'вот бы сейчас было лето' }
+    ],
+    drill: [
+      'I wish I ___ (can) play the guitar. | could | can / could / would',
+      'I wish I ___ (have) more time. | had | have / had / has',
+      'I wish I ___ (live) by the sea. | lived | live / lived / living',
+      'I wish I ___ (know) her number. | knew | know / knew / known',
+      'I wish it ___ (be) summer now. | were | is / were / will be',
+      'I wish my phone ___ (work) better. | worked | works / worked / working',
+      'I wish I ___ (can) speak English faster. | could | can / could / will can',
+      'I wish I ___ (have) a bigger room. | had | have / had / having',
+      'I wish we ___ (live) closer to each other. | lived | live / lived / will live',
+      'I wish I ___ (be) taller. | were | am / were / will be',
+      'I wish you ___ (be) here with me. | were | are / were / will be',
+      'I wish she ___ (call) me more often. | called | calls / called / calling',
+      'I wish I ___ (know) the answer. | knew | know / knew / will know',
+      'I wish I ___ (can) go to the concert. | could | can / could / may',
+      'I wish my brother ___ (have) a car. | had | has / had / having',
+      'I wish today ___ (be) Saturday. | were | is / were / will be',
+      "I wish I ___ (not / have) so much homework. | didn't have | don't have / didn't have / not had",
+      'I wish I ___ (can) fly. | could | can / could / would',
+      'I wish the weather ___ (be) warmer. | were | is / were / will be',
+      'I wish I ___ (speak) French. | spoke | speak / spoke / speaking',
+      'I wish he ___ (listen) to me. | listened | listens / listened / listening',
+      "I wish we ___ (not / live) so far away. | didn't live | don't live / didn't live / not lived",
+      'I wish I ___ (have) a dog. | had | have / had / has',
+      'I wish I ___ (can) see you every day. | could | can / could / will can',
+      'I wish I ___ (be) braver. | were | am / were / will be',
+      'I wish I ___ (can) come with you. | could | can / could / would can',
+      "I wish it ___ (not / rain) so much here. | didn't rain | doesn't rain / didn't rain / not rains",
+      'I wish I ___ (know) how to dance. | knew | know / knew / knowing',
+      'I wish my friends ___ (live) in my city. | lived | live / lived / living',
+      'I wish I ___ (have) a time machine. | had | have / had / having',
+      'I wish I ___ (can) stay longer. | could | can / could / will can',
+      'I wish we ___ (have) a day off tomorrow. | had | have / had / has',
+      'It is cold today. I wish it ___ (be) warm. | were | is / were / will be',
+      "I don't have a bike. I wish I ___ (have) one. | had | have / had / has",
+      "I can't sing. I wish I ___ (can) sing. | could | can / could / will can",
+      'She lives far away. I wish she ___ (live) near me. | lived | lives / lived / will live'
+    ],
+    say: [
+      { ru: 'как бы я хотел вернуться в то лето', en: 'I wish I could go back to that summer' },
+      { ru: 'жаль, что у меня мало времени', en: 'I wish I had more time' },
+      { ru: 'вот бы сейчас было лето', en: 'I wish it were summer' },
+      { ru: 'как бы я хотел жить у моря', en: 'I wish I lived by the sea' },
+      { ru: 'жаль, что тебя здесь нет', en: 'I wish you were here' },
+      { ru: 'как бы я хотел говорить по-французски', en: 'I wish I could speak French' }
+    ]
   }
 
 ];
+

@@ -19,6 +19,15 @@
 
 window.LESSONS = [
   {
+    id: 'less',
+    title: 'Olivia Rodrigo · less',
+    sub: 'Song lesson · memories, feelings, talking',
+    emoji: '🌧️',
+    file: 'lesson-less.html',
+    date: '15 Dec',
+    heads: '.section > h3'
+  },
+  {
     id: 'honeybee',
     title: 'Olivia Rodrigo · honeybee',
     sub: 'Song lesson · listening, reading, speaking',
