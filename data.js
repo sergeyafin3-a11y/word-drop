@@ -1862,4 +1862,61 @@ What is the most important thing in a song: the words, the music or the voice?
 Do you ever learn English words from songs?
 Do you keep your promises?
 Which song do you listen to the most? Why?
+
+# TOPIC | Olivia Rodrigo · less | 🌧️ | 🌧️🌙📼
+
+= words
+to break up with someone - расстаться с кем-то - 💔
+to split up - разойтись, расстаться (вдвоём) - ✂️
+to be over - закончиться («всё кончено») - 🔚
+to let go - отпустить - 🕊️
+to give up - сдаться, опустить руки - 🏳️
+to try one last time - попробовать в последний раз - 🔁
+to feel down - грустить, хандрить - 😞
+to cry for hours - плакать часами - 😢
+to feel empty - чувствовать пустоту - 🫥
+to overthink everything - накручивать себя, всё слишком обдумывать - 🌀
+to feel stuck - чувствовать, что застрял - 🧱
+to feel worn out - быть вымотанным - 🥱
+to miss the old days - скучать по старым временам - 📼
+to feel nostalgic - ностальгировать - 🕰️
+to look through old photos - пересматривать старые фото - 🖼️
+to bring back memories - вернуть воспоминания - 💭
+to remind someone of something - напомнить кому-то о чём-то - 📌
+the good old days - старые добрые времена - 🎞️
+to try to fix something - пытаться исправить, наладить - 🛠️
+to talk things out - обсудить всё до конца - 💬
+to grow apart - отдалиться друг от друга - 🛤️
+to feel like strangers - чувствовать себя чужими - 🚶
+to be on the same page - понимать друг друга, быть на одной волне - 📖
+to be honest about your feelings - честно говорить о своих чувствах - 🗣️
+to go on a road trip - отправиться в поездку на машине - 🚗
+to drive along the coast - ехать вдоль побережья - 🌊
+to wait at the airport - ждать в аэропорту - ✈️
+to sit on the curb - сидеть на бордюре - 🛣️
+to say goodbye - прощаться - 👋
+to hug someone goodbye - обнять на прощание - 🤗
+
+= phrases
+The song is about… - песня о… - 🎧
+It sounds sad and calm. - она звучит грустно и спокойно. - 🌙
+The music is slow and quiet. - музыка медленная и тихая. - 🎹
+It makes me think of… - она заставляет меня думать о… - 💭
+The words mean a lot to me. - эти слова много для меня значат. - 💜
+I listen to it when I feel down. - я слушаю её, когда мне грустно. - 🌧️
+Two years ago we went to the sea - два года назад мы ездили на море - 🌊
+I didn't call him that day - в тот день я ему не позвонил - 📵
+I wish I could go back to that summer - как бы я хотел вернуться в то лето - ☀️
+I wish I had more time with my friends - жаль, что у меня мало времени с друзьями - ⏳
+We grew apart after that trip - после той поездки мы отдалились друг от друга - 🛤️
+I cried for hours and felt empty - я плакал часами и чувствовал пустоту - 🌧️
+
+= questions
+Why do people like sad songs?
+What do you miss from the past?
+Is it better to try one last time or to say goodbye quickly?
+Do love and pain go together?
+What music do you choose when you feel sad, tired or happy?
+Which song makes you feel nostalgic?
+Can a sad song make you feel better?
 `;
