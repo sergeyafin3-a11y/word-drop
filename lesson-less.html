@@ -378,6 +378,21 @@ body{background:var(--paper);color:var(--ink)}
 .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
 .pic figcaption{padding:9px 12px;font-weight:800;font-size:15px}
 .pic figcaption b{display:inline-block;background:var(--fill);color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;margin-right:6px;font-size:13px}
+/* части песни и словарь-справочник */
+.sec{border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0;background:var(--white)}
+.stag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#fff;background:var(--fill);border-radius:999px;padding:4px 11px}
+.sec h4{margin:9px 0 4px}
+.gist{margin:0 0 6px;font-weight:600}
+.hchip .t{display:block}
+.hchip small{display:block;font-weight:700;font-size:12.5px;opacity:.9;margin-top:3px}
+.hchip.no{text-decoration:none}
+.hchip.no .t{text-decoration:line-through}
+.srev{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-weight:700;line-height:1.45}
+.sec.open .srev{display:block}
+.wbank{margin:14px 0}
+.wbank summary{cursor:pointer;font-weight:800;padding:12px 14px;border-radius:14px;background:var(--accent-soft);list-style:none}
+.wbank summary::-webkit-details-marker{display:none}
+.wbank[open] summary{margin-bottom:12px}
 /* чтение */
 .article{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px 18px 8px;font-size:17.5px;line-height:1.7}
 .article h4{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:28px;color:var(--accent);margin-bottom:8px}
@@ -399,25 +414,47 @@ body{background:var(--paper);color:var(--ink)}
       <div class="kicker">Song lesson · Olivia Rodrigo</div>
       <h1>less</h1>
       <p>A quiet song about memories and goodbyes — and a lot to talk about.</p>
-      <div class="chips"><span>listening</span><span>memories</span><span>feelings</span><span>your playlist</span></div>
+      <div class="chips"><span>listening</span><span>reading</span><span>I wish…</span><span>talking</span></div>
     </div>
 
     <div class="section">
       <div class="section-head">
         <div><div class="kicker">Song lesson</div><h2>less</h2></div>
-        <span class="time">60 min</span>
+        <span class="time">40 min</span>
       </div>
       <p class="teacher">Tap any phrase to hear it.</p>
 
-      <h3>Warm-up · New Year words · 6 min</h3>
-      <div class="task"><b>Homework check.</b> Tap an English phrase, then its translation. Right pair — it turns green.
-        Then say one sentence with each of four phrases: <i>We always peel tangerines on December 31st.</i></div>
+      <h3>Warm-up · New Year words · 5 min</h3>
+      <div class="task"><b>Homework check.</b> Tap an English phrase, then its translation. Then say a sentence with three of them:
+        <i>We always peel tangerines on December 31st.</i></div>
       <div id="mt1" class="mtch"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildMatch('mt1')">Start again</button>
         <span class="score" id="mt1-score"></span></div>
-      <div class="ticks" data-n="4"></div>
+      <div class="ticks" data-n="3"></div>
 
-      <h3>The words · 8 min</h3>
+      <div class="mood" style="--bg:url('dk-fog.jpg')"><p>A last trip. A quiet car.<br>A goodbye that nobody wants.</p></div>
+
+      <h3>Task 1 · Listen: less · 7 min</h3>
+      <div class="task"><b>The official lyric video.</b> Think first: what song always makes you a little sad? Then listen once and just feel it.</div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Z4BGtpcp1Jg" title="Olivia Rodrigo - less (Lyric Video)"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="task"><b>Listen again · tap the words you hear.</b> Then press Check.</div>
+      <div id="hear1" class="hear"></div>
+      <div class="task"><b>Four quick questions.</b></div>
+      <div id="hl1"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hl1')">Start again</button>
+        <span class="score" id="hl1-score"></span></div>
+      <div class="pair">
+        <div class="line"><b>Did you know?</b> “less” is the only title with four letters on the album — Olivia’s first two albums, <i>Sour</i> and <i>Guts</i>,
+          both had four-letter names. She wrote the song with Dan Nigro and Amy Allen.</div>
+      </div>
+
+      <h3>Task 2 · Read &amp; translate the song · 12 min</h3>
+      <div class="task"><b>Four parts, three minutes each.</b> Open the lyric video and pause at the start of each part. Read it out loud and
+        find the ideas inside it: tap the phrases that match, then press Check. Translate the part in your own words —
+        and only then press <b>Show the meaning</b>.</div>
+      <div id="songmap"></div>
+      <details class="wbank"><summary>📚 Word bank — all the new words (tap to open)</summary>
       <div class="vgrid">
         <div class="vcard"><h4>💔 When it’s over</h4>
           <div class="phrase"><span class="en">to break up with someone</span><span class="ru">расстаться с кем-то</span></div>
@@ -468,131 +505,51 @@ body{background:var(--paper);color:var(--ink)}
           <div class="phrase"><span class="en">I listen to it when I feel down.</span><span class="ru">я слушаю её, когда мне грустно.</span></div>
         </div>
       </div>
+      </details>
 
-      <div class="mood" style="--bg:url('dk-fog.jpg')"><p>A last trip. A quiet car.<br>A goodbye that nobody wants.</p></div>
+      <div class="mood" style="--bg:url('dk-lax.jpg')"><p>Memories, goodbyes<br>and one more try.</p></div>
 
-      <h3>Task 1 · Listen: less · 10 min</h3>
-      <div class="task"><b>A sad song from Olivia’s third album.</b> It is the official lyric video.
-        Listen once and just feel it. Then listen again and do the tasks.</div>
-      <div class="pair">
-        <div class="line"><b>Before.</b> Think of a song that always makes you a little sad. What is it? Why?</div>
-        <div class="line"><b>Listen 1.</b> Close your eyes. Is the music slow or fast? Soft or loud? How do you feel?</div>
-      </div>
-      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Z4BGtpcp1Jg" title="Olivia Rodrigo - less (Lyric Video)"
-        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-      <div class="task"><b>Listen 2 · Which words do you hear?</b> Tap the words from the song. Then press Check.</div>
-      <div id="hear1" class="hear"></div>
-      <div class="task"><b>Listen 3 · Answer the questions.</b></div>
-      <div id="hl1"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hl1')">Start again</button>
-        <span class="score" id="hl1-score"></span></div>
-      <div class="pair">
-        <div class="line"><b>After.</b> Which moment in the song is the saddest for you? Would you listen to it again? When?</div>
-      </div>
-      <div class="ticks" data-n="3"></div>
-
-      <h3>Task 2 · Read: the story behind the song · 7 min</h3>
-      <div class="task"><b>Read it out loud.</b> The pink words are below with a translation. Then answer the questions.</div>
-      <div class="article">
-        <h4>The story behind “less”</h4>
-        <p>“less” is a song from Olivia Rodrigo’s third <mark>album</mark>: <i>you seem pretty sad for a girl so in love</i>.
-          It is the eleventh song on the album. Olivia wrote it with two other people: the <mark>producer</mark> Dan Nigro
-          and the songwriter Amy Allen. They wrote it late in the process of making the album.</p>
-        <figure style="margin:0 0 14px"><img class="fpic" src="dk-blue.jpg" alt="Olivia Rodrigo singing into a microphone on a blue stage, a guitarist behind her" style="border-radius:14px;margin:0">
-          <figcaption style="font-size:13px;color:var(--muted);font-weight:700;margin-top:5px">Olivia Rodrigo on stage 🎤</figcaption></figure>
-        <p>It is a sad <mark>ballad</mark> — a slow, quiet song. It is about one moment: you <mark>realize</mark> that your
-          relationship is <mark>over</mark>, but you are not ready to say goodbye. The title has an idea inside:
-          if two people loved each other <mark>less</mark>, it would hurt less.</p>
-        <p>The song comes from the darker second part of the album. By this point the happy love from the first part is
-          slowly <mark>falling apart</mark>.</p>
-        <p>There is also a small joke about the title. Olivia’s first two albums, <i>Sour</i> and <i>Guts</i>, both had
-          four-letter names. For the new album she wanted to <mark>break the pattern</mark> — but “less” is the only title
-          with four letters. The old pattern did not want to leave!</p>
-        <p>And you? Why do you think people write sad songs?</p>
-      </div>
-      <div class="gloss">
-        <span><b>an album</b> — альбом</span>
-        <span><b>a producer</b> — продюсер</span>
-        <span><b>a ballad</b> — баллада (медленная песня)</span>
-        <span><b>to realize</b> — осознать, понять</span>
-        <span><b>over</b> — закончено</span>
-        <span><b>less</b> — меньше</span>
-        <span><b>to fall apart</b> — разваливаться, рушиться</span>
-        <span><b>to break the pattern</b> — сломать привычную схему</span>
-      </div>
-      <div id="hl2"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hl2')">Start again</button>
-        <span class="score" id="hl2-score"></span></div>
-
-      <h3>Task 3 · Picture it · 7 min</h3>
-      <div class="task"><b>Choose a photo and describe it for 30 seconds.</b> What can you see? What are the colours?
-        How does it feel? Then decide: which photo is the best cover for a sad song, and why?</div>
-      <div class="pics">
-        <figure class="pic"><img src="hb-stage.jpg" alt="Olivia Rodrigo lying in pink and white flowers on a stage">
-          <figcaption><b>1</b> Lying in flowers</figcaption></figure>
-        <figure class="pic"><img src="dk-red.jpg" alt="A big screen with Olivia playing a guitar above a stage full of red flowers">
-          <figcaption><b>2</b> Red flowers</figcaption></figure>
-        <figure class="pic"><img src="dk-singer.jpg" alt="Olivia Rodrigo with a microphone in a white dress, pink and white flowers in front of her">
-          <figcaption><b>3</b> A white dress and flowers</figcaption></figure>
-      </div>
-      <div class="wordbank">
-        <span>foggy</span><span>empty</span><span>quiet</span><span>lonely</span><span>cold</span><span>calm</span><span>dark</span><span>warm</span>
-        <span>It looks…</span><span>It makes me feel…</span><span>It reminds me of…</span><span>I imagine…</span>
-      </div>
-      <div class="ticks" data-n="3"></div>
-
-      <h3>The rule · memories and wishes · 3 min</h3>
+      <h3>The rule · I wish… · 3 min</h3>
       <div class="gram">
-        <h3>Memory · now · wish</h3>
+        <h3>A wish about now</h3>
         <table>
-          <tr><td>last year · two years ago</td><td>Past Simple — a memory<br><i>Two years ago we <b>went</b> to the sea.</i></td></tr>
-          <tr><td>didn’t + verb</td><td>a negative memory<br><i>I <b>didn’t call</b> him that day.</i></td></tr>
-          <tr><td>right now · look! · now</td><td>Present Continuous — what is happening now<br><i>Look! She <b>is looking</b> at the old photos.</i></td></tr>
-          <tr><td>I wish I could… / I had…</td><td>a wish about now — it is not true now<br><i>I wish I <b>could</b> go back to that summer.</i></td></tr>
+          <tr><td>I wish I… (can)</td><td><b>could</b><br><i>I wish I <b>could</b> go back to that summer.</i></td></tr>
+          <tr><td>I wish I… (have / other verbs)</td><td><b>had</b> · a Past form<br><i>I wish I <b>had</b> more time. · I wish I <b>lived</b> by the sea.</i></td></tr>
+          <tr><td>I wish it / you…</td><td><b>were</b><br><i>I wish you <b>were</b> here.</i></td></tr>
         </table>
-        <div class="ex">Memories — Past Simple. Wishes — I wish + could / had. Right now — -ing.</div>
+        <div class="ex">The wish is about now, but the verb looks like the Past. Not: I wish I can.</div>
       </div>
 
-      <h3>Task 4 · Memory or wish? · 4 min</h3>
+      <h3>Task 3 · Make a wish · 4 min</h3>
       <div class="task"><b>Tap the right form.</b> A wrong tap shows you why.</div>
       <div id="hl3"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hl3')">Start again</button>
         <span class="score" id="hl3-score"></span></div>
 
-      <div class="mood" style="--bg:url('dk-lax.jpg')"><p>Memories, goodbyes<br>and one more try.</p></div>
-
-      <h3>Task 5 · Talk about the song · 10 min</h3>
-      <div class="pair">
-        <div class="line"><b>Sad songs.</b> Why do people like sad songs? Do they help you when you feel down?</div>
-        <div class="line"><b>Your memory.</b> What do you miss from the past — a place, a summer, a person? Tell me about one memory.</div>
-        <div class="line"><b>One last time.</b> Is it better to try one last time or to say goodbye quickly? Why?</div>
-        <div class="line"><b>The title.</b> “Less love, less pain.” Do love and pain go together? What do you think?</div>
-        <div class="line"><b>Music and mood.</b> What music do you choose when you feel sad, tired or happy? Why?</div>
-        <div class="line"><b>Your music video.</b> Imagine a video for “less”. Where is it? Who is there? What happens?</div>
-      </div>
-      <div class="ticks" data-n="6"></div>
-
-      <h3>Task 6 · Make a playlist · 5 min</h3>
-      <div class="task"><b>Your turn.</b> Make a playlist of three songs: one for a sad day, one for a calm evening, one for a happy morning.
-        Tell me why. Then I ask you three questions.</div>
-      <div class="wordbank">
-        <span>This song is for a… day / evening / morning.</span><span>It sounds…</span><span>It makes me feel…</span>
-        <span>It reminds me of…</span><span>My favourite part is…</span><span>I recommend it because…</span>
+      <h3>Task 4 · Talk about the song · 9 min</h3>
+      <div class="pics">
+        <figure class="pic"><img src="hb-stage.jpg" alt="Olivia Rodrigo lying in pink and white flowers on a stage">
+          <figcaption><b>1</b> Lying in flowers</figcaption></figure>
+        <figure class="pic"><img src="dk-red.jpg" alt="A big screen with Olivia playing a guitar above a stage full of red flowers">
+          <figcaption><b>2</b> Red flowers</figcaption></figure>
+        <figure class="pic"><img src="dk-blue.jpg" alt="Olivia Rodrigo singing into a microphone on a blue stage, a guitarist behind her">
+          <figcaption><b>3</b> Blue light</figcaption></figure>
       </div>
       <div class="pair">
-        <div class="line">❓ Who showed you this song?</div>
-        <div class="line">❓ When did you first hear it?</div>
-        <div class="line">❓ Would you like to see this singer live?</div>
+        <div class="line"><b>The cover.</b> Choose a photo for the cover of this song. Why that one?</div>
+        <div class="line"><b>The title.</b> “Less love, less pain.” Do love and pain go together?</div>
+        <div class="line"><b>Your part.</b> Which part of the song is yours? What does it make you think of?</div>
+        <div class="line"><b>Your wish.</b> What do you miss from the past? Use <i>I wish…</i></div>
+        <div class="line"><b>Your video.</b> Imagine a music video for “less”. Where is it? Who is there? What happens?</div>
       </div>
-      <div class="ticks" data-n="3"></div>
+      <div class="ticks" data-n="5"></div>
 
       <h3>Extra · Would you rather?</h3>
       <div class="wordbank">
         <span>live in the past or in the future?</span><span>watch a sad movie or a funny one?</span>
-        <span>write a diary or take a photo every day?</span><span>go back to your best summer for one day or see your life in ten years?</span>
-        <span>listen to music alone or with friends?</span><span>have a great memory or a great imagination?</span>
+        <span>go back to your best summer for one day or see your life in ten years?</span><span>have a great memory or a great imagination?</span>
       </div>
-      <div class="ticks" data-n="6"></div>
+      <div class="ticks" data-n="4"></div>
 
       <div class="band hw">Homework 🎧 · Learn → ☰ Menu → 🌧️ Olivia Rodrigo · less → New words: Cards, Match, Type it ·
         📐 Grammar → I wish… (rule and test) ·
@@ -605,7 +562,7 @@ body{background:var(--paper);color:var(--ink)}
     lying in flowers and red flowers — TDKR Chicago 101, CC0 · blue stage — Justin Higuchi, CC BY 2.0 ·
     Bixby Bridge — James Donovan, CC0 · Big Sur in fog — Jeremiah Davis, CC0 · LAX at night — John Murphy, CC BY-SA 2.0.
     Video — Olivia Rodrigo’s official YouTube channel (VEVO). Facts about the song — Songfacts and Olivia’s interviews.
-    The lyrics are not printed here: listen to the song in the video.
+    The lyrics are not printed here: read them in the official lyric video.
   </div>
 </div>
 
@@ -771,8 +728,7 @@ document.addEventListener('click', function (e) {
 var MT = { mt1: { pairs: [
   ['to peel tangerines', 'чистить мандарины'], ['to count down to midnight', 'вести обратный отсчёт до полуночи'],
   ['to make a wish', 'загадать желание'], ['to set the table', 'накрыть на стол'],
-  ['to build a snowman', 'слепить снеговика'], ['to wrap a present', 'упаковать подарок'],
-  ['to stay up late', 'не ложиться допоздна'], ['to eat leftovers', 'доедать то, что осталось']
+  ['to build a snowman', 'слепить снеговика'], ['to wrap a present', 'упаковать подарок']
 ]}};
 function matchScore(id){
   var m = MT[id], s = document.getElementById(id + '-score');
@@ -858,28 +814,87 @@ function initHear(id){
 CH.hl1 = { mode: 'quiz', items: [
   { q: 'What is the song mostly about?', o: ['the end of a relationship', 'a happy school day', 'a new friend'] },
   { q: 'Where did they go on their trip?', o: ['Big Sur', 'Las Vegas', 'New York'] },
-  { q: 'What did they try to do on the trip?', o: ['do their favourite date again', 'visit her family', 'buy a house'] },
   { q: 'What was different this time?', o: ['they didn’t laugh much', 'it rained all day', 'they got lost'] },
-  { q: 'Where does she cry?', o: ['at the airport', 'at school', 'at a party'] },
   { q: 'At the end, she wishes that he…', o: ['loved her less', 'loved her more', 'called her more'] }
 ]};
-CH.hl2 = { mode: 'quiz', items: [
-  { q: 'Which song on the album is “less”?', o: ['the eleventh', 'the first', 'the last'] },
-  { q: 'Who wrote “less” with Olivia?', o: ['Dan Nigro and Amy Allen', 'a famous actor', 'her sister'] },
-  { q: 'What is “less” about?', o: ['the end of a relationship', 'a happy trip', 'a school exam'] },
-  { q: 'What does the title mean?', o: ['If they loved each other less, it would hurt less.', 'She wants to eat less.', 'She wants less homework.'] },
-  { q: 'Olivia’s first two albums had…', o: ['four-letter names', 'very long names', 'no names'] },
-  { q: 'The second part of the album is…', o: ['darker', 'funnier', 'happier'] }
-]};
 CH.hl3 = { mode: 'learn', items: [
-  { q: 'Two years ago we ___ to the sea.', o: ['went', 'go'], why: 'Two years ago — это давно, воспоминание. Past Simple: go → went.' },
-  { q: 'I was too shy, so I ___ him that day.', o: ['didn’t call', 'don’t call'], why: 'That day — это прошлое. Отрицание в Past Simple: didn’t + глагол.' },
   { q: 'I wish I ___ go back to that summer.', o: ['could', 'can'], why: 'I wish — желание о том, чего сейчас нет. После wish — could, а не can.' },
-  { q: 'Last night I ___ at old photos for two hours.', o: ['looked', 'look'], why: 'Last night — вчера вечером. Past Simple: look → looked.' },
   { q: 'I wish I ___ more time with my friends.', o: ['had', 'have'], why: 'I wish — мечта о том, чего сейчас нет. После wish глагол стоит в прошедшей форме: had.' },
-  { q: 'Look! She ___ at the old photos right now.', o: ['is looking', 'looked'], why: 'Right now — прямо сейчас. Present Continuous: is + -ing.' },
-  { q: 'She cried and ___ goodbye.', o: ['said', 'say'], why: 'Это рассказ о прошлом. say — неправильный глагол: say → said.' }
+  { q: 'I wish I ___ by the sea.', o: ['lived', 'live'], why: 'После I wish глагол ставим в прошедшую форму: lived. Это не настоящее прошлое — просто так мы говорим о мечте.' },
+  { q: 'It is cold today. I wish it ___ warm.', o: ['were', 'is'], why: 'После I wish для to be используем were: I wish it were warm.' },
+  { q: 'I wish I ___ so much homework.', o: ['didn’t have', 'don’t have'], why: 'Мечта о том, чего хочется поменьше: после wish — прошедшая форма, а отрицание — didn’t have.' },
+  { q: 'I wish you ___ here with me.', o: ['were', 'are'], why: 'Тебя здесь нет — это мечта. После wish: you were.' }
 ]};
+
+/* ---------- читаем и переводим: части песни ---------- */
+var SONG = [
+  { tag: 'Verse 1', title: 'A night at home',
+    gist: 'She is at home on the edge of the bed. She is tired and nervous, and she does not want to talk. Every night she hopes it will fix itself.',
+    ru: 'Она дома, на краю кровати: устала, нервничает и не хочет разговаривать. Каждый вечер надеется, что всё как-то наладится само.',
+    yes: [['a knot in the stomach', 'узел в животе (сильная тревога)'], ['to not want to talk', 'не хотеть разговаривать'], ['to hope it fixes itself', 'надеяться, что само наладится']],
+    no: ['to plan a party', 'to be proud of yourself'] },
+  { tag: 'Verse 1 · end', title: 'The open door',
+    gist: 'He cannot watch her cry any more. He does “the noble thing”: he opens the door and lets her go.',
+    ru: 'Ему тяжело смотреть, как она плачет, и он «поступает благородно» — открывает дверь, то есть отпускает её.',
+    yes: [['can’t stand to watch someone cry', 'не выносить вида чужих слёз'], ['to do the noble thing', 'поступить благородно'], ['to open the door', 'открыть дверь']],
+    no: ['to start a new job', 'to buy a ticket'] },
+  { tag: 'Chorus', title: 'Less love, less pain',
+    gist: 'If loving her means letting her go, she wishes he loved her less. Then it would hurt less.',
+    ru: 'Если любить её — значит отпустить, она хочет, чтобы он любил её поменьше: тогда было бы не так больно.',
+    yes: [['to let go', 'отпустить'], ['to wish someone the best', 'желать кому-то всего лучшего'], ['to wish someone loved you less', 'хотеть, чтобы тебя любили поменьше']],
+    no: ['to love someone more', 'to be happy together'] },
+  { tag: 'Verse 2', title: 'The last trip',
+    gist: 'They go on a trip to the coast and try to repeat their favourite date. But they do not laugh much, and she knows something is wrong.',
+    ru: 'Они едут к побережью и пытаются повторить своё любимое свидание, но почти не смеются, и она понимает, что что-то не так.',
+    yes: [['a trip to the coast', 'поездка к побережью'], ['to repeat a favourite date', 'повторить любимое свидание'], ['not to laugh much', 'мало смеяться']],
+    no: ['to win a prize', 'to learn to swim'] }
+];
+function buildSong(){
+  var box = document.getElementById('songmap');
+  if (!box) return;
+  box.innerHTML = SONG.map(function (s, i) {
+    var items = chShuffle(s.yes.map(function (p) { return [p[0], p[1], 1]; }).concat(s.no.map(function (p) { return [p, '', 0]; })));
+    return '<div class="sec" data-i="' + i + '"><div class="stag">' + s.tag + '</div><h4>' + s.title + '</h4>' +
+      '<p class="gist">' + s.gist + '</p>' +
+      '<div class="hchips">' + items.map(function (x) {
+        return '<button class="hchip" type="button" data-y="' + x[2] + '" data-ru="' + x[1] + '"><span class="t">' + x[0] + '</span></button>';
+      }).join('') + '</div>' +
+      '<div class="row-btn"><button class="btn" type="button" data-act="check">Check</button>' +
+      '<button class="btn ghost" type="button" data-act="meaning">Show the meaning</button><span class="score"></span></div>' +
+      '<div class="srev">🇷🇺 ' + s.ru + '</div></div>';
+  }).join('');
+}
+function initSong(){
+  var box = document.getElementById('songmap');
+  if (!box) return;
+  function reset(sec){
+    sec.querySelectorAll('.hchip').forEach(function (c) {
+      c.classList.remove('ok', 'no', 'miss');
+      var sm = c.querySelector('small'); if (sm) sm.remove();
+    });
+    sec.querySelector('.score').textContent = '';
+  }
+  box.addEventListener('click', function (e) {
+    var sec = e.target.closest('.sec');
+    if (!sec || !box.contains(sec)) return;
+    var c = e.target.closest('.hchip'), a = e.target.closest('[data-act]');
+    if (c){ reset(sec); c.classList.toggle('on'); say(c.querySelector('.t').textContent); return; }
+    if (!a) return;
+    if (a.dataset.act === 'meaning'){ sec.classList.toggle('open'); return; }
+    var good = 0, total = 0;
+    sec.querySelectorAll('.hchip').forEach(function (x) {
+      var yes = x.dataset.y === '1', on = x.classList.contains('on');
+      x.classList.remove('ok', 'no', 'miss');
+      var sm = x.querySelector('small'); if (sm) sm.remove();
+      if (yes) total++;
+      if (yes && on){ x.classList.add('ok'); good++; }
+      else if (!yes && on){ x.classList.add('no'); }
+      else if (yes && !on){ x.classList.add('miss'); }
+      if (yes){ var s2 = document.createElement('small'); s2.textContent = x.dataset.ru; x.appendChild(s2); }
+    });
+    sec.querySelector('.score').textContent = good + ' / ' + total;
+  });
+}
 
 /* ---------- дождь (только в шапке, лёгкий) ---------- */
 function makeRain(){
@@ -900,8 +915,8 @@ document.addEventListener('DOMContentLoaded', function(){
   buildMatch('mt1'); initMatch('mt1');
   buildHear('hear1'); initHear('hear1');
   buildChoice('hl1'); initChoice('hl1');
-  buildChoice('hl2'); initChoice('hl2');
   buildChoice('hl3'); initChoice('hl3');
+  buildSong(); initSong();
   makeRain();
 });
 </script>
