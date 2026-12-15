@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>honeybee · Olivia Rodrigo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;900&family=Karla:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<style>
+:root{
+  --ink:#171320; --muted:#6B6379; --line:#E7DFEC; --white:#fff; --paper:#F7F3F9;
+  --accent:#D6246E; --accent-soft:#FCE4EF;
+  --grad:linear-gradient(140deg,#2A0F33 0%,#6B1B4E 45%,#D6246E 100%);
+  --display:'Archivo','Helvetica Neue',system-ui,sans-serif;
+  --hero:'Anton','Archivo',system-ui,sans-serif;
+  --body:'Karla','Helvetica Neue',system-ui,sans-serif;
+}
+/* у каждой главы свой цвет — урок листается как журнал */
+.t1{--accent:#D6246E;--accent-soft:#FCE4EF;--grad:linear-gradient(140deg,#2A0F33,#6B1B4E 45%,#D6246E)}
+.t2{--accent:#2456C6;--accent-soft:#E2EAFB;--grad:linear-gradient(140deg,#0E1B3F,#23408F 45%,#2F7BE0)}
+.t3{--accent:#DC5A26;--accent-soft:#FCE8DE;--grad:linear-gradient(140deg,#3A1408,#8C3413 45%,#E2742F)}
+.t4{--accent:#7A34C8;--accent-soft:#EEE3FB;--grad:linear-gradient(140deg,#230C3D,#5A1F94 45%,#9A4FE0)}
+.t5{--accent:#0F7355;--accent-soft:#DAF0E7;--grad:linear-gradient(140deg,#06251C,#0E5E46 45%,#1E9B72)}
+.t6{--accent:#B3123C;--accent-soft:#FCE1E8;--grad:linear-gradient(140deg,#2E0310,#7C0A28 45%,#D1274F)}
+.t8{--accent:#B7791F;--accent-soft:#FBF0D8;--grad:linear-gradient(140deg,#2E1A02,#7A4B08 45%,#D99A1E)}
+.t7{--accent:#0E6E82;--accent-soft:#DDF1F6;--grad:linear-gradient(140deg,#03222A,#0A5263 45%,#1498B4)}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.05}
+h1{font-family:var(--hero);font-size:clamp(40px,9.5vw,78px);font-weight:400;
+  text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+h2{font-family:var(--display);font-size:clamp(25px,5.2vw,37px);font-weight:900;
+  letter-spacing:-.02em;color:var(--accent)}
+h3{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.01em;margin:22px 0 10px}
+h4{font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.wrap{max-width:1080px;margin:0 auto;padding:14px}
+
+.topnav{position:sticky;top:0;z-index:20;background:rgba(247,243,249,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:0 -14px 14px;padding:10px 14px}
+.navrow{max-width:1080px;margin:auto;display:flex;gap:8px;overflow:auto;scrollbar-width:none}
+.navrow::-webkit-scrollbar{display:none}
+.navbtn{white-space:nowrap;border:1px solid var(--line);background:var(--white);color:var(--ink);
+  padding:10px 16px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;
+  font-family:var(--body);transition:transform .12s ease}
+.navbtn:hover{transform:translateY(-1px)}
+.navbtn.active{color:#fff;border-color:transparent}
+
+.hero{position:relative;border-radius:28px;overflow:hidden;padding:44px 26px 34px;color:#fff;
+  background:linear-gradient(140deg, rgba(26,6,34,.94) 0%, rgba(107,27,78,.82) 45%, rgba(214,36,110,.62) 100%),
+    url('city-four.jpg') center/cover no-repeat}
+.hero .kicker{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:#FFD0E4}
+.hero h1{margin:12px 0 16px;color:#fff}
+.hero p{max-width:34ch;color:#FCE7F2;font-size:18px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero .chips span{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.34);
+  border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700}
+.hero .glow{position:absolute;right:-60px;bottom:-70px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,#FFB6D5 0%,transparent 65%);opacity:.5}
+
+.poster{margin:18px auto;max-width:470px}
+.poster img{width:100%;display:block;aspect-ratio:736/946;border-radius:20px;border:1px solid var(--line)}
+.poster .pcap{margin-top:12px;font-family:var(--display);font-weight:700;font-size:16.5px;
+  line-height:1.4;text-align:center}
+.banner{position:relative;border-radius:22px;overflow:hidden;margin:18px 0}
+.banner img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.banner .cap{position:absolute;left:0;right:0;bottom:0;padding:16px;color:#fff;
+  background:linear-gradient(transparent,rgba(18,6,24,.9));font-family:var(--display);
+  font-size:clamp(17px,3.4vw,24px);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+
+.section{background:var(--white);border:1px solid var(--line);border-radius:24px;
+  padding:26px;margin:18px 0;box-shadow:0 10px 30px rgba(60,20,70,.07)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.time{font-size:13px;font-weight:800;color:#fff;background:var(--accent);padding:6px 12px;border-radius:999px}
+.teacher{color:var(--muted);font-size:15.5px;background:var(--accent-soft);border-radius:16px;
+  padding:13px 15px;border-left:4px solid var(--accent)}
+
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.who{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--white);
+  transition:transform .14s ease,box-shadow .14s ease}
+.who:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(60,20,70,.14)}
+.who img{aspect-ratio:3/4;object-fit:cover;width:100%;object-position:50% 22%}
+.who img.top{object-position:50% 8%}
+.who .body{padding:14px 15px}
+.who h4{font-size:21px;margin-bottom:2px;letter-spacing:-.015em}
+.who .job{color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.who p{font-size:15px;margin:6px 0 0;color:var(--muted)}
+
+.match{margin-top:8px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;min-height:44px}
+.chip{background:var(--accent-soft);border:1px solid transparent;border-radius:999px;padding:10px 14px;
+  font-weight:800;font-size:15px;cursor:pointer;font-family:var(--body);color:var(--ink);
+  transition:transform .1s ease}
+.chip:hover{transform:translateY(-1px)}
+.bank .chip:nth-child(4n+2){background:#E2EAFB}
+.bank .chip:nth-child(4n+3){background:#FCE8DE}
+.bank .chip:nth-child(4n+4){background:#DAF0E7}
+.chip.sel{background:var(--accent);color:#fff}
+.chip.ok{background:#DAF0E7;color:#0F7355}
+.chip.no{background:#FBE0E4;color:#C2323F}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.slot{border:2px dashed var(--line);border-radius:20px;padding:13px;min-height:118px;cursor:pointer;
+  background:#FCFAFD}
+.slot.armed{border-color:var(--accent);background:var(--accent-soft)}
+.slot h4{font-size:18px;margin-bottom:8px;color:var(--accent)}
+.slot .in{display:flex;flex-wrap:wrap;gap:7px}
+.row-btn{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.score{font-weight:800;color:var(--accent);align-self:center}
+
+.grid{display:grid;gap:14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.card{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--white)}
+.card h4{font-size:18px;margin-bottom:3px;color:var(--accent)}
+.card .ru{color:var(--muted);font-size:15px}
+.phrase{background:var(--accent-soft);border-radius:14px;padding:11px 13px;margin-top:9px;font-weight:700}
+.speak{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:7px 11px;
+  font-weight:800;cursor:pointer;font-family:var(--body);font-size:14px}
+.speak:hover{filter:brightness(1.1)}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.wordbank span{border-radius:999px;padding:9px 13px;font-weight:800;font-size:15px;background:var(--accent-soft)}
+.wordbank span:nth-child(4n+2){background:#E2EAFB}
+.wordbank span:nth-child(4n+3){background:#FCE8DE}
+.wordbank span:nth-child(4n+4){background:#FBF0D8}
+
+.gram{border-radius:24px;padding:24px;background:var(--grad);color:#fff;margin:18px 0}
+.gram h3{color:#fff;margin:0 0 10px;font-size:22px;letter-spacing:-.01em}
+.gram table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px}
+.gram td{padding:9px 10px 9px 0;border-bottom:1px solid rgba(255,255,255,.2);vertical-align:top}
+.gram td:first-child{font-weight:800;color:#FFD9EA;white-space:nowrap}
+.gram .ex{font-family:var(--display);font-weight:700;font-size:17.5px;margin-top:14px;color:#fff;opacity:.95}
+
+.task{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:0 18px 18px 0;
+  padding:14px 16px;margin:16px 0;font-weight:600}
+.task b{color:var(--accent);font-family:var(--display);font-weight:900;font-size:16.5px;
+  text-transform:uppercase;letter-spacing:.04em}
+.qrow{padding:12px 0;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+.qrow:first-child{border-top:0}
+.qn{font-family:var(--display);font-weight:900;color:var(--accent);min-width:22px;font-size:17px}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-weight:800;
+  cursor:pointer;font-family:var(--body);font-size:15px}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:var(--white);color:var(--accent);border:2px solid var(--accent)}
+.reveal{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;background:#E9F5EF;
+  border:1px solid #C6E3D6;color:#0F4733;font-weight:700}
+.reveal.on{display:block}
+.pair{display:grid;gap:10px;margin-top:10px}
+.line{background:var(--accent-soft);border-radius:16px;padding:12px 14px}
+.line b{color:var(--accent);font-family:var(--display);font-weight:800}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.check:first-of-type{border-top:0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.progress-wrap{height:10px;border-radius:999px;background:#EDE6F2;overflow:hidden;margin:12px 0}
+.progress{height:100%;width:0;background:var(--grad);transition:width .2s}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:12px}
+.role{border-radius:22px;padding:18px;color:#fff;background:var(--grad)}
+.role.b{background:linear-gradient(140deg,#0E1B3F,#23408F 45%,#2F7BE0)}
+.role h4{color:#fff;font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
+.role p{font-size:15px;margin:0;color:rgba(255,255,255,.92)}
+/* перетаскивание: порядок истории */
+.sortbox{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.sort-item{display:flex;align-items:center;gap:11px;background:var(--white);border:2px solid var(--line);
+  border-radius:16px;padding:13px;font-weight:600;touch-action:pan-y;user-select:none}
+.sort-item .grip{color:var(--accent);font-size:22px;line-height:1;flex:0 0 auto;cursor:grab;
+  touch-action:none;display:flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;margin:-9px -6px -9px -9px;border-radius:12px}
+.sort-item.dragging{cursor:grabbing;border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:0 12px 26px rgba(40,10,50,.2)}
+.sort-item.ok{border-color:#2C7A5B}
+.sort-item.no{border-color:#C2323F}
+
+/* перетаскивание: слова в пропуски */
+.dbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px;min-height:46px}
+.dchip{background:var(--accent-soft);border:2px solid transparent;border-radius:999px;padding:12px 15px;
+  font-weight:800;font-size:15px;cursor:grab;touch-action:pan-y;user-select:none;font-family:var(--body)}
+.dchip.sel{background:var(--accent);color:#fff}
+.dchip.used{opacity:.22;pointer-events:none}
+.dchip.fly{position:fixed;z-index:99;pointer-events:none;background:var(--accent);color:#fff;
+  box-shadow:0 14px 28px rgba(30,10,40,.32);transform:translate(-50%,-50%)}
+.band{border-radius:16px;padding:13px 16px;margin:20px 0;font-family:var(--display);
+  font-weight:800;font-size:16px;line-height:1.4}
+.band.hw{background:#FFF3D6;border:1px solid #EFD28F;color:#6B4A05}
+/* поля, в которые ученик печатает ответ сам */
+.tline{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px;
+  font-weight:600;line-height:2.2;margin-bottom:10px}
+.tline .n{font-family:var(--display);font-weight:900;color:var(--accent);margin-right:8px}
+.tline .was{font-weight:800;color:#C2323F;text-decoration:underline wavy #C2323F 2px;
+  text-underline-offset:4px}
+.ti{font:inherit;font-weight:800;font-size:16px;color:var(--accent);background:#fff;
+  border:0;border-bottom:3px solid var(--accent);border-radius:8px 8px 0 0;padding:4px 8px;
+  width:9.5em;max-width:100%}
+.ti:focus{outline:3px solid var(--accent);outline-offset:3px}
+.ti.ok{border-color:#2C7A5B;color:#2C7A5B}
+.ti.no{border-color:#C2323F;color:#C2323F}
+.ts{font:inherit;font-weight:800;font-size:16px;color:var(--accent);background:#fff;
+  border:2px solid var(--accent);border-radius:12px;padding:8px 10px;max-width:100%}
+.ts.ok{border-color:#2C7A5B;color:#2C7A5B}
+.ts.no{border-color:#C2323F;color:#C2323F}
+/* объяснение показывается только если ответ неверный */
+.why{display:none;margin-top:8px;padding:10px 12px;border-radius:12px;background:#FDE8EC;
+  color:#8C1F2B;font-weight:700;font-size:15px;line-height:1.45}
+.why.on{display:block}
+.dlines{display:flex;flex-direction:column;gap:10px}
+.dline{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px;font-weight:600}
+.gap{display:inline-block;min-width:112px;min-height:32px;line-height:30px;vertical-align:middle;
+  border-bottom:3px solid var(--accent);text-align:center;font-weight:800;color:var(--accent);
+  padding:0 8px;cursor:pointer;border-radius:8px 8px 0 0}
+.gap.over{background:var(--accent-soft);outline:3px solid var(--accent);outline-offset:4px}
+.gap.ok{border-color:#2C7A5B;color:#2C7A5B}
+.gap.no{border-color:#C2323F;color:#C2323F}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.tlab{font-family:var(--display);font-weight:800;font-size:15px;color:var(--muted);margin-right:4px}
+.tick{width:42px;height:42px;border-radius:13px;border:2px solid var(--line);background:#fff;
+  font-family:var(--display);font-weight:900;font-size:16px;color:var(--muted);cursor:pointer}
+.tick.on{background:#2C7A5B;border-color:#2C7A5B;color:#fff}
+.tscore{font-weight:800;color:var(--accent);margin-left:8px;font-size:17px}
+.fpic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sline{background:var(--white);border:1px solid var(--line);border-radius:18px;
+  padding:14px;margin-bottom:12px}
+.sline.done{border-color:#2C7A5B}
+.stext{font-weight:600;line-height:1.6;font-size:16.5px}
+.stext .sgap{display:inline-block;min-width:92px;border-bottom:3px solid var(--accent);
+  text-align:center;font-weight:900;color:var(--accent);padding:0 6px}
+.sopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opt{background:var(--accent-soft);border:2px solid transparent;border-radius:999px;
+  padding:11px 15px;font-weight:800;font-size:15px;font-family:var(--body);cursor:pointer}
+.opt.ok{background:#2C7A5B;color:#fff}
+.opt.no{background:#FDE8EC;border-color:#C2323F;color:#8C1F2B}
+.opt.off{opacity:.35;pointer-events:none}
+.fwords{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fwords span{border-radius:999px;padding:6px 10px;font-weight:800;font-size:13.5px;
+  background:var(--accent-soft)}
+.fwords span:nth-child(3n+2){background:#E2EAFB}
+.fwords span:nth-child(3n+3){background:#FBF0D8}
+.fcards{display:grid;gap:14px;margin:14px 0}
+@media(min-width:720px){.fcards{grid-template-columns:1fr 1fr}}
+.fcard{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--white);
+  box-shadow:0 10px 26px rgba(30,10,40,.07)}
+.fscene{background:var(--accent-soft);padding:22px 16px;text-align:center;font-size:34px;letter-spacing:5px}
+.fbody{padding:14px 16px}
+.flabel{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;
+  padding:7px 13px;font-family:var(--display);font-weight:900;font-size:15px;margin-bottom:9px}
+.fsit{font-weight:600;line-height:1.5}
+.fcard .ru{color:var(--muted);font-size:14px;font-weight:700;margin-top:12px}
+.credits{color:var(--muted);font-size:13px;line-height:1.5;padding:18px 4px 34px}
+.lesson{display:none}
+.lesson.active{display:block}
+/* квиз по сериалу: тык — и сразу видно, верно или нет */
+.qzbar{display:flex;justify-content:space-between;align-items:center;
+  gap:10px;background:var(--accent);color:#fff;border-radius:999px;padding:9px 9px 9px 18px;
+  font-weight:800;margin:16px 0;box-shadow:0 8px 20px rgba(60,30,0,.18)}
+.qzbar .btn{background:#fff;color:var(--accent);padding:7px 13px;border-radius:999px;font-size:14px}
+.qzgrid{display:grid;gap:12px}
+@media(min-width:720px){.qzgrid{grid-template-columns:1fr 1fr}}
+.qz{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--white);
+  box-shadow:0 8px 22px rgba(30,10,40,.06)}
+.qz.done{border-color:var(--accent)}
+.qz .fpic{aspect-ratio:16/8}
+.qz .fpic.face{aspect-ratio:4/3;object-position:50% 18%}
+.qzb{padding:13px 15px 15px}
+.qzhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.qzn{font-family:var(--hero);font-size:30px;color:var(--accent);line-height:1}
+.qzhint{font-size:13px;font-weight:800;background:var(--accent-soft);border-radius:999px;padding:5px 10px}
+.qzq{font-weight:700;font-size:17.5px;line-height:1.4}
+.qzphrase{margin-top:11px;background:#FBF0D8;border-radius:12px;padding:8px 11px;font-size:15px;font-weight:600}
+.qzphrase b{color:var(--accent)}
+.qz:not(.done) .qzphrase{display:none}   /* фраза открывается после ответа, иначе она подсказка */
+.qztell{margin-top:11px;font-weight:700;font-size:15px;color:var(--muted)}
+.qzround{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:26px;
+  letter-spacing:.01em;color:var(--accent);margin:26px 0 10px}
+@media(prefers-reduced-motion:reduce){.who,.chip,.navbtn{transition:none}}
+@media(max-width:800px){
+  .wrap{padding:10px}
+  .gram td:first-child{white-space:normal}
+  .ti{width:100%;max-width:18em}
+  .tline{line-height:1.95}
+  .topnav{margin:0 -10px 12px;padding:9px 10px}
+  .hero{padding:32px 20px 26px;border-radius:22px}
+  .section{padding:18px;border-radius:20px}
+  .gram{padding:18px;border-radius:20px}
+  .banner img{aspect-ratio:16/10}
+}
+/* ---- общее для новых уроков ---- */
+.hero h1{font-size:clamp(46px,11vw,88px)}
+.phrase{cursor:pointer;padding:9px 12px;margin-top:7px}
+.phrase .en::after{content:" 🔊";font-size:12px;opacity:.45}
+.phrase .ru{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:1px}
+.phrase:active{filter:brightness(.95)}
+.vgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.vcard{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--white)}
+.vcard h4{font-size:18px;color:var(--accent);margin-bottom:4px}
+.vcard .ex{color:var(--muted);font-size:14.5px;margin-top:6px}
+.chat{display:flex;flex-direction:column;gap:8px;background:#EFEAF3;border-radius:22px;padding:14px;margin:14px 0}
+.msg{max-width:82%;background:#fff;border-radius:18px 18px 18px 4px;padding:8px 12px;font-weight:600;font-size:15.5px;
+  box-shadow:0 2px 6px rgba(30,10,40,.06)}
+.msg b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-radius:18px 18px 4px 18px}
+.msg.me b{color:#fff;opacity:.85}
+.msg .t{font-size:11.5px;opacity:.6;font-weight:700;margin-left:6px}
+.chq .qzhint{display:none}
+.say-tip{font-size:13px;color:var(--muted);font-weight:700;margin:-4px 0 10px}
+.invite{display:flex;gap:12px;align-items:flex-start}
+.invite .ic{font-size:24px;line-height:1.2;flex:0 0 auto}
+.slang td:first-child{white-space:nowrap}
+.cast.mini{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.cast.mini .who{display:flex;align-items:stretch}
+.cast.mini .fscene{flex:0 0 66px;padding:0;display:flex;align-items:center;justify-content:center;font-size:30px;letter-spacing:0}
+.cast.mini .body{padding:10px 13px}
+.cast.mini h4{font-size:18px}
+.cast.mini p{margin-top:2px;font-size:14.5px}
+:root{--accent:#D6246E;--accent-soft:#FCE4EF;--grad:linear-gradient(140deg,#2A0F4D 0%,#8A2A8F 45%,#F0509A 100%)}
+.navrow .navbtn.active{background:#D6246E}
+.hero{background:linear-gradient(160deg, rgba(36,8,64,.80) 0%, rgba(150,30,120,.46) 55%, rgba(255,110,170,.28) 100%),
+  url('hb-singer-crop.jpg') 50% 26%/cover no-repeat}
+.hero h1{font-size:clamp(54px,14vw,104px);text-transform:none;letter-spacing:.01em;text-shadow:0 2px 12px rgba(36,8,64,.55)}
+.hero .kicker{color:#FFD0E8}
+.hero p{color:#FFEAF4;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.hero .chips span{text-shadow:0 1px 4px rgba(0,0,0,.6);background:rgba(36,8,64,.38)}
+.hero .glow{background:radial-gradient(circle,#FF9ACB 0%,transparent 65%)}
+/* искры */
+.sparks{position:absolute;left:0;top:0;bottom:0;width:100%;pointer-events:none;overflow:hidden;z-index:30}
+.spark{position:absolute;opacity:0;animation:tw ease-in-out infinite;user-select:none;line-height:1}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.5) rotate(0)}50%{opacity:.85;transform:scale(1.1) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.sparks{display:none}}
+/* разминка: соедини пары */
+.mtch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.mcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mbtn{border:2px solid var(--line);background:#fff;border-radius:14px;padding:11px 8px;min-height:48px;
+  font:800 15.5px/1.25 var(--body);color:var(--ink);cursor:pointer;text-align:center;overflow-wrap:anywhere}
+.mbtn.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.mbtn.ok{border-color:#1E9B72;background:#DAF0E7;color:#0F7355;pointer-events:none}
+.mbtn.no{border-color:#D1274F;background:#FCE1E8;color:#B3123C;animation:shk .3s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* прослушивание: какие слова слышишь */
+.hear .hchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.hchip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;
+  font:800 16px/1.1 var(--body);color:var(--ink);cursor:pointer}
+.hchip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.hchip.ok{border-color:#1E9B72;background:#DAF0E7;color:#0F7355}
+.hchip.no{border-color:#D1274F;background:#FCE1E8;color:#B3123C;text-decoration:line-through}
+.hchip.miss{border:2px dashed #1E9B72;color:#0F7355}
+/* картинки */
+.pics{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:12px 0}
+.pic{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pic figcaption{padding:9px 12px;font-weight:800;font-size:15px}
+.pic figcaption b{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;margin-right:6px;font-size:13px}
+/* чтение */
+.article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 18px 8px;font-size:17.5px;line-height:1.7}
+.article h4{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:28px;color:var(--accent);margin-bottom:8px}
+.article mark{background:#FFD6EA;border-radius:5px;padding:0 3px;font-weight:700;color:inherit}
+.article p{margin-bottom:14px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 14px;margin:12px 0;
+  background:var(--accent-soft);border-radius:18px;padding:14px 16px;font-size:15px}
+.gloss b{color:var(--accent)}
+.video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;margin:14px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main id="lesson1" class="lesson active">
+    <div class="hero">
+      <div class="glow"></div>
+      <div class="kicker">Song lesson · Olivia Rodrigo</div>
+      <h1>honey<br>bee</h1>
+      <p>A new love song, a lot of new words, a lot of talking — and one sneaky cricket.</p>
+      <div class="chips"><span>listening</span><span>feelings</span><span>promises</span><span>your playlist</span></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div><div class="kicker">Song lesson</div><h2>honeybee</h2></div>
+        <span class="time">60 min</span>
+      </div>
+      <p class="teacher">Tap any phrase to hear it.</p>
+
+      <h3>Warm-up · New Year words · 6 min</h3>
+      <div class="task"><b>Homework check.</b> Tap a verb, then its partner. Right pair — it turns green.
+        Then say one sentence with each of four pairs: <i>We always peel tangerines on December 31st.</i></div>
+      <div id="mt1" class="mtch"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildMatch('mt1')">Start again</button>
+        <span class="score" id="mt1-score"></span></div>
+      <div class="ticks" data-n="4"></div>
+
+      <h3>The words · 8 min</h3>
+      <div class="vgrid">
+        <div class="vcard"><h4>💗 Feelings</h4>
+          <div class="phrase"><span class="en">to be in love with someone</span><span class="ru">быть влюблённым в кого-то</span></div>
+          <div class="phrase"><span class="en">to have a crush on someone</span><span class="ru">тайно влюбиться в кого-то, «запасть» на кого-то</span></div>
+          <div class="phrase"><span class="en">to feel nervous</span><span class="ru">нервничать, волноваться</span></div>
+          <div class="phrase"><span class="en">to be scared of the dark</span><span class="ru">бояться темноты</span></div>
+          <div class="phrase"><span class="en">to miss someone</span><span class="ru">скучать по кому-то</span></div>
+          <div class="phrase"><span class="en">to be afraid of losing someone</span><span class="ru">бояться потерять кого-то</span></div>
+        </div>
+        <div class="vcard"><h4>🌙 Time together</h4>
+          <div class="phrase"><span class="en">to walk someone home</span><span class="ru">проводить кого-то до дома</span></div>
+          <div class="phrase"><span class="en">to pick someone up</span><span class="ru">забрать кого-то (заехать за кем-то)</span></div>
+          <div class="phrase"><span class="en">to keep someone company</span><span class="ru">составить кому-то компанию</span></div>
+          <div class="phrase"><span class="en">to hold hands</span><span class="ru">держаться за руки</span></div>
+          <div class="phrase"><span class="en">to look at someone</span><span class="ru">смотреть на кого-то</span></div>
+          <div class="phrase"><span class="en">to spend time together</span><span class="ru">проводить время вместе</span></div>
+        </div>
+        <div class="vcard"><h4>🤞 Promises &amp; hopes</h4>
+          <div class="phrase"><span class="en">to make a promise</span><span class="ru">дать обещание</span></div>
+          <div class="phrase"><span class="en">to keep a promise</span><span class="ru">сдержать обещание</span></div>
+          <div class="phrase"><span class="en">to keep a secret</span><span class="ru">хранить секрет</span></div>
+          <div class="phrase"><span class="en">I swear!</span><span class="ru">клянусь!</span></div>
+          <div class="phrase"><span class="en">to hope for the best</span><span class="ru">надеяться на лучшее</span></div>
+          <div class="phrase"><span class="en">I hope so! / I hope not!</span><span class="ru">надеюсь, что да! / надеюсь, что нет!</span></div>
+        </div>
+        <div class="vcard"><h4>🗣 Hard to say</h4>
+          <div class="phrase"><span class="en">to be honest with someone</span><span class="ru">быть с кем-то честным</span></div>
+          <div class="phrase"><span class="en">to tell the truth</span><span class="ru">говорить правду</span></div>
+          <div class="phrase"><span class="en">to say how you feel</span><span class="ru">сказать, что ты чувствуешь</span></div>
+          <div class="phrase"><span class="en">hard to describe</span><span class="ru">трудно описать</span></div>
+          <div class="phrase"><span class="en">to stay quiet</span><span class="ru">молчать</span></div>
+          <div class="phrase"><span class="en">to be too shy to say it</span><span class="ru">слишком стесняться, чтобы это сказать</span></div>
+        </div>
+        <div class="vcard"><h4>🌠 Night &amp; nature</h4>
+          <div class="phrase"><span class="en">to walk in the park at night</span><span class="ru">гулять ночью в парке</span></div>
+          <div class="phrase"><span class="en">to look at the stars</span><span class="ru">смотреть на звёзды</span></div>
+          <div class="phrase"><span class="en">a shooting star</span><span class="ru">падающая звезда</span></div>
+          <div class="phrase"><span class="en">to make a wish on a shooting star</span><span class="ru">загадать желание на падающую звезду</span></div>
+          <div class="phrase"><span class="en">a honeybee</span><span class="ru">пчела</span></div>
+          <div class="phrase"><span class="en">to sting</span><span class="ru">жалить</span></div>
+        </div>
+        <div class="vcard"><h4>🎧 Say it · about a song</h4>
+          <div class="phrase"><span class="en">What’s the song about?</span><span class="ru">о чём песня?</span></div>
+          <div class="phrase"><span class="en">It’s about…</span><span class="ru">она о…</span></div>
+          <div class="phrase"><span class="en">It makes me feel…</span><span class="ru">она вызывает у меня чувство…</span></div>
+          <div class="phrase"><span class="en">It reminds me of…</span><span class="ru">она напоминает мне о…</span></div>
+          <div class="phrase"><span class="en">My favourite part is…</span><span class="ru">моя любимая часть — …</span></div>
+          <div class="phrase"><span class="en">I can’t stop listening to it!</span><span class="ru">не могу перестать её слушать!</span></div>
+        </div>
+      </div>
+
+      <h3>Task 1 · Listen: honeybee · 10 min</h3>
+      <div class="task"><b>A new song from Olivia’s third album.</b> It is the official lyric video.
+        Listen once and just enjoy it. Then listen again and do the tasks.</div>
+      <div class="pair">
+        <div class="line"><b>Before.</b> When you really like somebody, do you feel happy, nervous or both? Why?</div>
+        <div class="line"><b>Listen 1.</b> Close your eyes. Is the mood happy, sad or both?</div>
+      </div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/60rlboK94mE" title="Olivia Rodrigo - honeybee (Lyric Video)"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="task"><b>Listen 2 · Which words do you hear?</b> Tap the words from the song. Then press Check.</div>
+      <div id="hear1" class="hear"></div>
+      <div class="task"><b>Listen 3 · Answer the questions.</b></div>
+      <div id="hb1"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hb1')">Start again</button>
+        <span class="score" id="hb1-score"></span></div>
+      <div class="pair">
+        <div class="line"><b>After.</b> Which part do you like most? Is the voice soft or strong? What is the music like?</div>
+      </div>
+      <div class="ticks" data-n="3"></div>
+
+      <h3>Task 2 · Read: the story behind the song · 7 min</h3>
+      <div class="task"><b>Read it out loud.</b> The pink words are below with a translation. Then answer the questions.</div>
+      <div class="article">
+        <h4>The story behind “honeybee”</h4>
+        <p>Olivia Rodrigo is an American singer and songwriter. In June 2026 she <mark>released</mark> her third
+          <mark>album</mark>: <i>you seem pretty sad for a girl so in love</i>. It has thirteen songs.</p>
+        <p>“honeybee” is the third song on the album. It is a love song, and Olivia wrote it
+          <mark>by herself</mark> — at her piano at home, in about thirty minutes! It was the first song she wrote for the album.</p>
+        <p>The song is sweet, but it is also a little scary. Olivia <mark>compares</mark> the person she loves to a
+          honeybee. A bee is sweet, but it can <mark>fly away</mark> — and it can <mark>sting</mark>. When you really love
+          somebody, you are happy, but you are also <mark>afraid to lose</mark> them.</p>
+        <p>There is a funny <mark>detail</mark> in the recording, too. At the beginning of the song you can hear a
+          <mark>cricket</mark>! Olivia says it tried to <mark>ruin</mark> a lot of her <mark>takes</mark>.</p>
+        <p>And you? Is it a happy song or a sad song for you?</p>
+      </div>
+      <div class="gloss">
+        <span><b>to release</b> — выпустить</span>
+        <span><b>an album</b> — альбом</span>
+        <span><b>by herself</b> — сама, без помощи</span>
+        <span><b>to compare</b> — сравнивать</span>
+        <span><b>to fly away</b> — улететь</span>
+        <span><b>to sting</b> — жалить</span>
+        <span><b>afraid to lose</b> — бояться потерять</span>
+        <span><b>a detail</b> — деталь</span>
+        <span><b>a cricket</b> — сверчок</span>
+        <span><b>to ruin</b> — испортить</span>
+        <span><b>a take</b> — дубль (запись)</span>
+      </div>
+      <div id="hb2"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hb2')">Start again</button>
+        <span class="score" id="hb2-score"></span></div>
+
+      <h3>Task 3 · Picture it · 7 min</h3>
+      <div class="task"><b>Choose a picture and describe it for 30 seconds.</b> What can you see? Where is it?
+        How does it feel? Then decide: which picture goes best with the song, and why?</div>
+      <div class="pics">
+        <figure class="pic"><img src="hb-stars.jpg" alt="Shooting stars and pink northern lights over a beach at night">
+          <figcaption><b>1</b> The night sky</figcaption></figure>
+        <figure class="pic"><img src="hb-bee.jpg" alt="A honey bee on a pink flower">
+          <figcaption><b>2</b> A honey bee</figcaption></figure>
+        <figure class="pic"><img src="hb-stage.jpg" alt="A singer on a stage covered with pink and white flowers">
+          <figcaption><b>3</b> A singer on stage</figcaption></figure>
+      </div>
+      <div class="wordbank">
+        <span>In the picture I can see…</span><span>In the background there is…</span><span>On the left / on the right…</span>
+        <span>It looks…</span><span>It makes me feel…</span><span>It goes with the song because…</span>
+      </div>
+      <div class="ticks" data-n="3"></div>
+
+      <h3>The rule · promises and hopes · 3 min</h3>
+      <div class="gram">
+        <h3>I promise · I’ll · I hope</h3>
+        <table>
+          <tr><td>I promise · I swear</td><td>will / won’t — a promise<br><i>I promise I <b>won’t tell</b> anyone.</i></td></tr>
+          <tr><td>I’ll…</td><td>will — an offer, a decision now<br><i>It’s late! I<b>’ll walk</b> you home.</i></td></tr>
+          <tr><td>I hope</td><td>I hope + will, or short answers<br><i>I hope you <b>will like</b> it. — I <b>hope so</b>!</i></td></tr>
+        </table>
+        <div class="ex">Promises and offers — will / won’t. Plans and right now — -ing. Habits — Present Simple.</div>
+      </div>
+
+      <h3>Task 4 · Promise, plan or habit? · 4 min</h3>
+      <div class="task"><b>Tap the right form.</b> A wrong tap shows you why.</div>
+      <div id="hb3"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hb3')">Start again</button>
+        <span class="score" id="hb3-score"></span></div>
+
+      <h3>Task 5 · Talk about the song · 10 min</h3>
+      <div class="pair">
+        <div class="line"><b>Happy or sad?</b> Is “honeybee” a happy song or a sad song? Or both? Why?</div>
+        <div class="line"><b>Both at once.</b> The song is happy and scary at the same time. Can love be like that? When do you feel like that?</div>
+        <div class="line"><b>The honeybee.</b> A bee is sweet, but it can sting. What animal or thing is your best friend like? Why?</div>
+        <div class="line"><b>A good song.</b> Words, music or voice — what is the most important thing for you? Why?</div>
+        <div class="line"><b>English from songs.</b> Do you listen to the words? Tell me about one new English word you learned from a song.</div>
+        <div class="line"><b>Promises.</b> Do you keep your promises? Tell me about a promise you made — and kept!</div>
+      </div>
+      <div class="ticks" data-n="6"></div>
+
+      <h3>Task 6 · Recommend a song · 5 min</h3>
+      <div class="task"><b>Your turn.</b> Tell me about a song you love — in five sentences. Then I ask you three questions.</div>
+      <div class="wordbank">
+        <span>The song is called…</span><span>It’s by…</span><span>It’s about…</span><span>It makes me feel…</span>
+        <span>My favourite part is…</span><span>I recommend it because…</span>
+      </div>
+      <div class="pair">
+        <div class="line">❓ When do you listen to it?</div>
+        <div class="line">❓ Who showed you this song?</div>
+        <div class="line">❓ Would you like to see this singer live?</div>
+      </div>
+      <div class="ticks" data-n="3"></div>
+
+      <h3>Extra · Would you rather?</h3>
+      <div class="wordbank">
+        <span>write a song or sing a song on stage?</span><span>go to a concert alone or with friends?</span>
+        <span>a love song or a party song?</span><span>listen to your favourite song every day or never again?</span>
+        <span>have a great voice or play an instrument really well?</span><span>meet your favourite singer or get free concert tickets?</span>
+      </div>
+      <div class="ticks" data-n="6"></div>
+
+      <div class="band hw">Homework 🎧 · Learn → ☰ Menu → 🐝 Olivia Rodrigo → New words: Cards, Match, Type it ·
+        🎙 Send me a voice message: your song in five sentences.</div>
+    </div>
+  </main>
+
+  <div class="credits">
+    Photos via Wikimedia Commons under free licences: singer — Justin Higuchi, CC BY 2.0 ·
+    stage with flowers — TDKR Chicago 101, CC0 · stars and northern lights — Stephan Sprinz, CC BY 4.0 ·
+    honey bee — Conall, CC BY 4.0. Video — Olivia Rodrigo’s official YouTube channel (VEVO).
+    Facts about the song — Songfacts and Olivia’s interviews. The lyrics are not printed here: listen to the song in the video.
+  </div>
+</div>
+
+<script>
+/* ---------- главы ---------- */
+function showLesson(n, btn){
+  if (typeof dropDragReset === 'function') dropDragReset();   /* палец мог держать слово при смене главы */
+  document.querySelectorAll('.lesson').forEach(function(x){ x.classList.remove('active'); });
+  document.getElementById('lesson' + n).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(function(x){ x.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function flip(id){ var el = document.getElementById(id); if (el) el.classList.toggle('on'); }
+
+/* ---------- озвучка ---------- */
+var voice = null;
+function pickVoice(){
+  var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  voice = vs.filter(function(v){ return /en-US|en-GB/.test(v.lang); })[0] || vs[0] || null;
+}
+if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text){
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  if (voice) u.voice = voice;
+  u.rate = .95;
+  speechSynthesis.speak(u);
+}
+
+/* устное задание проверяет преподаватель: отмечает верные ответы и видит счёт */
+function buildTicks(){
+  document.querySelectorAll('.ticks').forEach(function(box){
+    var n = parseInt(box.dataset.n, 10) || 0;
+    if (!n || box.dataset.ready) return;
+    var h = '<span class="tlab">Score</span>';
+    for (var i = 1; i <= n; i++) h += '<button class="tick" type="button">' + i + '</button>';
+    box.innerHTML = h + '<span class="tscore">0 / ' + n + '</span>';
+    box.dataset.ready = '1';
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.tick');
+      if (!b) return;
+      b.classList.toggle('on');
+      box.querySelector('.tscore').textContent =
+        box.querySelectorAll('.tick.on').length + ' / ' + n;
+    });
+  });
+}
+
+/* ---------- ответы, которые ученик печатает сам ---------- */
+function tnorm(s){
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[\u2019\u2018`\u00b4]/g, "'")
+    .replace(/\s+/g, ' ').trim()
+    .replace(/[.!?,;:]+$/, '');
+}
+function checkType(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  var ins = [].slice.call(box.querySelectorAll('input.ti, select.ts')), right = 0;
+  ins.forEach(function(i){
+    var typed = tnorm(i.value);
+    var ok = typed !== '' && String(i.dataset.a || '').split('|').some(function(a){
+      return tnorm(a) === typed;
+    });
+    i.classList.toggle('ok', ok);
+    i.classList.toggle('no', !ok && typed !== '');
+    if (ok) right++;
+  });
+  /* объяснение показываем только там, где ученик ответил и ошибся */
+  box.querySelectorAll('.tline').forEach(function(l){
+    var w = l.querySelector('.why');
+    if (!w) return;
+    var fs = [].slice.call(l.querySelectorAll('input.ti, select.ts'));
+    var answered = fs.some(function(x){ return tnorm(x.value) !== ''; });
+    var wrong = fs.some(function(x){ return !x.classList.contains('ok'); });
+    w.classList.toggle('on', answered && wrong);
+  });
+  var sc = box.querySelector('.score');
+  if (sc) sc.textContent = right + ' / ' + ins.length;
+}
+function clearType(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.querySelectorAll('input.ti, select.ts').forEach(function(i){
+    i.value = '';
+    i.classList.remove('ok', 'no');
+  });
+  box.querySelectorAll('.why').forEach(function(w){ w.classList.remove('on'); });
+  var sc = box.querySelector('.score');
+  if (sc) sc.textContent = '';
+}
+
+/* ---------- выбор ответа: learn — ошибка объясняет и даёт ещё попытку; quiz — одна попытка ---------- */
+var CH = {};
+function chShuffle(a){
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function chScore(id){
+  var c = CH[id], s = document.getElementById(id + '-score');
+  if (s) s.textContent = c.right + ' / ' + c.items.length;
+}
+function buildChoice(id){
+  var box = document.getElementById(id), c = CH[id];
+  if (!box || !c) return;
+  c.right = 0;
+  box.innerHTML = c.items.map(function (it, i) {
+    var q = it.q.split('___');
+    var text = q.length > 1 ? q[0] + '<span class="sgap">&nbsp;</span>' + q[1] : it.q;
+    var opts = chShuffle(it.o).map(function (o) {
+      return '<button class="opt" type="button"' + (o === it.o[0] ? ' data-r="1"' : '') + '>' + o + '</button>';
+    }).join('');
+    return '<div class="sline chq" data-i="' + i + '">' +
+      (it.img ? '<img class="fpic" src="' + it.img + '" alt="" loading="lazy" style="border-radius:12px;margin-bottom:10px">' : '') +
+      '<div class="stext"><span class="qn">' + (i + 1) + '</span> ' + text + '</div>' +
+      '<div class="sopts">' + opts + '</div>' +
+      '<div class="why"></div>' +
+      (it.tell ? '<div class="qztell" style="display:none">🗣 ' + it.tell + '</div>' : '') +
+      '</div>';
+  }).join('');
+  chScore(id);
+}
+function initChoice(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt');
+    if (!b || !box.contains(b)) return;
+    var row = b.closest('.sline');
+    if (!row || row.classList.contains('done') || b.classList.contains('no')) return;
+    var c = CH[id], it = c.items[+row.dataset.i], why = row.querySelector('.why');
+    var good = row.querySelector('.opt[data-r]');
+    var gap = row.querySelector('.sgap');
+    if (b !== good && c.mode === 'learn'){
+      b.classList.add('no');
+      if (it.why){ why.textContent = it.why; why.classList.add('on'); }
+      return;
+    }
+    row.classList.add('done');
+    if (b === good && !row.querySelector('.opt.no')) c.right++;   /* очко — только с первой попытки */
+    else b.classList.add('no');
+    good.classList.add('ok');
+    if (gap) gap.textContent = it.o[0];
+    if (c.mode === 'learn') why.classList.remove('on');
+    else if (b !== good && it.why){ why.textContent = it.why; why.classList.add('on'); }
+    row.querySelectorAll('.opt').forEach(function (x) { if (x !== b && x !== good) x.classList.add('off'); });
+    var t = row.querySelector('.qztell'); if (t) t.style.display = '';
+    chScore(id);
+  });
+}
+/* тык по фразе — она звучит */
+document.addEventListener('click', function (e) {
+  var p = e.target.closest('.phrase');
+  if (!p) return;
+  var en = p.querySelector('.en');
+  say((en || p).textContent);
+});
+
+/* ---------- разминка: соедини пары (слова новогоднего урока) ---------- */
+var MT = { mt1: { pairs: [
+  ['to peel', 'tangerines'], ['to set', 'the table'], ['to hang', 'ornaments'], ['to make', 'a wish'],
+  ['to wrap', 'a present'], ['to go', 'sledding'], ['to eat', 'leftovers'], ['to count down', 'to midnight']
+]}};
+function matchScore(id){
+  var m = MT[id], s = document.getElementById(id + '-score');
+  if (s) s.textContent = m.done + ' / ' + m.pairs.length;
+}
+function buildMatch(id){
+  var box = document.getElementById(id), m = MT[id];
+  if (!box || !m) return;
+  m.done = 0;
+  var left = m.pairs.map(function (p, i) { return { t: p[0], i: i }; });
+  var right = chShuffle(m.pairs.map(function (p, i) { return { t: p[1], i: i }; }));
+  function col(side, a){
+    return '<div class="mcol">' + a.map(function (x) {
+      return '<button class="mbtn" type="button" data-s="' + side + '" data-i="' + x.i + '">' + x.t + '</button>';
+    }).join('') + '</div>';
+  }
+  box.innerHTML = col('l', left) + col('r', right);
+  matchScore(id);
+}
+function initMatch(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.mbtn');
+    if (!b || !box.contains(b) || b.classList.contains('ok') || b.classList.contains('no')) return;
+    var side = b.dataset.s, cur = box.querySelector('.mbtn.sel[data-s="' + side + '"]');
+    if (cur) cur.classList.remove('sel');
+    if (cur === b) return;
+    b.classList.add('sel');
+    var l = box.querySelector('.mbtn.sel[data-s="l"]'), r = box.querySelector('.mbtn.sel[data-s="r"]');
+    if (!l || !r) return;
+    if (l.dataset.i === r.dataset.i){
+      l.classList.remove('sel'); r.classList.remove('sel');
+      l.classList.add('ok'); r.classList.add('ok');
+      MT[id].done++; matchScore(id);
+    } else {
+      l.classList.add('no'); r.classList.add('no');
+      setTimeout(function () { l.classList.remove('no', 'sel'); r.classList.remove('no', 'sel'); }, 420);
+    }
+  });
+}
+
+/* ---------- прослушивание: тапни слова, которые слышишь ---------- */
+var HEAR = { hear1: {
+  yes: ['honeybee', 'promise', 'quiet', 'dark', 'park', 'stars', 'face', 'tangerine', 'home', 'cars'],
+  no:  ['summer', 'snow', 'bicycle', 'pizza', 'school', 'ocean', 'rain', 'teacher']
+}};
+function buildHear(id){
+  var box = document.getElementById(id), h = HEAR[id];
+  if (!box || !h) return;
+  var items = chShuffle(h.yes.map(function (w) { return [w, 1]; }).concat(h.no.map(function (w) { return [w, 0]; })));
+  box.innerHTML = '<div class="hchips">' + items.map(function (x) {
+    return '<button class="hchip" type="button" data-y="' + x[1] + '">' + x[0] + '</button>';
+  }).join('') + '</div>' +
+  '<div class="row-btn"><button class="btn" type="button" data-act="check">Check</button>' +
+  '<button class="btn ghost" type="button" data-act="again">Start again</button>' +
+  '<span class="score" id="' + id + '-score"></span></div>';
+}
+function initHear(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  function reset(){ box.querySelectorAll('.hchip').forEach(function (c) { c.classList.remove('ok', 'no', 'miss'); }); }
+  box.addEventListener('click', function (e) {
+    var c = e.target.closest('.hchip'), a = e.target.closest('[data-act]');
+    if (!box.contains(e.target)) return;
+    if (c){ reset(); c.classList.toggle('on'); var s = document.getElementById(id + '-score'); if (s) s.textContent = ''; return; }
+    if (!a) return;
+    if (a.dataset.act === 'again'){ buildHear(id); return; }
+    var good = 0, extra = 0;
+    box.querySelectorAll('.hchip').forEach(function (x) {
+      var yes = x.dataset.y === '1', on = x.classList.contains('on');
+      x.classList.remove('ok', 'no', 'miss');
+      if (yes && on){ x.classList.add('ok'); good++; }
+      else if (!yes && on){ x.classList.add('no'); extra++; }
+      else if (yes && !on){ x.classList.add('miss'); }
+    });
+    var sc = document.getElementById(id + '-score');
+    if (sc) sc.textContent = good + ' / ' + HEAR[id].yes.length + (extra ? ' · ' + extra + ' extra' : '');
+  });
+}
+
+/* ---------- вопросы ---------- */
+CH.hb1 = { mode: 'quiz', items: [
+  { q: 'What animal can you hear at the very start of the song?', o: ['a cricket', 'a bird', 'a dog'] },
+  { q: 'In the song, the “honeybee” is…', o: ['the person she loves', 'a real bee in the garden', 'her little sister'] },
+  { q: 'Where do they go at night?', o: ['for a walk in the park', 'to a party', 'to the cinema'] },
+  { q: 'When she is with this person, in the dark she is…', o: ['not scared', 'very scared', 'angry'] },
+  { q: 'It is hard for her to describe her feelings. She wants to be…', o: ['honest', 'funny', 'short'] },
+  { q: 'The song is happy, but it is also a little…', o: ['scary', 'funny', 'boring'] }
+]};
+CH.hb2 = { mode: 'quiz', items: [
+  { q: 'How many songs are on the album?', o: ['thirteen', 'nine', 'twenty'] },
+  { q: 'Which song on the album is “honeybee”?', o: ['the third', 'the first', 'the last'] },
+  { q: 'How long did Olivia need to write “honeybee”?', o: ['about thirty minutes', 'one week', 'a whole year'] },
+  { q: 'Where did she write it?', o: ['at her piano at home', 'in a hotel', 'on a plane'] },
+  { q: 'Who wrote “honeybee”?', o: ['Olivia, completely by herself', 'Olivia and her teacher', 'a famous band'] },
+  { q: 'Why does she compare the person to a honeybee?', o: ['A bee is sweet, but it can fly away and sting.', 'A bee is big and strong.', 'A bee makes music.'] }
+]};
+CH.hb3 = { mode: 'learn', items: [
+  { q: 'I promise I ___ your secret to anyone!', o: ['won’t tell', 'don’t tell'], why: 'I promise — это обещание. Обещания — will / won’t.' },
+  { q: 'It’s dark and late! ___ you home.', o: ['I’ll walk', 'I walk'], why: 'Предлагаем помощь прямо сейчас, в момент разговора — will.' },
+  { q: 'Every night my brother ___ me home from the park.', o: ['walks', 'will walk'], why: 'Every night — это привычка. Present Simple, и у brother (he) окончание -s.' },
+  { q: 'Look! They ___ at the stars right now.', o: ['are looking', 'look'], why: 'Right now — прямо сейчас, в эту минуту. Present Continuous: am / is / are + -ing.' },
+  { q: 'I swear I ___ late again!', o: ['won’t be', 'don’t be'], why: 'I swear — это клятва, то есть обещание. will / won’t.' },
+  { q: 'Tomorrow we ___ to a concert. We have the tickets!', o: ['are going', 'go'], why: 'Tomorrow и билеты уже есть — это план. Для планов — am / is / are + -ing.' },
+  { q: 'She always ___ her promises.', o: ['keeps', 'is keeping'], why: 'Always — всегда, привычка. Present Simple, и у she окончание -s.' }
+]};
+
+/* ---------- искры ---------- */
+function makeSparks(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var old = document.querySelector('.sparks'); if (old) old.remove();
+  var h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+  var s = document.createElement('div'); s.className = 'sparks';
+  var n = Math.min(70, Math.round(h / 90)), ch = ['✦', '✧', '✦', '·'], col = ['#F77FB8', '#C58BF2', '#FFB3D6', '#E0387F'];
+  for (var i = 0; i < n; i++){
+    var f = document.createElement('span'); f.className = 'spark'; f.textContent = ch[Math.floor(Math.random() * ch.length)];
+    f.style.left = (Math.random() * 100) + '%';
+    f.style.top = (Math.random() * 100) + '%';
+    f.style.fontSize = (9 + Math.random() * 15) + 'px';
+    f.style.color = col[Math.floor(Math.random() * col.length)];
+    f.style.animationDuration = (3 + Math.random() * 4) + 's';
+    f.style.animationDelay = (-Math.random() * 7) + 's';
+    s.appendChild(f);
+  }
+  document.body.appendChild(s);
+}
+document.addEventListener('DOMContentLoaded', function(){
+  buildTicks();
+  buildMatch('mt1'); initMatch('mt1');
+  buildHear('hear1'); initHear('hear1');
+  buildChoice('hb1'); initChoice('hb1');
+  buildChoice('hb2'); initChoice('hb2');
+  buildChoice('hb3'); initChoice('hb3');
+  document.body.style.position = 'relative';
+  makeSparks();
+  window.addEventListener('load', makeSparks);
+});
+</script>
+</body>
+</html>

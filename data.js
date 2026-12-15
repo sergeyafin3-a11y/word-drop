@@ -1807,4 +1807,59 @@ Do you stay up until midnight?
 What is your New Year's resolution?
 Which New Year tradition from another country would you like to try?
 What do you usually eat on New Year's Eve?
+
+# TOPIC | Olivia Rodrigo | 🐝 | 🐝💗🎤
+
+= words
+to be in love with someone - быть влюблённым в кого-то - 💗
+to have a crush on someone - тайно влюбиться в кого-то, «запасть» на кого-то - 😍
+to feel nervous - нервничать, волноваться - 😬
+to be scared of the dark - бояться темноты - 🌑
+to miss someone - скучать по кому-то - 🥺
+to be afraid of losing someone - бояться потерять кого-то - 💔
+to walk someone home - проводить кого-то до дома - 🏠
+to pick someone up - забрать кого-то (заехать за кем-то) - 🚗
+to keep someone company - составить кому-то компанию - 🤝
+to hold hands - держаться за руки - 🤝
+to look at someone - смотреть на кого-то - 👀
+to spend time together - проводить время вместе - 🕰️
+to make a promise - дать обещание - 🤞
+I swear! - клянусь! - ☝️
+to hope for the best - надеяться на лучшее - 🍀
+I hope so! / I hope not! - надеюсь, что да! / надеюсь, что нет! - 🙏
+to be honest with someone - быть с кем-то честным - 💬
+to say how you feel - сказать, что ты чувствуешь - 🗣️
+hard to describe - трудно описать - 🤔
+to stay quiet - молчать - 🤐
+to be too shy to say it - слишком стесняться, чтобы это сказать - 😳
+to walk in the park at night - гулять ночью в парке - 🌙
+to look at the stars - смотреть на звёзды - ⭐
+a shooting star - падающая звезда - 🌠
+to make a wish on a shooting star - загадать желание на падающую звезду - 🌠
+a honeybee - пчела - 🐝
+to sting - жалить - 🐝
+
+= phrases
+What's the song about? - о чём песня? - 🎧
+It's about… - она о… - 📖
+It makes me feel… - она вызывает у меня чувство… - 💗
+It reminds me of… - она напоминает мне о… - 💭
+My favourite part is… - моя любимая часть — … - ⭐
+I can't stop listening to it! - не могу перестать её слушать! - 🔁
+I promise I won't tell anyone - обещаю, что никому не скажу - 🤞
+I swear I'll call you tomorrow - клянусь, завтра позвоню - 📞
+It's late! I'll walk you home - уже поздно! я провожу тебя домой - 🏠
+I hope you like this song - надеюсь, тебе понравится эта песня - 🎶
+I'm too shy to say it - я слишком стесняюсь сказать это - 😳
+It's hard to describe how I feel - трудно описать, что я чувствую - 💭
+This song makes me feel happy and nervous at the same time - от этой песни мне радостно и тревожно одновременно - 💗
+
+= questions
+Is "honeybee" a happy song or a sad song? Why?
+Can love be happy and scary at the same time?
+What animal or thing is your best friend like?
+What is the most important thing in a song: the words, the music or the voice?
+Do you ever learn English words from songs?
+Do you keep your promises?
+Which song do you listen to the most? Why?
 `;
