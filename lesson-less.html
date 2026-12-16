@@ -589,9 +589,9 @@ body{background:var(--paper);color:var(--ink)}
       <div class="gram">
         <h3>Which tense?</h3>
         <table>
-          <tr><td>Present Simple<br><small>every day · often · always</small></td><td>I / you / we / they + <b>verb</b> · he / she + <b>verb + s</b><br><i>She always sits on her bed.</i></td></tr>
-          <tr><td>Past Simple<br><small>yesterday · last night · ago</small></td><td><b>verb + ed</b> · or a special form (go → <b>went</b>)<br><i>They went to the sea.</i></td></tr>
-          <tr><td>Present Continuous<br><small>now · right now · look!</small></td><td><b>am / is / are + verb + ing</b><br><i>He is opening the door.</i></td></tr>
+          <tr><td>Present Simple<br><small>every day · often · always</small></td><td>I / you / we / they + <b>verb</b> · he / she / it + <b>verb + s</b><br><i>She always sits on her bed.</i></td></tr>
+          <tr><td>Past Simple<br><small>yesterday · last night · ago</small></td><td><b>verb + ed</b> · or a special form (go → <b>went</b>) · not: <b>didn’t + verb</b><br><i>They went to the sea.</i></td></tr>
+          <tr><td>Present Continuous<br><small>now · right now · look!</small></td><td><b>am / is / are + verb + ing</b> · question: <b>Are you …ing?</b><br><i>He is opening the door.</i></td></tr>
           <tr><td>Future Simple<br><small>tomorrow · soon · I promise</small></td><td><b>will + verb</b><br><i>I will call you tomorrow.</i></td></tr>
         </table>
       </div>
@@ -903,20 +903,20 @@ CH.hw2 = { mode: 'learn', items: [
   { q: 'I’m so nervous before the exam. I have a knot in my ___.', o: ['stomach', 'head', 'hand'], why: 'Так говорят про сильную тревогу: a knot in the stomach — «узел в животе».' },
   { q: 'He is very sad today. He doesn’t ___ to talk.', o: ['want', 'wants', 'to want'], why: 'После doesn’t глагол стоит без -s: doesn’t want.' },
   { q: 'I have a problem. I just hope it ___ itself.', o: ['fixes', 'fix', 'fixing'], why: 'it — это как he / she, поэтому с -s: it fixes itself.' },
-  { q: 'I can’t ___ to watch my friend cry.', o: ['stand', 'stay', 'stop'], why: 'can’t stand to… — «не выносить, когда…». Просто устойчивая фраза.' },
+  { q: 'I can’t ___ to watch my friend cry.', o: ['stand', 'sit', 'feel'], why: 'can’t stand to… — «не выносить, когда…». Просто устойчивая фраза.' },
   { q: 'Anna told the truth, even when it was hard. She did the ___ thing.', o: ['noble', 'lazy', 'noisy'], why: 'noble — «благородный». Правду сказать трудно, но это достойный поступок.' },
-  { q: 'It is cold outside. Please ___ the door and let the cat in.', o: ['open', 'close', 'break'], why: 'Чтобы кот зашёл, дверь нужно открыть: to open the door.' }
+  { q: 'The cat is outside and wants to come in. Please ___ the door.', o: ['open', 'close', 'break'], why: 'Чтобы кот зашёл, дверь нужно открыть: to open the door.' }
 ]};
 CH.hw3 = { mode: 'learn', items: [
   { t: 'ps', q: 'Every evening she ___ on her bed and thinks about him.', o: ['sits', 'sat', 'is sitting', 'will sit'], why: 'Every evening — привычка: Present Simple. Для she добавляем -s: sits.' },
   { t: 'pc', q: 'Look! He ___ the door right now.', o: ['is opening', 'opens', 'opened', 'will open'], why: 'Look! и right now — это происходит прямо сейчас: Present Continuous (is + -ing).' },
   { t: 'past', q: 'Last summer they ___ to the sea.', o: ['went', 'go', 'are going', 'will go'], why: 'Last summer — прошлое, оно закончилось: Past Simple. go → went.' },
   { t: 'fut', q: 'Don’t cry. Everything ___ OK soon.', o: ['will be', 'was', 'is'], why: 'Soon — это будущее, мы успокаиваем и обещаем: will + глагол.' },
-  { t: 'ps', q: 'They often ___ about the good old days.', o: ['talk', 'talked', 'are talking', 'will talk'], why: 'often — привычка: Present Simple. После they глагол без -s: talk.' },
-  { t: 'pc', q: 'Shh! She ___ right now, please don’t talk.', o: ['is sleeping', 'sleeps', 'slept', 'will sleep'], why: 'right now — прямо сейчас: Present Continuous. Она спит именно в эту минуту.' },
+  { t: 'ps', q: 'These days they often ___ about the good old days.', o: ['talk', 'talked', 'are talking', 'will talk'], why: 'These days и often — привычка сейчас: Present Simple. После they глагол без -s: talk.' },
+  { t: 'pc', q: 'Shh! She ___ right now. Please don’t talk.', o: ['is sleeping', 'sleeps', 'slept', 'will sleep'], why: 'right now — прямо сейчас: Present Continuous. Она спит именно в эту минуту.' },
   { t: 'past', q: 'Yesterday she ___ at the old photos for an hour.', o: ['looked', 'looks', 'is looking', 'will look'], why: 'Yesterday — прошлое: Past Simple. look → looked.' },
-  { t: 'fut', q: 'I promise: I ___ you every day.', o: ['will call', 'called', 'calls'], why: 'I promise — обещание о будущем: will + глагол.' },
-  { t: 'ps', q: 'The song always ___ me feel sad.', o: ['makes', 'made', 'is making', 'will make'], why: 'always — постоянная привычка: Present Simple. The song = it, поэтому с -s: makes.' },
+  { t: 'fut', q: 'I promise: I ___ you tomorrow.', o: ['will call', 'called', 'calls'], why: 'I promise и tomorrow — обещание о будущем: will + глагол.' },
+  { t: 'ps', q: 'Every day I listen to this song, and it always ___ me feel sad.', o: ['makes', 'made', 'is making', 'will make'], why: 'Every day и always — привычка: Present Simple. it — как he / she, поэтому с -s: makes.' },
   { t: 'past', q: 'Last night they ___ much in the car.', o: ['didn’t laugh', 'don’t laugh', 'aren’t laughing', 'won’t laugh'], why: 'Last night — прошлое. В Past Simple отрицание: didn’t + глагол.' },
   { t: 'pc', q: 'Why ___ you crying now? What is wrong?', o: ['are', 'do', 'did', 'will'], why: 'now — прямо сейчас. Вопрос в Present Continuous: are you crying?' },
   { t: 'fut', q: 'Maybe she ___ a new song next year.', o: ['will write', 'wrote', 'writes'], why: 'Maybe и next year — предположение о будущем: will + глагол.' }
