@@ -315,6 +315,7 @@ p{margin:0 0 12px}
   --grad:linear-gradient(140deg,#0C0912 0%,#2B1B3F 50%,#6B2A4C 100%)}
 body{background:var(--paper);color:var(--ink)}
 .navrow .navbtn.active{background:#6B2A4C}
+.topnav{background:rgba(16,13,22,.94)}
 /* шапка: размытый мост на фоне, Оливия справа, лёгкий дождь */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#0D0A14;min-height:380px}
 .hero::before{content:"";position:absolute;inset:-26px;z-index:0;background:url('dk-bridge.jpg') center/cover no-repeat;
@@ -407,6 +408,13 @@ body{background:var(--paper);color:var(--ink)}
 </head>
 <body>
 <div class="wrap">
+  <div class="topnav">
+    <div class="navrow">
+      <button class="navbtn active" onclick="showLesson(1,this)">Lesson</button>
+      <button class="navbtn" onclick="showLesson(2,this)">Homework</button>
+    </div>
+  </div>
+
   <main id="lesson1" class="lesson active">
     <div class="hero">
       <img class="hero-ph" src="dk-singer.jpg" alt="Olivia Rodrigo singing on stage among flowers">
@@ -552,7 +560,9 @@ body{background:var(--paper);color:var(--ink)}
       <div class="ticks" data-n="4"></div>
 
     </div>
+  </main>
 
+  <main id="lesson2" class="lesson">
     <div class="section">
       <div class="section-head">
         <div><div class="kicker">At home</div><h2>Homework</h2></div>
