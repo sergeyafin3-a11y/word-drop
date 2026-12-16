@@ -315,6 +315,7 @@ p{margin:0 0 12px}
   --grad:linear-gradient(140deg,#0C0912 0%,#2B1B3F 50%,#6B2A4C 100%)}
 body{background:var(--paper);color:var(--ink)}
 .navrow .navbtn.active{background:#6B2A4C}
+.topnav{background:rgba(16,13,22,.94)}
 /* шапка: размытый мост на фоне, Оливия справа, лёгкий дождь */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#0D0A14;min-height:380px}
 .hero::before{content:"";position:absolute;inset:-26px;z-index:0;background:url('dk-bridge.jpg') center/cover no-repeat;
@@ -407,6 +408,13 @@ body{background:var(--paper);color:var(--ink)}
 </head>
 <body>
 <div class="wrap">
+  <div class="topnav">
+    <div class="navrow">
+      <button class="navbtn active" onclick="showLesson(1,this)">Lesson</button>
+      <button class="navbtn" onclick="showLesson(2,this)">Homework</button>
+    </div>
+  </div>
+
   <main id="lesson1" class="lesson active">
     <div class="hero">
       <img class="hero-ph" src="dk-singer.jpg" alt="Olivia Rodrigo singing on stage among flowers">
@@ -551,9 +559,78 @@ body{background:var(--paper);color:var(--ink)}
       </div>
       <div class="ticks" data-n="4"></div>
 
-      <div class="band hw">Homework 🎧 · Learn → ☰ Menu → 🌧️ Olivia Rodrigo · less → New words: Cards, Match, Type it ·
-        📐 Grammar → I wish… (rule and test) ·
-        🎙 Send me a voice message: your playlist for three moods.</div>
+    </div>
+  </main>
+
+  <main id="lesson2" class="lesson">
+    <div class="section">
+      <div class="section-head">
+        <div><div class="kicker">At home</div><h2>Homework</h2></div>
+        <span class="time">30 min</span>
+      </div>
+      <p class="teacher">Tap any phrase to hear it.</p>
+
+      <h3>Learn · 6 phrases from the song</h3>
+      <div class="task"><b>Read each phrase out loud three times.</b> Then say one sentence about yourself with each of them.</div>
+      <div class="vgrid">
+        <div class="vcard"><h4>🌧️ Verse 1</h4>
+          <div class="phrase"><span class="en">a knot in the stomach</span><span class="ru">узел в животе (сильная тревога)</span></div>
+          <div class="phrase"><span class="en">to not want to talk</span><span class="ru">не хотеть разговаривать</span></div>
+          <div class="phrase"><span class="en">to hope it fixes itself</span><span class="ru">надеяться, что само наладится</span></div>
+          <div class="phrase"><span class="en">can’t stand to watch someone cry</span><span class="ru">не выносить вида чужих слёз</span></div>
+          <div class="phrase"><span class="en">to do the noble thing</span><span class="ru">поступить благородно</span></div>
+          <div class="phrase"><span class="en">to open the door</span><span class="ru">открыть дверь</span></div>
+        </div>
+      </div>
+
+      <h3>Task 1 · Match the phrases</h3>
+      <div class="task"><b>Tap an English phrase, then its translation.</b></div>
+      <div id="mt2" class="mtch"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildMatch('mt2')">Start again</button>
+        <span class="score" id="mt2-score"></span></div>
+
+      <h3>Task 2 · Finish the sentence</h3>
+      <div class="task"><b>Choose the missing word.</b> A wrong tap shows you why.</div>
+      <div id="hw2"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hw2')">Start again</button>
+        <span class="score" id="hw2-score"></span></div>
+
+      <h3>The tenses · quick hints</h3>
+      <div class="gram">
+        <h3>Which tense?</h3>
+        <table>
+          <tr><td>Present Simple<br><small>every day · often · always</small></td><td>I / you / we / they + <b>verb</b> · he / she / it + <b>verb + s</b><br><i>She always sits on her bed.</i></td></tr>
+          <tr><td>Past Simple<br><small>yesterday · last night · ago</small></td><td><b>verb + ed</b> · or a special form (go → <b>went</b>) · not: <b>didn’t + verb</b><br><i>They went to the sea.</i></td></tr>
+          <tr><td>Present Continuous<br><small>now · right now · look!</small></td><td><b>am / is / are + verb + ing</b> · question: <b>Are you …ing?</b><br><i>He is opening the door.</i></td></tr>
+          <tr><td>Future Simple<br><small>tomorrow · soon · I promise</small></td><td><b>will + verb</b><br><i>I will call you tomorrow.</i></td></tr>
+        </table>
+      </div>
+
+      <h3>Task 3 · Tenses test</h3>
+      <div class="task"><b>Look at the little word in each sentence</b> (now, yesterday, every day…) and choose the right form.</div>
+      <div id="hw3"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hw3')">Start again</button>
+        <span class="score" id="hw3-score"></span></div>
+
+      <h3>Task 4 · Dear diary</h3>
+      <div class="task"><b>Be the girl from verse 1.</b> Write four sentences from her diary — one in each tense. Use at least three phrases from the list.
+        Send me the text or record a voice message.</div>
+      <div class="wordbank"><span>Every night I…</span><span>Yesterday we…</span><span>Right now I am…</span><span>Tomorrow I will…</span></div>
+      <div class="pair">
+        <div class="line"><b>Example.</b> <i>Every night I have a knot in my stomach. Yesterday he did the noble thing.
+          Right now I am sitting on my bed and I don’t want to talk. Tomorrow I will open the window.</i></div>
+      </div>
+
+      <h3>Think about it · for our next lesson</h3>
+      <div class="task"><b>Just think — no writing.</b> We will talk about it in class.</div>
+      <div class="pair">
+        <div class="line">Why does he open the door? Is it the right thing to do?</div>
+        <div class="line">What do you do when you feel nervous?</div>
+        <div class="line">Can two people stay friends after a break-up?</div>
+      </div>
+
+      <div class="band hw">Send me 📸 a screenshot of your test score ·
+        ✍️ your diary (text or voice).</div>
     </div>
   </main>
 
@@ -826,6 +903,35 @@ CH.hl3 = { mode: 'learn', items: [
   { q: 'I wish you ___ here with me.', o: ['were', 'are'], why: 'Тебя здесь нет — это мечта. После wish: you were.' }
 ]};
 
+/* ---------- домашка: фразы первой части песни и времена ---------- */
+MT.mt2 = { pairs: [
+  ['a knot in the stomach', 'узел в животе'], ['to not want to talk', 'не хотеть разговаривать'],
+  ['to hope it fixes itself', 'надеяться, что само наладится'], ['can’t stand to watch someone cry', 'не выносить вида чужих слёз'],
+  ['to do the noble thing', 'поступить благородно'], ['to open the door', 'открыть дверь']
+]};
+CH.hw2 = { mode: 'learn', items: [
+  { q: 'I’m so nervous before the exam. I have a knot in my ___.', o: ['stomach', 'head', 'hand'], why: 'Так говорят про сильную тревогу: a knot in the stomach — «узел в животе».' },
+  { q: 'He is very sad today. He doesn’t ___ to talk.', o: ['want', 'wants', 'to want'], why: 'После doesn’t глагол стоит без -s: doesn’t want.' },
+  { q: 'I have a problem. I just hope it ___ itself.', o: ['fixes', 'fix', 'fixing'], why: 'it — это как he / she, поэтому с -s: it fixes itself.' },
+  { q: 'I can’t ___ to watch my friend cry.', o: ['stand', 'sit', 'feel'], why: 'can’t stand to… — «не выносить, когда…». Просто устойчивая фраза.' },
+  { q: 'Anna told the truth, even when it was hard. She did the ___ thing.', o: ['noble', 'lazy', 'noisy'], why: 'noble — «благородный». Правду сказать трудно, но это достойный поступок.' },
+  { q: 'The cat is outside and wants to come in. Please ___ the door.', o: ['open', 'close', 'break'], why: 'Чтобы кот зашёл, дверь нужно открыть: to open the door.' }
+]};
+CH.hw3 = { mode: 'learn', items: [
+  { t: 'ps', q: 'Every evening she ___ on her bed and thinks about him.', o: ['sits', 'sat', 'is sitting', 'will sit'], why: 'Every evening — привычка: Present Simple. Для she добавляем -s: sits.' },
+  { t: 'pc', q: 'Look! He ___ the door right now.', o: ['is opening', 'opens', 'opened', 'will open'], why: 'Look! и right now — это происходит прямо сейчас: Present Continuous (is + -ing).' },
+  { t: 'past', q: 'Last summer they ___ to the sea.', o: ['went', 'go', 'are going', 'will go'], why: 'Last summer — прошлое, оно закончилось: Past Simple. go → went.' },
+  { t: 'fut', q: 'Don’t cry. Everything ___ OK soon.', o: ['will be', 'was', 'is'], why: 'Soon — это будущее, мы успокаиваем и обещаем: will + глагол.' },
+  { t: 'ps', q: 'These days they often ___ about the good old days.', o: ['talk', 'talked', 'are talking', 'will talk'], why: 'These days и often — привычка сейчас: Present Simple. После they глагол без -s: talk.' },
+  { t: 'pc', q: 'Shh! She ___ right now. Please don’t talk.', o: ['is sleeping', 'sleeps', 'slept', 'will sleep'], why: 'right now — прямо сейчас: Present Continuous. Она спит именно в эту минуту.' },
+  { t: 'past', q: 'Yesterday she ___ at the old photos for an hour.', o: ['looked', 'looks', 'is looking', 'will look'], why: 'Yesterday — прошлое: Past Simple. look → looked.' },
+  { t: 'fut', q: 'I promise: I ___ you tomorrow.', o: ['will call', 'called', 'calls'], why: 'I promise и tomorrow — обещание о будущем: will + глагол.' },
+  { t: 'ps', q: 'Every day I listen to this song, and it always ___ me feel sad.', o: ['makes', 'made', 'is making', 'will make'], why: 'Every day и always — привычка: Present Simple. it — как he / she, поэтому с -s: makes.' },
+  { t: 'past', q: 'Last night they ___ much in the car.', o: ['didn’t laugh', 'don’t laugh', 'aren’t laughing', 'won’t laugh'], why: 'Last night — прошлое. В Past Simple отрицание: didn’t + глагол.' },
+  { t: 'pc', q: 'Why ___ you crying now? What is wrong?', o: ['are', 'do', 'did', 'will'], why: 'now — прямо сейчас. Вопрос в Present Continuous: are you crying?' },
+  { t: 'fut', q: 'Maybe she ___ a new song next year.', o: ['will write', 'wrote', 'writes'], why: 'Maybe и next year — предположение о будущем: will + глагол.' }
+]};
+
 /* ---------- читаем и переводим: части песни ---------- */
 var SONG = [
   { tag: 'Verse 1', title: 'A night at home',
@@ -913,9 +1019,12 @@ function makeRain(){
 document.addEventListener('DOMContentLoaded', function(){
   buildTicks();
   buildMatch('mt1'); initMatch('mt1');
+  buildMatch('mt2'); initMatch('mt2');
   buildHear('hear1'); initHear('hear1');
   buildChoice('hl1'); initChoice('hl1');
   buildChoice('hl3'); initChoice('hl3');
+  buildChoice('hw2'); initChoice('hw2');
+  buildChoice('hw3'); initChoice('hw3');
   buildSong(); initSong();
   makeRain();
 });
