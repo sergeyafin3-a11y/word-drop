@@ -613,17 +613,17 @@ window.GRAMMAR = [
     sub: 'comparing two things',
     formula: 'This song is <b>sadder than</b> that one · It is <b>more interesting than</b> the book',
     table: {
-      cols: ['The word is…', 'How to compare', 'Example'],
+      cols: ['Which word?', 'What to do', 'Example'],
       rows: [
-        ['short (one syllable)', 'adjective + <b>-er</b> + <b>than</b>', 'cold → <b>colder than</b> · tall → <b>taller than</b>'],
-        ['short, one vowel + one consonant (not w)', 'double the last letter + <b>-er</b>', 'big → <b>bigger</b> · hot → <b>hotter</b> · sad → <b>sadder</b>'],
-        ['ends in -y', '<b>-y → -ier</b> + than', 'happy → <b>happier than</b> · easy → <b>easier than</b>'],
-        ['long (two or more syllables, not -y)', '<b>more</b> + adjective + than', '<b>more</b> interesting than · <b>more</b> expensive than · <b>more</b> nervous than'],
-        ['not so much', '<b>less</b> + adjective + than', '<b>less</b> nervous than · <b>less</b> expensive than'],
-        ['special words', 'good → <b>better</b> · bad → <b>worse</b>', 'My phone is <b>better</b> than yours · The weather is <b>worse</b> today'],
-        ['nouns (time, money, pain)', '<b>more</b> / <b>less</b> + noun', '<b>more</b> time · <b>less</b> pain · <b>more</b> money · <b>less</b> homework']
+        ['short word, 1 syllable (cold, tall, old)', 'add <b>-er</b>', 'cold → <b>colder</b> · tall → <b>taller</b>'],
+        ['short word, one vowel + one consonant at the end (big, hot, sad; not w: slow → slower)', 'double the last letter, add <b>-er</b>', 'big → <b>bigger</b> · hot → <b>hotter</b> · sad → <b>sadder</b>'],
+        ['word with -y at the end (happy, easy, funny)', 'change <b>y</b> to <b>ier</b>', 'happy → <b>happier</b> · easy → <b>easier</b>'],
+        ['long word, 2+ syllables, not -y (interesting, expensive, nervous)', 'put <b>more</b> before the word', '<b>more</b> interesting · <b>more</b> nervous'],
+        ['not so much (the opposite of more)', 'put <b>less</b> before the word', '<b>less</b> nervous · <b>less</b> expensive'],
+        ['good · bad', 'these two words change completely', 'good → <b>better</b> · bad → <b>worse</b>'],
+        ['time · money · homework · pain', 'put <b>more</b> or <b>less</b> before the word', '<b>more</b> time · <b>less</b> homework']
       ],
-      note: 'After a comparison we say <b>than</b> (not <b>then</b>). Never use <b>more</b> and <b>-er</b> together: not <b>more taller</b>, not <b>more better</b>.'
+      note: 'Then add <b>than</b> and the second thing: Today is colder <b>than</b> yesterday. Say <b>than</b>, not <b>then</b>. Never use <b>more</b> and <b>-er</b> together: not <b>more taller</b>.'
     },
     rule: 'To compare two things, use than. Short adjective: add -er. Long adjective: put more before it. For "not so much" say less. A comparison always needs two things: This song is sadder than that song.',
     bad: 'more taller · more better · gooder · taller then me',
