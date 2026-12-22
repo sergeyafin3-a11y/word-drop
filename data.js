@@ -1906,8 +1906,8 @@ The words mean a lot to me. - эти слова много для меня зн�
 I listen to it when I feel down. - я слушаю её, когда мне грустно. - 🌧️
 Two years ago we went to the sea - два года назад мы ездили на море - 🌊
 I didn't call him that day - в тот день я ему не позвонил - 📵
-I wish I could go back to that summer - как бы я хотел вернуться в то лето - ☀️
-I wish I had more time with my friends - жаль, что у меня мало времени с друзьями - ⏳
+That summer was better than this one - то лето было лучше, чем это - ☀️
+I want more time with my friends - мне хочется больше времени с друзьями - ⏳
 We grew apart after that trip - после той поездки мы отдалились друг от друга - 🛤️
 I cried for hours and felt empty - я плакал часами и чувствовал пустоту - 🌧️
 

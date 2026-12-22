@@ -315,6 +315,13 @@ p{margin:0 0 12px}
   --grad:linear-gradient(140deg,#0C0912 0%,#2B1B3F 50%,#6B2A4C 100%)}
 body{background:var(--paper);color:var(--ink)}
 .navrow .navbtn.active{background:#6B2A4C}
+/* Lesson 2: скажи по-английски */
+.sayw{display:grid;gap:10px;margin:12px 0}
+.sayw .srow{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--white);display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
+.sayw .sru{font-weight:700}
+.sayw .btn{padding:8px 16px;min-height:0}
+.sayw .sen{grid-column:1/-1;display:none;font-family:var(--display);font-weight:800;color:var(--accent);font-size:18px;cursor:pointer}
+.sayw .srow.on .sen{display:block}
 .topnav{background:rgba(16,13,22,.94)}
 /* шапка: размытый мост на фоне, Оливия справа, лёгкий дождь */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#0D0A14;min-height:380px}
@@ -412,6 +419,7 @@ body{background:var(--paper);color:var(--ink)}
     <div class="navrow">
       <button class="navbtn active" onclick="showLesson(1,this)">Lesson</button>
       <button class="navbtn" onclick="showLesson(2,this)">Homework</button>
+      <button class="navbtn" onclick="showLesson(3,this)">Lesson 2</button>
     </div>
   </div>
 
@@ -422,13 +430,13 @@ body{background:var(--paper);color:var(--ink)}
       <div class="kicker">Song lesson · Olivia Rodrigo</div>
       <h1>less</h1>
       <p>A quiet song about memories and goodbyes — and a lot to talk about.</p>
-      <div class="chips"><span>listening</span><span>reading</span><span>I wish…</span><span>talking</span></div>
+      <div class="chips"><span>listening</span><span>reading</span><span>comparing</span><span>talking</span></div>
     </div>
 
     <div class="section">
       <div class="section-head">
         <div><div class="kicker">Song lesson</div><h2>less</h2></div>
-        <span class="time">40 min</span>
+        <span class="time">50 min</span>
       </div>
       <p class="teacher">Tap any phrase to hear it.</p>
 
@@ -517,24 +525,38 @@ body{background:var(--paper);color:var(--ink)}
 
       <div class="mood" style="--bg:url('dk-lax.jpg')"><p>Memories, goodbyes<br>and one more try.</p></div>
 
-      <h3>The rule · I wish… · 3 min</h3>
+      <h3>The rule · More, less, than · 3 min</h3>
       <div class="gram">
-        <h3>A wish about now</h3>
+        <h3>Comparing two things</h3>
         <table>
-          <tr><td>I wish I… (can)</td><td><b>could</b><br><i>I wish I <b>could</b> go back to that summer.</i></td></tr>
-          <tr><td>I wish I… (have / other verbs)</td><td><b>had</b> · a Past form<br><i>I wish I <b>had</b> more time. · I wish I <b>lived</b> by the sea.</i></td></tr>
-          <tr><td>I wish it / you…</td><td><b>were</b><br><i>I wish you <b>were</b> here.</i></td></tr>
+          <tr><td>Short word<br><small>cold · big · happy</small></td><td><b>word + er + than</b><br><i>Today is colder than yesterday. · This song is sadder than that one.</i></td></tr>
+          <tr><td>Long word<br><small>interesting · nervous</small></td><td><b>more / less + word + than</b><br><i>The book is more interesting than the film. · I am less nervous than before.</i></td></tr>
+          <tr><td>Special</td><td>good → <b>better</b> · bad → <b>worse</b><br><i>My phone is better than my old phone.</i></td></tr>
+          <tr><td>Time, money, homework</td><td><b>more / less + noun</b><br><i>I want more time and less homework.</i></td></tr>
         </table>
-        <div class="ex">The wish is about now, but the verb looks like the Past. Not: I wish I can.</div>
+        <div class="ex">After a comparison we say <b>than</b>, not <b>then</b>. Not: more taller.</div>
       </div>
 
-      <h3>Task 3 · Make a wish · 4 min</h3>
+      <h3>Task 3 · Compare it · 5 min</h3>
       <div class="task"><b>Tap the right form.</b> A wrong tap shows you why.</div>
       <div id="hl3"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('hl3')">Start again</button>
         <span class="score" id="hl3-score"></span></div>
 
-      <h3>Task 4 · Talk about the song · 9 min</h3>
+      <h3>Task 4 · Compare and talk · 8 min</h3>
+      <div class="task"><b>Choose one and explain why.</b> Use: <i>I think … is … than … because …</i></div>
+      <div class="pair">
+        <div class="line"><b>A trip.</b> What is better for a trip — the sea or the mountains? Why?</div>
+        <div class="line"><b>A date.</b> Is a date at home more fun or less fun than a date in a café?</div>
+        <div class="line"><b>A party.</b> What is more difficult: to plan a party or to go to a party?</div>
+        <div class="line"><b>A bad day.</b> What is worse: to get lost or to wait at the airport for five hours?</div>
+        <div class="line"><b>Feelings.</b> When are you more nervous: before a test or before a talk in front of the class?</div>
+        <div class="line"><b>Songs.</b> Is a sad song better when it rains or when the sun shines?</div>
+        <div class="line"><b>Words.</b> What is easier for you: to say sorry or to say goodbye?</div>
+      </div>
+      <div class="ticks" data-n="7"></div>
+
+      <h3>Task 5 · Talk about the song · 10 min</h3>
       <div class="pics">
         <figure class="pic"><img src="hb-stage.jpg" alt="Olivia Rodrigo lying in pink and white flowers on a stage">
           <figcaption><b>1</b> Lying in flowers</figcaption></figure>
@@ -547,17 +569,25 @@ body{background:var(--paper);color:var(--ink)}
         <div class="line"><b>The cover.</b> Choose a photo for the cover of this song. Why that one?</div>
         <div class="line"><b>The title.</b> “Less love, less pain.” Do love and pain go together?</div>
         <div class="line"><b>Your part.</b> Which part of the song is yours? What does it make you think of?</div>
-        <div class="line"><b>Your wish.</b> What do you miss from the past? Use <i>I wish…</i></div>
+        <div class="line"><b>Your memory.</b> What do you miss from the past? What was better before?</div>
         <div class="line"><b>Your video.</b> Imagine a music video for “less”. Where is it? Who is there? What happens?</div>
+        <div class="line"><b>Your trip.</b> Tell me about your last trip. Where did you go? Did it rain? Did you get lost?</div>
+        <div class="line"><b>Proud.</b> What are you proud of this year?</div>
+        <div class="line"><b>Feeling down.</b> What do you do when you feel down — talk, listen to music, or stay alone?</div>
+        <div class="line"><b>A friend.</b> Your friend is sad. What do you say? What do you do?</div>
+        <div class="line"><b>A knot.</b> When do you feel a knot in your stomach?</div>
+        <div class="line"><b>Goodbyes.</b> Is it better to say goodbye or to just leave? Why?</div>
       </div>
-      <div class="ticks" data-n="5"></div>
+      <div class="ticks" data-n="11"></div>
 
       <h3>Extra · Would you rather?</h3>
       <div class="wordbank">
         <span>live in the past or in the future?</span><span>watch a sad movie or a funny one?</span>
         <span>go back to your best summer for one day or see your life in ten years?</span><span>have a great memory or a great imagination?</span>
+        <span>get lost in a big city or wait at the airport for five hours?</span><span>plan a surprise party for a friend or get a surprise party yourself?</span>
+        <span>cry at a sad film or laugh at a bad one?</span>
       </div>
-      <div class="ticks" data-n="4"></div>
+      <div class="ticks" data-n="7"></div>
 
     </div>
   </main>
@@ -621,6 +651,45 @@ body{background:var(--paper);color:var(--ink)}
       </div>
 
       <div class="band hw">Send me 📸 a screenshot of your test score.</div>
+    </div>
+  </main>
+
+  <main id="lesson3" class="lesson">
+    <div class="section">
+      <div class="section-head">
+        <div><div class="kicker">Warm-up</div><h2>Lesson 2</h2></div>
+        <span class="time">12 min</span>
+      </div>
+      <p class="teacher">Tap any phrase to hear it.</p>
+
+      <h3>Warm-up · Say it in English · 5 min</h3>
+      <div class="task"><b>Read the Russian and say the phrase in English.</b> Then press <b>Show</b> and check yourself. Tap the English to hear it.</div>
+      <div id="say1" class="sayw"></div>
+      <div class="ticks" data-n="14"></div>
+
+      <h3>Warm-up · Answer fast · 4 min</h3>
+      <div class="task"><b>One or two sentences for each question.</b> Try to use the phrase in bold.</div>
+      <div class="pair">
+        <div class="line">Where did you go on your last <b>trip</b>?</div>
+        <div class="line">What is a good place for a <b>date</b>?</div>
+        <div class="line">What do you do when <b>it rains all day</b>?</div>
+        <div class="line">Have you ever <b>got lost</b>? Where? What did you do?</div>
+        <div class="line">Do you like <b>to plan a party</b>? What do you plan?</div>
+        <div class="line">What are you <b>proud of</b>?</div>
+        <div class="line">When do you <b>not want to talk</b> to anyone?</div>
+        <div class="line">When do you feel <b>a knot in the stomach</b>?</div>
+      </div>
+      <div class="ticks" data-n="8"></div>
+
+      <h3>Warm-up · A story in 60 seconds · 3 min</h3>
+      <div class="task"><b>Choose five phrases and tell one short story.</b> For example: a trip where it rained all day and you got lost.</div>
+      <div class="wordbank">
+        <span>a trip</span><span>a date</span><span>it rained all day</span><span>we got lost</span>
+        <span>to plan a party</span><span>to be proud of yourself</span><span>to not want to talk</span><span>a knot in the stomach</span>
+      </div>
+      <div class="ticks" data-n="5"></div>
+
+      <p class="teacher">Done? Go back to the Lesson tab → Task 2 → Chorus.</p>
     </div>
   </main>
 
@@ -885,13 +954,51 @@ CH.hl1 = { mode: 'quiz', items: [
   { q: 'At the end, she wishes that he…', o: ['loved her less', 'loved her more', 'called her more'] }
 ]};
 CH.hl3 = { mode: 'learn', items: [
-  { q: 'I wish I ___ go back to that summer.', o: ['could', 'can'], why: 'I wish — желание о том, чего сейчас нет. После wish — could, а не can.' },
-  { q: 'I wish I ___ more time with my friends.', o: ['had', 'have'], why: 'I wish — мечта о том, чего сейчас нет. После wish глагол стоит в прошедшей форме: had.' },
-  { q: 'I wish I ___ by the sea.', o: ['lived', 'live'], why: 'После I wish глагол ставим в прошедшую форму: lived. Это не настоящее прошлое — просто так мы говорим о мечте.' },
-  { q: 'It is cold today. I wish it ___ warm.', o: ['were', 'is'], why: 'После I wish для to be используем were: I wish it were warm.' },
-  { q: 'I wish I ___ so much homework.', o: ['didn’t have', 'don’t have'], why: 'Мечта о том, чего хочется поменьше: после wish — прошедшая форма, а отрицание — didn’t have.' },
-  { q: 'I wish you ___ here with me.', o: ['were', 'are'], why: 'Тебя здесь нет — это мечта. После wish: you were.' }
+  { q: 'This song is ___ than that one.', o: ['sadder', 'more sad', 'saddest'], why: 'sad — короткое слово, поэтому -er. Последнюю букву удваиваем: sad → sadder.' },
+  { q: 'Today is ___ than yesterday. I need a jacket.', o: ['colder', 'more cold', 'coldest'], why: 'cold — короткое слово: добавляем -er. Сравниваем два дня, поэтому colder than.' },
+  { q: 'My brother is taller ___ me.', o: ['than', 'then', 'that'], why: 'После сравнения всегда than. Then значит «потом».' },
+  { q: 'I feel better today. I am ___ nervous than yesterday.', o: ['less', 'more', 'lesser'], why: 'Тебе стало лучше, то есть нервов стало меньше: less nervous than.' },
+  { q: 'The book is ___ than the film.', o: ['more interesting', 'interestinger', 'most interesting'], why: 'interesting — длинное слово (больше двух слогов), поэтому more + слово, а не -er.' },
+  { q: 'My new phone is ___ than my old phone.', o: ['better', 'gooder', 'more good'], why: 'good — особое слово: good → better.' },
+  { q: 'The test was ___ than I thought. I got an A.', o: ['easier', 'more easy', 'easyer'], why: 'easy кончается на -y: y меняем на ier. Получается easier.' },
+  { q: 'This bag is ___ than that one. It costs a lot.', o: ['more expensive', 'expensiver', 'most expensive'], why: 'expensive — длинное слово: more + слово + than.' },
+  { q: 'I have too much homework. I want ___ homework.', o: ['less', 'more', 'lesser'], why: 'Слишком много — хочется меньше. Перед существительным ставим less.' },
+  { q: 'The weather is ___ today than yesterday. It rained all day.', o: ['worse', 'badder', 'more bad'], why: 'bad — особое слово: bad → worse.' },
+  { q: 'Our new TV is ___ than the old one. Look at the big screen!', o: ['bigger', 'biger', 'more big'], why: 'big — короткое слово, и последняя буква удваивается: big → bigger.' },
+  { q: 'My teacher is ___ than my mum. She tells the best jokes.', o: ['funnier', 'more funny', 'funnyer'], why: 'funny кончается на -y: y меняем на ier. Получается funnier.' }
 ]};
+
+/* ---------- Lesson 2: скажи по-английски (русский → английский, проверяет преподаватель) ---------- */
+var SAY = { say1: [
+  ['поездка', 'trip'], ['свидание', 'date'], ['весь день шёл дождь', 'it rained all day'], ['они заблудились', 'they got lost'],
+  ['планировать вечеринку', 'to plan a party'], ['гордиться собой', 'to be proud of yourself'], ['не хотеть разговаривать', 'to not want to talk'],
+  ['узел в животе (сильная тревога)', 'a knot in the stomach'], ['надеяться, что само наладится', 'to hope it fixes itself'],
+  ['не выносить вида чужих слёз', 'can’t stand to watch someone cry'], ['поступить благородно', 'to do the noble thing'], ['открыть дверь', 'to open the door'],
+  ['начать новую работу', 'to start a new job'], ['купить билет', 'to buy a ticket']
+]};
+function buildSay(id){
+  var box = document.getElementById(id), s = SAY[id];
+  if (!box || !s) return;
+  box.innerHTML = s.map(function (p, i) {
+    return '<div class="srow"><span class="sru">' + p[0] + '</span>' +
+      '<button class="btn ghost" type="button" data-i="' + i + '">Show</button>' +
+      '<div class="sen">' + p[1] + '</div></div>';
+  }).join('');
+}
+function initSay(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var row = e.target.closest('.srow');
+    if (!row || !box.contains(row)) return;
+    var b = e.target.closest('button'), en = row.querySelector('.sen').textContent;
+    if (b){
+      var on = row.classList.toggle('on');
+      b.textContent = on ? 'Hide' : 'Show';
+      if (on) say(en);
+    } else if (e.target.closest('.sen')) say(en);
+  });
+}
 
 /* ---------- домашка: фразы первой части песни и времена ---------- */
 MT.mt2 = { pairs: [
@@ -1013,6 +1120,7 @@ document.addEventListener('DOMContentLoaded', function(){
   buildHear('hear1'); initHear('hear1');
   buildChoice('hl1'); initChoice('hl1');
   buildChoice('hl3'); initChoice('hl3');
+  buildSay('say1'); initSay('say1');
   buildChoice('hw2'); initChoice('hw2');
   buildChoice('hw3'); initChoice('hw3');
   buildSong(); initSong();
