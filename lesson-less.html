@@ -322,7 +322,8 @@ body{background:var(--paper);color:var(--ink)}
 .sayw .srow{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--white);display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
 .sayw .sru{font-weight:700}
 .sayw .btn{padding:8px 16px;min-height:0}
-.sayw .sen{grid-column:1/-1;display:none;font-family:var(--display);font-weight:800;color:var(--accent);font-size:18px;cursor:pointer}
+.sayw .sen{grid-column:1/-1;display:none;font-family:var(--display);font-weight:600;color:var(--ink);font-size:18px;cursor:pointer}
+.sayw .sen b{font-weight:900;color:var(--accent)}
 .sayw .srow.on .sen{display:block}
 .topnav{background:rgba(16,13,22,.94)}
 /* шапка: размытый мост на фоне, Оливия справа, лёгкий дождь */
@@ -533,15 +534,15 @@ body{background:var(--paper);color:var(--ink)}
         <p class="gl"><b>A</b> is ___ <b>than</b> <b>B</b>.</p>
         <p class="gl">This song is <b>sadder than</b> that song.</p>
         <table>
-          <tr><td>Short word<br><small>cold · tall · old</small></td><td>add <b>-er</b><br><i>cold → <b>colder</b> · tall → <b>taller</b><br>Today is colder than yesterday.</i></td></tr>
-          <tr><td>Short word with one vowel + one consonant at the end<br><small>big · hot · sad</small></td><td>double the last letter, add <b>-er</b><br><i>big → <b>bigger</b> · sad → <b>sadder</b><br>This song is sadder than that one.</i></td></tr>
+          <tr><td>Short word (1 syllable)<br><small>cold · tall · old</small></td><td>add <b>-er</b><br><i>cold → <b>colder</b> · tall → <b>taller</b><br>Today is colder than yesterday.</i></td></tr>
+          <tr><td>Short word with one vowel + one consonant at the end<br><small>big · hot · sad · but: slow → slower</small></td><td>double the last letter, add <b>-er</b><br><i>big → <b>bigger</b> · sad → <b>sadder</b><br>This song is sadder than that one.</i></td></tr>
           <tr><td>Word with -y at the end<br><small>happy · easy · funny</small></td><td>change <b>y</b> to <b>ier</b><br><i>happy → <b>happier</b> · easy → <b>easier</b><br>The test was easier than I thought.</i></td></tr>
-          <tr><td>Long word<br><small>interesting · expensive · nervous</small></td><td>put <b>more</b> before the word<br><i><b>more</b> interesting · <b>more</b> nervous<br>The book is more interesting than the film.</i></td></tr>
+          <tr><td>Long word (2+ syllables, not -y)<br><small>interesting · expensive · nervous</small></td><td>put <b>more</b> before the word<br><i><b>more</b> interesting · <b>more</b> nervous<br>The book is more interesting than the film.</i></td></tr>
           <tr><td>Not so much<br><small>the opposite of more</small></td><td>put <b>less</b> before the word<br><i><b>less</b> nervous · <b>less</b> expensive<br>I am less nervous than before.</i></td></tr>
           <tr><td>Two words that change completely<br><small>good · bad</small></td><td>just learn them<br><i>good → <b>better</b> · bad → <b>worse</b><br>My phone is better than my old phone.</i></td></tr>
         </table>
-        <div class="ex">Коротко: короткое слово → <b>-er</b>, длинное → <b>more</b>, «поменьше» → <b>less</b>. После сравнения всегда <b>than</b>, не then. Not: more taller.</div>
-        <p class="gl" style="margin-top:12px">With things you can have more or less of: <b>more</b> time · <b>less</b> homework · <b>more</b> money.</p>
+        <div class="ex">Коротко: короткое слово (1 слог) → <b>-er</b>, слово на -y → <b>-ier</b>, длинное (2 слога и больше) → <b>more</b>, «поменьше» → <b>less</b>. Если называем второй предмет, ставим <b>than</b> (не then). Not: more taller.</div>
+        <p class="gl" style="margin-top:12px">With things you can have more or less of: <b>more</b> time · <b>less</b> homework · <b>more</b> money. &nbsp;I have <b>less</b> homework <b>than</b> before.</p>
       </div>
 
       <h3>Task 3 · Compare it · 5 min</h3>
@@ -976,7 +977,7 @@ CH.hl3 = { mode: 'learn', items: [
 /* ---------- Lesson 2: скажи по-английски (русский → английский, проверяет преподаватель) ---------- */
 var SAY = { say1: [
   ['Прошлым летом у нас была классная поездка к морю.', 'Last summer we had a great trip to the sea.', 'trip'],
-  ['В субботу у Ани свидание с Максом.', 'Anna has a date with Max on Saturday.', 'date'],
+  ['В субботу у Ани свидание с Максом.', 'Anya has a date with Max on Saturday.', 'date'],
   ['Мы не гуляли: весь день шёл дождь.', 'We did not go for a walk. It rained all day.', 'It rained all day'],
   ['Мы приехали в новый город и заблудились.', 'We came to a new city and got lost.', 'got lost'],
   ['Мама хочет спланировать вечеринку на мой день рождения.', 'My mum wants to plan a party for my birthday.', 'plan a party'],

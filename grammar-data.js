@@ -615,10 +615,10 @@ window.GRAMMAR = [
     table: {
       cols: ['Which word?', 'What to do', 'Example'],
       rows: [
-        ['short word (cold, tall, old)', 'add <b>-er</b>', 'cold → <b>colder</b> · tall → <b>taller</b>'],
-        ['short word, one vowel + one consonant at the end (big, hot, sad)', 'double the last letter, add <b>-er</b>', 'big → <b>bigger</b> · hot → <b>hotter</b> · sad → <b>sadder</b>'],
+        ['short word, 1 syllable (cold, tall, old)', 'add <b>-er</b>', 'cold → <b>colder</b> · tall → <b>taller</b>'],
+        ['short word, one vowel + one consonant at the end (big, hot, sad; not w: slow → slower)', 'double the last letter, add <b>-er</b>', 'big → <b>bigger</b> · hot → <b>hotter</b> · sad → <b>sadder</b>'],
         ['word with -y at the end (happy, easy, funny)', 'change <b>y</b> to <b>ier</b>', 'happy → <b>happier</b> · easy → <b>easier</b>'],
-        ['long word (interesting, expensive, nervous)', 'put <b>more</b> before the word', '<b>more</b> interesting · <b>more</b> nervous'],
+        ['long word, 2+ syllables, not -y (interesting, expensive, nervous)', 'put <b>more</b> before the word', '<b>more</b> interesting · <b>more</b> nervous'],
         ['not so much (the opposite of more)', 'put <b>less</b> before the word', '<b>less</b> nervous · <b>less</b> expensive'],
         ['good · bad', 'these two words change completely', 'good → <b>better</b> · bad → <b>worse</b>'],
         ['time · money · homework · pain', 'put <b>more</b> or <b>less</b> before the word', '<b>more</b> time · <b>less</b> homework']
