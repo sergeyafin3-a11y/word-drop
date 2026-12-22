@@ -315,6 +315,8 @@ p{margin:0 0 12px}
   --grad:linear-gradient(140deg,#0C0912 0%,#2B1B3F 50%,#6B2A4C 100%)}
 body{background:var(--paper);color:var(--ink)}
 .navrow .navbtn.active{background:#6B2A4C}
+.gram .gl{color:#fff;font-size:16.5px;margin:6px 0}
+.gram td small{font-weight:600;color:#F2C4D6;opacity:.9}
 /* Lesson 2: скажи по-английски */
 .sayw{display:grid;gap:10px;margin:12px 0}
 .sayw .srow{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--white);display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
@@ -527,16 +529,19 @@ body{background:var(--paper);color:var(--ink)}
 
       <h3>The rule · More, less, than · 3 min</h3>
       <div class="gram">
-        <h3>Comparing two things</h3>
+        <h3>Compare two things</h3>
+        <p class="gl"><b>A</b> is ___ <b>than</b> <b>B</b>.</p>
+        <p class="gl">This song is <b>sadder than</b> that song.</p>
         <table>
-          <tr><td>Short word<br><small>cold · tall · old</small></td><td><b>word + er + than</b><br><i>Today is colder than yesterday.</i></td></tr>
-          <tr><td>Short word, one vowel + one consonant<br><small>big · hot · sad</small></td><td><b>double the last letter + er</b><br><i>big → bigger · sad → sadder. This song is sadder than that one.</i></td></tr>
-          <tr><td>Word with -y<br><small>happy · easy · funny</small></td><td><b>y → ier + than</b><br><i>happy → happier · easy → easier. The test was easier than I thought.</i></td></tr>
-          <tr><td>Long word<br><small>interesting · nervous</small></td><td><b>more / less + word + than</b><br><i>The book is more interesting than the film. · I am less nervous than before.</i></td></tr>
-          <tr><td>Special</td><td>good → <b>better</b> · bad → <b>worse</b><br><i>My phone is better than my old phone.</i></td></tr>
-          <tr><td>Time, money, homework</td><td><b>more / less + noun</b><br><i>I want more time and less homework.</i></td></tr>
+          <tr><td>Short word<br><small>cold · tall · old</small></td><td>add <b>-er</b><br><i>cold → <b>colder</b> · tall → <b>taller</b><br>Today is colder than yesterday.</i></td></tr>
+          <tr><td>Short word with one vowel + one consonant at the end<br><small>big · hot · sad</small></td><td>double the last letter, add <b>-er</b><br><i>big → <b>bigger</b> · sad → <b>sadder</b><br>This song is sadder than that one.</i></td></tr>
+          <tr><td>Word with -y at the end<br><small>happy · easy · funny</small></td><td>change <b>y</b> to <b>ier</b><br><i>happy → <b>happier</b> · easy → <b>easier</b><br>The test was easier than I thought.</i></td></tr>
+          <tr><td>Long word<br><small>interesting · expensive · nervous</small></td><td>put <b>more</b> before the word<br><i><b>more</b> interesting · <b>more</b> nervous<br>The book is more interesting than the film.</i></td></tr>
+          <tr><td>Not so much<br><small>the opposite of more</small></td><td>put <b>less</b> before the word<br><i><b>less</b> nervous · <b>less</b> expensive<br>I am less nervous than before.</i></td></tr>
+          <tr><td>Two words that change completely<br><small>good · bad</small></td><td>just learn them<br><i>good → <b>better</b> · bad → <b>worse</b><br>My phone is better than my old phone.</i></td></tr>
         </table>
-        <div class="ex">After a comparison we say <b>than</b>, not <b>then</b>. Not: more taller.</div>
+        <div class="ex">Коротко: короткое слово → <b>-er</b>, длинное → <b>more</b>, «поменьше» → <b>less</b>. После сравнения всегда <b>than</b>, не then. Not: more taller.</div>
+        <p class="gl" style="margin-top:12px">With things you can have more or less of: <b>more</b> time · <b>less</b> homework · <b>more</b> money.</p>
       </div>
 
       <h3>Task 3 · Compare it · 5 min</h3>
@@ -660,14 +665,15 @@ body{background:var(--paper);color:var(--ink)}
     <div class="section">
       <div class="section-head">
         <div><div class="kicker">Warm-up</div><h2>Lesson 2</h2></div>
-        <span class="time">12 min</span>
+        <span class="time">10 min</span>
       </div>
-      <h3>Warm-up · Say it in English · 5 min</h3>
-      <div class="task"><b>Read the Russian and say the phrase in English.</b> Then press <b>Show</b> and check yourself. Tap the English to hear it.</div>
-      <div id="say1" class="sayw"></div>
-      <div class="ticks" data-n="14"></div>
 
-      <h3>Warm-up · Answer fast · 4 min</h3>
+      <h3>Warm-up · Say it in English · 5 min</h3>
+      <div class="task"><b>Read the Russian sentence and say it in English.</b> Then press <b>Show</b> and check yourself. Tap the English to hear it.</div>
+      <div id="say1" class="sayw"></div>
+      <div class="ticks" data-n="6"></div>
+
+      <h3>Warm-up · Answer fast · 3 min</h3>
       <div class="task"><b>One or two sentences for each question.</b> Try to use the phrase in bold.</div>
       <div class="pair">
         <div class="line">Where did you go on your last <b>trip</b>?</div>
@@ -677,15 +683,14 @@ body{background:var(--paper);color:var(--ink)}
         <div class="line">Is it fun <b>to plan a party</b>? What do you do first?</div>
         <div class="line">What are you <b>proud of</b>?</div>
         <div class="line">When do you <b>not want to talk</b> to anyone?</div>
-        <div class="line">When do you feel <b>a knot in the stomach</b>?</div>
       </div>
-      <div class="ticks" data-n="8"></div>
+      <div class="ticks" data-n="7"></div>
 
-      <h3>Warm-up · A story in 60 seconds · 3 min</h3>
+      <h3>Warm-up · A story in 60 seconds · 2 min</h3>
       <div class="task"><b>Choose five phrases and tell one short story.</b> For example: a trip where it rained all day and you got lost.</div>
       <div class="wordbank">
         <span>a trip</span><span>a date</span><span>it rained all day</span><span>we got lost</span>
-        <span>to plan a party</span><span>to be proud of yourself</span><span>to not want to talk</span><span>a knot in the stomach</span>
+        <span>to plan a party</span><span>to be proud of yourself</span><span>to not want to talk</span>
       </div>
       <div class="ticks" data-n="5"></div>
 
@@ -970,11 +975,12 @@ CH.hl3 = { mode: 'learn', items: [
 
 /* ---------- Lesson 2: скажи по-английски (русский → английский, проверяет преподаватель) ---------- */
 var SAY = { say1: [
-  ['поездка', 'trip'], ['свидание', 'date'], ['весь день шёл дождь', 'it rained all day'], ['они заблудились', 'they got lost'],
-  ['планировать вечеринку', 'to plan a party'], ['гордиться собой', 'to be proud of yourself'], ['не хотеть разговаривать', 'to not want to talk'],
-  ['узел в животе (сильная тревога)', 'a knot in the stomach'], ['надеяться, что само наладится', 'to hope it fixes itself'],
-  ['не выносить вида чужих слёз', 'can’t stand to watch someone cry'], ['поступить благородно', 'to do the noble thing'], ['открыть дверь', 'to open the door'],
-  ['начать новую работу', 'to start a new job'], ['купить билет', 'to buy a ticket']
+  ['Прошлым летом у нас была классная поездка к морю.', 'Last summer we had a great trip to the sea.', 'trip'],
+  ['В субботу у Ани свидание с Максом.', 'Anna has a date with Max on Saturday.', 'date'],
+  ['Мы не гуляли: весь день шёл дождь.', 'We did not go for a walk. It rained all day.', 'It rained all day'],
+  ['Мы приехали в новый город и заблудились.', 'We came to a new city and got lost.', 'got lost'],
+  ['Мама хочет спланировать вечеринку на мой день рождения.', 'My mum wants to plan a party for my birthday.', 'plan a party'],
+  ['Ты получил пятёрку! Гордись собой!', 'You got an A! Be proud of yourself!', 'proud of yourself']
 ]};
 function buildSay(id){
   var box = document.getElementById(id), s = SAY[id];
@@ -982,7 +988,7 @@ function buildSay(id){
   box.innerHTML = s.map(function (p, i) {
     return '<div class="srow"><span class="sru">' + p[0] + '</span>' +
       '<button class="btn ghost" type="button" data-i="' + i + '">Show</button>' +
-      '<div class="sen">' + p[1] + '</div></div>';
+      '<div class="sen">' + p[1].replace(p[2], '<b>' + p[2] + '</b>') + '</div></div>';
   }).join('');
 }
 function initSay(id){
