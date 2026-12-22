@@ -315,6 +315,28 @@ p{margin:0 0 12px}
   --grad:linear-gradient(140deg,#0C0912 0%,#2B1B3F 50%,#6B2A4C 100%)}
 body{background:var(--paper);color:var(--ink)}
 .navrow .navbtn.active{background:#6B2A4C}
+/* правило сравнения: карточки с картинками */
+.cmp{display:grid;gap:12px;margin:14px 0}
+.cmp-hook{border-radius:24px;padding:20px 16px;background:var(--grad);color:#fff;text-align:center}
+.cmp-hook p{margin:8px 0 0;font-size:17px;color:#fff}
+.cmp-vs{font-size:58px;line-height:1.1}
+.cmp-vs span{font-family:var(--display);font-size:20px;margin:0 14px;color:#FFD9EA;vertical-align:middle}
+.cmp-than{display:inline-block;background:#FFD9EA;color:#6B2A4C;border-radius:8px;padding:0 8px;font-weight:900}
+.cmp-ans{font-family:var(--display);font-weight:800;font-size:19px!important}
+.cmp-clap{border:2px dashed var(--accent);border-radius:18px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:16px}
+.cmp-clap u{text-decoration:none;font-weight:900;color:var(--accent)}
+.cmp-card{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:18px;padding:14px;background:var(--white);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.cmp-pic{font-size:34px;line-height:1.15;text-align:center;min-width:56px}
+.cmp-tag{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:3px 12px;font-family:var(--display);font-weight:900;font-size:13px;letter-spacing:.04em}
+.cmp-w{font-family:var(--display);font-weight:800;font-size:18px;margin:6px 0 2px}
+.cmp-w b{color:var(--c)}
+.cmp-s{font-style:italic}
+.cmp-s b{font-style:normal;background:#FFD9EA;color:#6B2A4C;border-radius:6px;padding:0 5px}
+.cmp-more{color:var(--muted);font-size:14.5px;margin-top:3px}
+.cmp-trap{border-radius:18px;padding:12px 14px;background:#2E1B22;border:1px solid #7A3446;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.cmp-trap .no{color:#F2A0A8;text-decoration:line-through}
+.cmp-trap .ok{color:#8FD9A0;font-weight:800}
+.cmp-trap small{flex-basis:100%;color:var(--muted)}
 .gram .gl{color:#fff;font-size:16.5px;margin:6px 0}
 .gram td small{font-weight:600;color:#F2C4D6;opacity:.9}
 /* Lesson 2: скажи по-английски */
@@ -529,20 +551,75 @@ body{background:var(--paper);color:var(--ink)}
       <div class="mood" style="--bg:url('dk-lax.jpg')"><p>Memories, goodbyes<br>and one more try.</p></div>
 
       <h3>The rule · More, less, than · 3 min</h3>
-      <div class="gram">
-        <h3>Compare two things</h3>
-        <p class="gl"><b>A</b> is ___ <b>than</b> <b>B</b>.</p>
-        <p class="gl">This song is <b>sadder than</b> that song.</p>
-        <table>
-          <tr><td>Short word (1 syllable)<br><small>cold · tall · old</small></td><td>add <b>-er</b><br><i>cold → <b>colder</b> · tall → <b>taller</b><br>Today is colder than yesterday.</i></td></tr>
-          <tr><td>Short word with one vowel + one consonant at the end<br><small>big · hot · sad · but: slow → slower</small></td><td>double the last letter, add <b>-er</b><br><i>big → <b>bigger</b> · sad → <b>sadder</b><br>This song is sadder than that one.</i></td></tr>
-          <tr><td>Word with -y at the end<br><small>happy · easy · funny</small></td><td>change <b>y</b> to <b>ier</b><br><i>happy → <b>happier</b> · easy → <b>easier</b><br>The test was easier than I thought.</i></td></tr>
-          <tr><td>Long word (2+ syllables, not -y)<br><small>interesting · expensive · nervous</small></td><td>put <b>more</b> before the word<br><i><b>more</b> interesting · <b>more</b> nervous<br>The book is more interesting than the film.</i></td></tr>
-          <tr><td>Not so much<br><small>the opposite of more</small></td><td>put <b>less</b> before the word<br><i><b>less</b> nervous · <b>less</b> expensive<br>I am less nervous than before.</i></td></tr>
-          <tr><td>Two words that change completely<br><small>good · bad</small></td><td>just learn them<br><i>good → <b>better</b> · bad → <b>worse</b><br>My phone is better than my old phone.</i></td></tr>
-        </table>
-        <div class="ex">Коротко: короткое слово (1 слог) → <b>-er</b>, слово на -y → <b>-ier</b>, длинное (2 слога и больше) → <b>more</b>, «поменьше» → <b>less</b>. Если называем второй предмет, ставим <b>than</b> (не then). Not: more taller.</div>
-        <p class="gl" style="margin-top:12px">With things you can have more or less of: <b>more</b> time · <b>less</b> homework · <b>more</b> money. &nbsp;I have <b>less</b> homework <b>than</b> before.</p>
+      <div class="cmp">
+        <div class="cmp-hook">
+          <div class="cmp-vs">🐘<span>VS</span>🐭</div>
+          <p>Who is <b>bigger</b>? Use the magic word <span class="cmp-than">than</span></p>
+          <p class="cmp-ans">An elephant is bigger <span class="cmp-than">than</span> a mouse.</p>
+        </div>
+
+        <div class="cmp-clap"><b>👏 Clap the word!</b>
+          <span>1 clap → add <u>-er</u></span><span>2+ claps → use <u>more</u></span></div>
+
+        <div class="cmp-card" style="--c:#4F8FE0">
+          <div class="cmp-pic">❄️<br>☀️</div>
+          <div><span class="cmp-tag">+ ER</span>
+            <div class="cmp-w">cold 👏 → <b>colder</b></div>
+            <div class="cmp-s">Winter is colder <b>than</b> summer.</div>
+            <div class="cmp-more">tall → taller · old → older</div></div>
+        </div>
+
+        <div class="cmp-card" style="--c:#E0A23B">
+          <div class="cmp-pic">☕<br>🍦</div>
+          <div><span class="cmp-tag">DOUBLE + ER</span>
+            <div class="cmp-w">hot 👏 → ho<b>tt</b>er</div>
+            <div class="cmp-s">Tea is hotter <b>than</b> ice cream.</div>
+            <div class="cmp-more">big → bigger · sad → sadder · but: slow → slower</div></div>
+        </div>
+
+        <div class="cmp-card" style="--c:#3FA7A0">
+          <div class="cmp-pic">😄<br>🙂</div>
+          <div><span class="cmp-tag">Y → IER</span>
+            <div class="cmp-w">happy → happ<b>ier</b></div>
+            <div class="cmp-s">I am happier <b>than</b> yesterday.</div>
+            <div class="cmp-more">easy → easier · funny → funnier</div></div>
+        </div>
+
+        <div class="cmp-card" style="--c:#8E6BD6">
+          <div class="cmp-pic">💎<br>🪙</div>
+          <div><span class="cmp-tag">MORE</span>
+            <div class="cmp-w">ex·pen·sive 👏👏👏 → <b>more</b> expensive</div>
+            <div class="cmp-s">A diamond is more expensive <b>than</b> a coin.</div>
+            <div class="cmp-more">more interesting · more nervous</div></div>
+        </div>
+
+        <div class="cmp-card" style="--c:#D4678F">
+          <div class="cmp-pic">🙂<br>😰</div>
+          <div><span class="cmp-tag">LESS</span>
+            <div class="cmp-w">the opposite → <b>less</b> nervous</div>
+            <div class="cmp-s">I am less nervous <b>than</b> before.</div>
+            <div class="cmp-more">less expensive · less tired</div></div>
+        </div>
+
+        <div class="cmp-card" style="--c:#E0675A">
+          <div class="cmp-pic">😀<br>🌧️</div>
+          <div><span class="cmp-tag">THEY CHANGE!</span>
+            <div class="cmp-w">good → <b>better</b> · bad → <b>worse</b></div>
+            <div class="cmp-s">Today is better <b>than</b> yesterday.</div>
+            <div class="cmp-more">The weather is worse today.</div></div>
+        </div>
+
+        <div class="cmp-card" style="--c:#5BAA6A">
+          <div class="cmp-pic">💰⏰<br>📚</div>
+          <div><span class="cmp-tag">THINGS</span>
+            <div class="cmp-w"><b>more</b> time · <b>more</b> money · <b>less</b> homework</div>
+            <div class="cmp-s">I have less homework <b>than</b> before.</div></div>
+        </div>
+
+        <div class="cmp-trap"><b>⚠️ Trap!</b>
+          <span class="no">❌ more taller</span><span class="ok">✅ taller</span>
+          <span class="no">❌ taller then</span><span class="ok">✅ taller than</span>
+          <small>then = after that ⏰</small></div>
       </div>
 
       <h3>Task 3 · Compare it · 5 min</h3>
