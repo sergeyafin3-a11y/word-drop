@@ -488,6 +488,21 @@ body{background:var(--paper);color:var(--ink)}
 .dcard .dn{font-style:normal;font-weight:800;font-size:15px;color:#FFD98A;margin-top:6px}
 
 .lw-left{flex-basis:100%;font:800 17px var(--display);color:#FFE79A;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+/* сводка на 2027 */
+.sc2027{position:relative;overflow:hidden;margin:20px 0 6px;padding:30px 20px 24px;border-radius:24px;text-align:center;color:#43170C;background:radial-gradient(ellipse at 50% 0,#FFFBEF 0,#FFEBB5 65%,#FFD982 100%);border:5px double #C07C12;box-shadow:0 0 0 3px #7E1620,0 0 60px rgba(255,205,96,.45);animation:sc-in .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes sc-in{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.sc-rib{display:inline-block;background:#B3262E;color:#FFF6E0;font:900 14px var(--display);letter-spacing:.2em;text-transform:uppercase;padding:8px 26px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.sc-year{font:900 clamp(64px,22vw,110px)/1 var(--display);letter-spacing:.04em;margin:6px 0 0;background:linear-gradient(#F7C948,#B7791F 60%,#8E5A0B);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.sc-sub{font:800 14px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#8E1A22;margin:0 0 14px}
+.sc2027 ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:left}
+.sc2027 li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.62);border:1px solid #D9B24A;border-radius:14px;padding:12px 14px;font-weight:700;font-size:17px;line-height:1.35;color:#43170C}
+.sc-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#B3262E;color:#FFF6E0;font:900 16px var(--display)}
+.sc-end{margin-top:16px;font:800 16px var(--display);color:#8E1A22}
+.sc2027 .sp{position:absolute;font-style:normal;font-size:22px;animation:sc-tw 2.4s ease-in-out infinite}
+.sc2027 .sp.a{top:12px;left:14px}.sc2027 .sp.b{top:16px;right:16px;animation-delay:-.8s}.sc2027 .sp.c{bottom:14px;left:18px;animation-delay:-1.6s}.sc2027 .sp.d{bottom:18px;right:14px;animation-delay:-.4s}
+@keyframes sc-tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.sc2027,.sc2027 .sp{animation:none}}
 </style>
 </head>
 <body>
@@ -817,6 +832,13 @@ function wheelLights(){
   }
   return h + '</svg>';
 }
+/* торжественная сводка: когда все 3 попытки использованы, на экране все три предсказания */
+function wheelScroll(){
+  var items = WHEEL.items, h = '<div class="sc2027"><i class="sp a">✨</i><i class="sp b">✨</i><i class="sp c">⭐</i><i class="sp d">⭐</i>' +
+    '<div class="sc-rib">Happy New Year</div><div class="sc-year">2027</div><div class="sc-sub">Your 2027 · what the wheel says</div><ol>';
+  WH.seen.forEach(function (j, k) { h += '<li><span class="sc-n">' + (k + 1) + '</span><span>' + items[j] + '</span></li>'; });
+  return h + '</ol><div class="sc-end">🎆 Take a screenshot and keep it all year! 🎆</div></div>';
+}
 function buildWheel(id){
   var box = document.getElementById(id);
   if (!box) return;
@@ -842,7 +864,7 @@ function buildWheel(id){
     '<div class="lw-go">' + (done ? '<span class="lw-left">All 3 spins are used!</span>' : '<span class="lw-left">Spins left: ' + (MAXSPINS - g.seen.length) + '</span>') + (done ? '<button class="btn ghost" type="button" data-lswreset="1">↺ Close all the windows</button>' : '<button class="spin" type="button" data-lswheel="1"' + (SPIN ? ' disabled' : '') + '>Spin the wheel</button>') +
     (g.cur != null ? '<button class="btn ghost" type="button" data-lswopen="1">Read number ' + (g.cur + 1) + ' again</button>' : '') + '</div>';
   if (g.open) h += '<div class="lw-show"><div class="lw-card"><div class="lw-in" role="status"><b>Number ' + (g.cur + 1) + ' · 2027</b><p>' + items[g.cur] + '</p></div><i class="lw-sh l"></i><i class="lw-sh r"></i></div><button class="btn ghost" type="button" data-lswclose="1">Back to the wheel</button></div>';
-  box.innerHTML = h + '</div>';
+  box.innerHTML = h + '</div>' + (done && !g.open ? wheelScroll() : '');
 }
 function wheelReveal(id){
   var w = document.querySelector('[data-wheel="' + id + '"]'), c = w && w.querySelector('.lw-show');
