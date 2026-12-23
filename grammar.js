@@ -26,6 +26,14 @@
       .filter(function (t) { return t.q && t.a && t.opts.length >= 2; });
   };
 
+  /* «I ___ (usually) get up at seven» + ответ «usually get up»: слова из скобок и сам глагол уже в ответе —
+     на экране их не повторяем. Ключ задания (qkey) остаётся прежним, чтобы отметки ученика не пропали. */
+  W.qshow = function (t) {
+    var m = /^(.*___) \((always|usually|sometimes|never|often)\) (.+)$/.exec(t.q), a = String(t.a || '');
+    if (!m || a.indexOf(m[2] + ' ') !== 0) return t.q;
+    var verb = a.slice(m[2].length + 1);
+    return m[3].indexOf(verb) === 0 ? (m[1] + ' ' + m[3].slice(verb.length).trim()).trim() : t.q;
+  };
   function qkey(t) { return t.q.toLowerCase().replace(/\s+/g, ' ').trim(); }
 
   /* ---------- прогресс: считаем РЕШЁННЫЕ задания ---------- */
@@ -124,7 +132,7 @@
       body.style.justifyContent = 'center';
       body.innerHTML =
         (t.rule ? '<div class="q-label">' + esc(t.rule.title) + '</div>' : '') +
-        '<div class="sprint-q">' + esc(t.q) + '</div>' +
+        '<div class="sprint-q">' + esc(W.qshow(t)) + '</div>' +
         '<div class="inc" id="inc"></div><div id="opts"></div>';
       var box = $('#opts');
       W.shuffle(t.opts).forEach(function (o) {
