@@ -453,17 +453,6 @@ body{background:var(--paper);color:var(--ink)}
 .dcard.flip{animation:dflip .45s ease}
 @keyframes dflip{from{transform:rotateX(80deg);opacity:.3}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.dcard.flip{animation:none}}
-/* мемори */
-.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
-@media(min-width:560px){.mem{grid-template-columns:repeat(4,1fr)}}
-.mcard{position:relative;border:2px solid var(--line);border-radius:16px;aspect-ratio:1/1;min-height:86px;padding:4px;background:var(--accent-soft);color:var(--ink);cursor:pointer;font:inherit}
-.mcard .mb{font-size:34px}
-.mcard .mf{display:none;font-size:40px;line-height:1.1}
-.mcard .mf.word{font:800 15px/1.2 var(--display)}
-.mcard.up .mb,.mcard.got .mb{display:none}
-.mcard.up .mf,.mcard.got .mf{display:block}
-.mcard.up{border-color:var(--accent);background:#2A3C78}
-.mcard.got{border-color:#2C7A5B;background:#173D31;pointer-events:none}
 /* новогоднее колесо (из Lexicon Legend, PR 109) */
 .ls-wheel{position:relative;margin-top:14px;padding:92px 16px 74px;border-radius:24px;overflow:hidden;text-align:center;color:#FFF6E0;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 83% 31%,#fff,transparent),radial-gradient(1px 1px at 27% 48%,#fff,transparent),radial-gradient(1px 1px at 91% 56%,#fff,transparent),radial-gradient(1.5px 1.5px at 7% 66%,#fff,transparent),radial-gradient(ellipse at 50% 45%,#2B4A86 0,#14264F 55%,#0B1533 100%)}
 .lw-lights{position:absolute;top:0;left:0;width:100%;height:84px}.lw-lights .b{animation:lw-glow 2.4s ease-in-out infinite}.lw-lights .b:nth-child(3n){animation-delay:-.8s}.lw-lights .b:nth-child(3n+1){animation-delay:-1.6s}@keyframes lw-glow{0%,100%{opacity:1}50%{opacity:.35}}
@@ -479,6 +468,11 @@ body{background:var(--paper);color:var(--ink)}
 .lw-sh{position:absolute;top:0;bottom:0;width:50%;box-sizing:border-box;border:3px solid #7E1620;background:repeating-linear-gradient(#C5303B 0 16px,#A9232E 16px 20px);transition:transform 1.5s cubic-bezier(.3,.05,.25,1)}.lw-sh.l{left:0;border-radius:100% 0 0 0/34% 0 0 0;transform-origin:0 50%;transform:rotateY(-112deg)}.lw-sh.r{right:0;border-radius:0 100% 0 0/0 34% 0 0;transform-origin:100% 50%;transform:rotateY(112deg)}
 .lw-show.shut .lw-sh{transform:rotateY(0);transition:none}.lw-show .lw-in,.lw-show .btn.ghost{transition:opacity .7s .7s}.lw-show.shut .lw-in,.lw-show.shut .btn.ghost{opacity:0;transition:none}.lw-show .btn.ghost{font-size:17px}
 @media (max-width:560px){.ls-wheel{padding-left:8px;padding-right:8px}.lw-bell{width:62px;height:70px}.lw-in{padding:56px 18px 22px}}
+
+.route{border:2px dashed var(--accent);border-radius:18px;padding:12px 14px;margin:14px 0;display:grid;gap:6px;font-size:16px}
+.route > b:first-child{font-family:var(--display);font-weight:900;color:var(--accent)}
+.route span b{color:var(--accent)}
+.dcard .dn{font-style:normal;font-weight:800;font-size:15px;color:#FFD98A;margin-top:6px}
 </style>
 </head>
 <body>
@@ -489,71 +483,83 @@ body{background:var(--paper);color:var(--ink)}
       <div class="kicker">Holiday lesson · Second Edition</div>
       <h1>Christmas</h1>
       <p>Games, one song and a wheel that knows your 2027.</p>
-      <div class="chips"><span>games</span><span>a song</span><span>comparing</span><span>speaking</span></div>
+      <div class="chips"><span>games</span><span>a song</span><span>speaking</span><span>2027</span></div>
     </div>
 
     <div class="section">
       <div class="section-head">
         <div><div class="kicker">Holiday lesson</div><h2>Christmas · Second Edition</h2></div>
-        <span class="time">48 min</span>
+        <span class="time">54 min</span>
       </div>
-      <h3>Warm-up · Compare it! · 6 min</h3>
-      <div class="task"><b>Tap the right form.</b> Christmas edition. A wrong tap shows you why.</div>
-      <div id="cx1"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cx1')">Start again</button>
-        <span class="score" id="cx1-score"></span></div>
+      <div class="route"><b>📍 The route for today</b>
+        <span>1 · Start with <b>less</b> → tab <b>Lesson 3</b> (speaking warm-up and comparing)</span>
+        <span>2 · Then here: Warm-up → Tasks 1–7 → Extra → the 2027 wheel</span>
+      </div>
 
-      <h3>Task 1 · The song · 8 min</h3>
+      <h3>Warm-up · Holiday talk · 5 min</h3>
+      <div class="task"><b>Take a card and tell me.</b> A few sentences are enough.</div>
+      <div id="d0" class="deck"></div>
+      <div class="ticks" data-n="5"></div>
+
+      <h3>Task 1 · The song · 10 min</h3>
       <div class="task"><b>Listen at home before the lesson.</b> Olivia Rodrigo and Jacob Collier sing an old Christmas song:
         <i>“I’ll Be Home for Christmas”</i>. Your teacher sends it to you. Then do this.</div>
       <div class="task"><b>Fill the gap.</b> Words and phrases from the song.</div>
       <div id="cxs"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxs')">Start again</button>
         <span class="score" id="cxs-score"></span></div>
+      <div class="task"><b>True or false?</b> Facts about the song.</div>
+      <div id="cxf"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxf')">Start again</button>
+        <span class="score" id="cxf-score"></span></div>
       <div class="pair">
-        <div class="line"><b>Home.</b> Where will you be on Christmas Eve? Who will be with you?</div>
+        <div class="line"><b>Home.</b> Where will you be on New Year’s Eve? Who will be with you?</div>
         <div class="line"><b>Feelings.</b> Is the song happy or sad? Why do you think so?</div>
         <div class="line"><b>Voices.</b> Is it better with a band or with only voices? Why?</div>
-        <div class="line"><b>Best song.</b> What is the best Christmas or winter song for you?</div>
+        <div class="line"><b>Best song.</b> What is the best winter song for you?</div>
       </div>
       <div class="ticks" data-n="4"></div>
 
-      <h3>Task 2 · Guess the gift · 5 min</h3>
-      <div class="task"><b>What is it?</b> Read the clue and tap the gift.</div>
-      <div id="cx2"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cx2')">Start again</button>
-        <span class="score" id="cx2-score"></span></div>
+      <h3>Task 2 · Guess the song · 4 min</h3>
+      <div class="task"><b>Read the clue and guess the song.</b> A wrong tap shows you why.</div>
+      <div id="cxe"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxe')">Start again</button>
+        <span class="score" id="cxe-score"></span></div>
 
-      <h3>Task 3 · Memory game · 5 min</h3>
-      <div class="task"><b>Find the pairs.</b> A picture and its word. When you find a pair, say a sentence with the word.</div>
-      <div id="mem1" class="mem"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildMem('mem1')">Play again</button>
-        <span class="score" id="mem1-score"></span></div>
+      <h3>Task 3 · Don’t say it! · 7 min</h3>
+      <div class="task"><b>Describe the word. Your teacher guesses.</b> You cannot say the words under it! Then swap.</div>
+      <div id="d3" class="deck"></div>
+      <div class="ticks" data-n="8"></div>
 
       <h3>Task 4 · Best and worst · 7 min</h3>
       <div class="task"><b>Take a card and tell me.</b> Use: <i>The best … is … because …</i> or <i>The worst … was … because …</i></div>
       <div id="d4" class="deck"></div>
       <div class="ticks" data-n="8"></div>
 
-      <h3>Task 5 · Christmas or New Year? · 6 min</h3>
-      <div class="task"><b>Take a card and choose.</b> Use: <i>I think … is … than … because …</i></div>
+      <h3>Task 5 · Emoji story · 5 min</h3>
+      <div class="task"><b>Look at the emojis and tell a story.</b> Who is there? Where are they? What happens?</div>
       <div id="d5" class="deck"></div>
-      <div class="ticks" data-n="7"></div>
+      <div class="ticks" data-n="6"></div>
 
-      <h3>Task 6 · Two truths and a lie · 6 min</h3>
+      <h3>Task 6 · Never have I ever · 5 min</h3>
+      <div class="task"><b>Take a card.</b> Did you do it? Say <i>I have!</i> and tell the story. If not, say <i>Never!</i></div>
+      <div id="d6" class="deck"></div>
+      <div class="ticks" data-n="8"></div>
+
+      <h3>Task 7 · Two truths and a lie · 6 min</h3>
       <div class="task"><b>Say three sentences about your winter. Two are true. One is a lie.</b> Your teacher guesses which one is the lie. Then swap!</div>
       <div class="pair">
         <div class="line"><b>Example.</b> <i>Last winter I went to the mountains. I have a snowman at home. I got a new phone for Christmas.</i></div>
       </div>
       <div class="wordbank">
-        <span>Last winter I…</span><span>At Christmas I always…</span><span>I have never…</span>
+        <span>Last winter I…</span><span>At New Year I always…</span><span>I have never…</span>
         <span>My best present was…</span><span>On New Year’s Eve I…</span>
       </div>
       <div class="ticks" data-n="3"></div>
 
       <h3>Extra · Would you rather?</h3>
       <div class="wordbank">
-        <span>go to your favourite singer’s concert or get a new phone?</span><span>spend Christmas at the sea or in the snow?</span>
+        <span>go to your favourite singer’s concert or get a new phone?</span><span>spend New Year at the sea or in the snow?</span>
         <span>have a snowball fight or build a big snowman?</span><span>open presents first or give presents first?</span>
         <span>eat only sweets or only pizza for a week?</span><span>travel to a new country at New Year or stay at home with friends?</span>
         <span>meet your favourite singer or win a trip around the world?</span>
@@ -575,22 +581,6 @@ body{background:var(--paper);color:var(--ink)}
 </div>
 
 <script>
-/* ---------- озвучка ---------- */
-var voice = null;
-function pickVoice(){
-  var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-  voice = vs.filter(function(v){ return /en-US|en-GB/.test(v.lang); })[0] || vs[0] || null;
-}
-if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text){
-  if (!window.speechSynthesis) return;
-  speechSynthesis.cancel();
-  var u = new SpeechSynthesisUtterance(text);
-  if (voice) u.voice = voice;
-  u.rate = .95;
-  speechSynthesis.speak(u);
-}
-
 /* устное задание проверяет преподаватель: отмечает верные ответы и видит счёт */
 function buildTicks(){
   document.querySelectorAll('.ticks').forEach(function(box){
@@ -669,24 +659,8 @@ function initChoice(id){
     chScore(id);
   });
 }
-/* тык по фразе — она звучит */
-document.addEventListener('click', function (e) {
-  var p = e.target.closest('.phrase');
-  if (!p) return;
-  var en = p.querySelector('.en');
-  say((en || p).textContent);
-});
-
 
 /* ---------- вопросы ---------- */
-CH.cx1 = { mode: 'learn', items: [
-  { q: 'Christmas is ___ than a normal day. Everybody is happy.', o: ['better', 'gooder', 'more good'], why: 'good — особое слово: good → better.' },
-  { q: 'The Christmas tree is ___ than me. It is two metres!', o: ['taller', 'more tall', 'tallest'], why: 'tall — короткое слово: tall → taller. Сравниваем два предмета, поэтому taller than.' },
-  { q: 'This present is ___ than that one. It costs 100 dollars and the other one costs 10.', o: ['more expensive', 'expensiver', 'most expensive'], why: 'expensive — длинное слово: more + слово. Предметов два, поэтому more expensive than.' },
-  { q: 'I think this is ___ Christmas song in the world!', o: ['the best', 'the better', 'the most good'], why: 'Лучшая из всех: good → better → the best. Перед превосходной степенью ставим the.' },
-  { q: 'In December the days are ___ than in July. It gets dark at four o’clock.', o: ['shorter', 'more short', 'shortest'], why: 'short — короткое слово: short → shorter. Два времени года, поэтому shorter than.' },
-  { q: 'Of all the gifts under the tree, this one is ___. It is as big as a TV!', o: ['the biggest', 'bigger', 'the most big'], why: 'Из всех подарков — значит превосходная степень. big → biggest, последняя буква удваивается.' }
-]};
 CH.cxs = { mode: 'learn', items: [
   { q: 'It is December 24th. Tonight is Christmas ___.', o: ['Eve', 'Day', 'Dream'], why: 'Christmas Eve — «канун Рождества», вечер 24 декабря.' },
   { q: 'People hang a green plant over the door at Christmas. It is called ___.', o: ['mistletoe', 'a snowman', 'a candle'], why: 'mistletoe — омела, зелёное растение, которое вешают на Рождество.' },
@@ -695,37 +669,73 @@ CH.cxs = { mode: 'learn', items: [
   { q: 'I miss my family. I see them only ___ my dreams.', o: ['in', 'on', 'at'], why: 'in my dreams — «во сне, в моих мечтах».' },
   { q: 'In my dream there is ___ outside. Everything is white.', o: ['snow', 'sun', 'rain'], why: 'Всё белое — это snow, снег.' }
 ]};
-CH.cx2 = { mode: 'learn', items: [
-  { q: '🎧 You use them to listen to music.', o: ['headphones', 'a helmet', 'a mirror'], why: 'headphones — наушники.' },
-  { q: '🧣 You wear it round your neck when it is cold.', o: ['a scarf', 'a hat', 'gloves'], why: 'scarf — шарф. Шапка надевается на голову, перчатки — на руки.' },
-  { q: '🎟️ You need it to go to a concert.', o: ['a ticket', 'a candle', 'a key'], why: 'ticket — билет.' },
-  { q: '📱 You can take photos and send messages with it.', o: ['a phone', 'a candle', 'a book'], why: 'phone — телефон.' },
-  { q: '🧦 You wear them on your feet.', o: ['socks', 'gloves', 'scarves'], why: 'socks — носки. Перчатки (gloves) надевают на руки.' },
-  { q: '🕯️ It gives a little light and smells nice.', o: ['a candle', 'a mirror', 'a spoon'], why: 'candle — свеча.' },
-  { q: '📚 You read it before you go to sleep.', o: ['a book', 'a ball', 'a bag'], why: 'book — книга.' },
-  { q: '🧸 A small child sleeps with it.', o: ['a teddy bear', 'a candle', 'a key'], why: 'teddy bear — плюшевый мишка.' }
+CH.cxf = { mode: 'learn', items: [
+  { q: 'The song is very new. Nobody sang it before Olivia.', o: ['False', 'True'], why: 'Песня старая — это рождественская классика 1943 года, её пел ещё Bing Crosby.' },
+  { q: 'Olivia and Jacob sing without any instruments. This is called a cappella.', o: ['True', 'False'], why: 'Да: в этой версии только голоса, без инструментов. Так и называется — a cappella.' },
+  { q: 'Olivia sings the main part. Jacob sings the other voices around her.', o: ['True', 'False'], why: 'Да: у Olivia главная партия, а Jacob добавляет остальные голоса.' },
+  { q: 'Jacob sings many voices in the song. It sounds like a big choir.', o: ['True', 'False'], why: 'Да: Jacob записал много голосов один поверх другого, и получилось звучание большого хора (choir).' },
+  { q: 'The song is about a person who wants to be at home for Christmas.', o: ['True', 'False'], why: 'Да: в песне человек мечтает оказаться дома на Рождество.' },
+  { q: 'Olivia and Jacob shared their version in the summer.', o: ['False', 'True'], why: 'Нет: они показали эту версию в декабре 2025 года, перед Рождеством.' }
+]};
+CH.cxe = { mode: 'learn', items: [
+  { q: '🔔🛷 Bells and a sleigh. Which song is it?', o: ['Jingle Bells', 'Silent Night', 'Let It Snow'], why: 'Jingle Bells — «Звените, колокольчики»: колокольчики и сани.' },
+  { q: '🌙🤫 A quiet night. Which song is it?', o: ['Silent Night', 'Jingle Bells', 'Last Christmas'], why: 'Silent Night — «Тихая ночь», ночь и тишина.' },
+  { q: '❄️❄️❄️ Snow, snow, snow. Which song is it?', o: ['Let It Snow', 'Jingle Bells', 'Silent Night'], why: 'Let It Snow — «Пусть идёт снег».' },
+  { q: '🎁❤️ “I don’t want a lot. I want only you.” Which song is it?', o: ['All I Want for Christmas Is You', 'Last Christmas', 'Jingle Bells'], why: 'All I Want for Christmas Is You — песня Mariah Carey: на Рождество мне нужен только ты.' },
+  { q: '❤️🎁➡️💔 A gift last year, a sad story now. Which song is it?', o: ['Last Christmas', 'Silent Night', 'Let It Snow'], why: 'Last Christmas — песня группы Wham!: в прошлое Рождество я подарил тебе сердце.' },
+  { q: '🎅📞 “Santa, tell me…” Which song is it?', o: ['Santa Tell Me', 'Jingle Bells', 'Silent Night'], why: 'Santa Tell Me — песня Ariana Grande.' },
+  { q: '🎄🎸💃 A party around the tree. Which song is it?', o: ['Rockin’ Around the Christmas Tree', 'Silent Night', 'Last Christmas'], why: 'Rockin’ Around the Christmas Tree — весёлая песня про танцы вокруг ёлки.' },
+  { q: '🏠🎄🎶 “I’ll be there… in my dreams.” Which song is it?', o: ['I’ll Be Home for Christmas', 'Jingle Bells', 'Let It Snow'], why: 'I’ll Be Home for Christmas — песня нашего урока: на Рождество я буду дома.' }
 ]};
 
 /* ---------- карточки: тяни и рассказывай ---------- */
 var DECK = {
+  d0: { lead: 'Tell me…', cards: [
+    { e: '🎆', t: 'what you will do on New Year’s Eve' },
+    { e: '🎁', t: 'one present you want this year' },
+    { e: '🍽️', t: 'your favourite holiday food' },
+    { e: '🏠', t: 'who will be at your home on New Year’s Eve' },
+    { e: '🎶', t: 'the song you hear everywhere this month' },
+    { e: '📸', t: 'the best photo on your phone from this year' },
+    { e: '😴', t: 'your perfect day off' }
+  ]},
+  d3: { lead: 'Describe it. Don’t say:', cards: [
+    { e: '🎤', t: 'a concert', n: 'Don’t say: sing, music, ticket' },
+    { e: '🤳', t: 'a selfie', n: 'Don’t say: photo, phone, face' },
+    { e: '🎧', t: 'headphones', n: 'Don’t say: music, ears, listen' },
+    { e: '🎉', t: 'a party', n: 'Don’t say: friends, music, birthday' },
+    { e: '❄️', t: 'snow', n: 'Don’t say: white, winter, cold' },
+    { e: '✈️', t: 'an airport', n: 'Don’t say: plane, fly, travel' },
+    { e: '📺', t: 'a series', n: 'Don’t say: watch, episode, TV' },
+    { e: '🎶', t: 'a playlist', n: 'Don’t say: song, music, app' }
+  ]},
   d4: { lead: 'Tell me about…', cards: [
     { e: '🎁', t: 'the best present you ever got' },
     { e: '😬', t: 'the worst present you ever got' },
-    { e: '🎶', t: 'the best Christmas or winter song' },
+    { e: '🎶', t: 'the best winter song' },
     { e: '🍽️', t: 'the most delicious food on the holiday table' },
     { e: '🎬', t: 'the funniest film you know' },
     { e: '🌍', t: 'the most beautiful place you have seen' },
     { e: '🎤', t: 'the best concert you have been to (or you want to go to)' },
     { e: '📅', t: 'the best day of this year' }
   ]},
-  d5: { lead: 'Choose and say why:', cards: [
-    { e: '🎄🎆', t: 'Which is more fun: Christmas or New Year?' },
-    { e: '❄️☀️', t: 'What is better for a holiday: snow or sun?' },
-    { e: '🎁👨‍👩‍👧', t: 'Which is more important: gifts or time with your family?' },
-    { e: '🎉🧳', t: 'Which is more tiring: a party or a long trip?' },
-    { e: '🌃🏙️', t: 'Which is more beautiful: a city in winter or a city in summer?' },
-    { e: '🎁😊', t: 'Which is easier: to give a gift or to get a gift?' },
-    { e: '👧👵', t: 'Who is more excited before Christmas: kids or adults?' }
+  d5: { lead: 'Tell a story:', cards: [
+    { e: '✈️🌧️😱🏨', t: 'First… then… in the end…' },
+    { e: '🎟️🎶😭❤️', t: 'First… then… in the end…' },
+    { e: '📱🔔😮🎁', t: 'First… then… in the end…' },
+    { e: '🚗🌃🎄🤔', t: 'First… then… in the end…' },
+    { e: '🛍️🎁😅💸', t: 'First… then… in the end…' },
+    { e: '❄️⛷️😂🍫', t: 'First… then… in the end…' }
+  ]},
+  d6: { lead: 'Never have I ever…', cards: [
+    { e: '🎤', t: 'been to a big concert' },
+    { e: '🧭', t: 'got lost in a new city' },
+    { e: '😴', t: 'fallen asleep during a film' },
+    { e: '🍕', t: 'eaten the same food for a whole week' },
+    { e: '📚', t: 'forgotten my homework at home' },
+    { e: '🎁', t: 'got a present I really did not like' },
+    { e: '📱', t: 'watched a whole season in one night' },
+    { e: '🚌', t: 'missed a bus because I woke up late' }
   ]}
 };
 function buildDeck(id){
@@ -746,46 +756,9 @@ function initDeck(id){
     d.pos++;
     var k = d.cards[d.order[d.pos]], card = box.querySelector('.dcard');
     card.className = 'dcard flip';
-    card.innerHTML = '<div class="de">' + k.e + '</div><small>' + d.lead + '</small><p>' + k.t + '</p>';
+    card.innerHTML = '<div class="de">' + k.e + '</div><small>' + d.lead + '</small><p>' + k.t + '</p>' + (k.n ? '<em class="dn">' + k.n + '</em>' : '');
     box.querySelector('.score').textContent = "Card " + (d.pos + 1) + " of " + d.cards.length;
     b.textContent = d.pos >= d.order.length - 1 ? '↺ Play again' : 'Next card ➜';
-    say(k.t);
-  });
-}
-
-/* ---------- мемори: картинка и слово ---------- */
-var MEM = { pairs: [['🎁', 'a present'], ['🎄', 'a Christmas tree'], ['❄️', 'snow'], ['🔔', 'a bell'], ['⭐', 'a star'], ['🧦', 'a sock']] };
-var memSt = { first: null, lock: false, moves: 0, found: 0 };
-function buildMem(id){
-  var box = document.getElementById(id);
-  if (!box) return;
-  memSt = { first: null, lock: false, moves: 0, found: 0 };
-  var cards = [];
-  MEM.pairs.forEach(function (p, i) { cards.push({ p: i, t: p[0], w: 0 }); cards.push({ p: i, t: p[1], w: 1 }); });
-  box.innerHTML = chShuffle(cards).map(function (c) {
-    return '<button class="mcard" type="button" data-p="' + c.p + '" data-w="' + c.w + '"><span class="mb">❓</span><span class="mf' + (c.w ? ' word' : '') + '">' + c.t + '</span></button>';
-  }).join('');
-  var s = document.getElementById(id + '-score'); if (s) s.textContent = 'Moves: 0';
-}
-function initMem(id){
-  var box = document.getElementById(id);
-  if (!box) return;
-  box.addEventListener('click', function (e) {
-    var b = e.target.closest('.mcard');
-    if (!b || !box.contains(b) || memSt.lock || b.classList.contains('up') || b.classList.contains('got')) return;
-    b.classList.add('up');
-    if (b.dataset.w === '1') say(b.querySelector('.mf').textContent);
-    if (!memSt.first){ memSt.first = b; return; }
-    var a = memSt.first; memSt.first = null; memSt.moves++;
-    var sc = document.getElementById(id + '-score');
-    if (a.dataset.p === b.dataset.p && a.dataset.w !== b.dataset.w){
-      a.classList.add('got'); b.classList.add('got'); memSt.found++;
-      if (sc) sc.textContent = memSt.found === MEM.pairs.length ? '🎉 All pairs in ' + memSt.moves + ' moves!' : 'Moves: ' + memSt.moves;
-    } else {
-      memSt.lock = true; var st = memSt;
-      if (sc) sc.textContent = 'Moves: ' + memSt.moves;
-      setTimeout(function () { a.classList.remove('up'); b.classList.remove('up'); st.lock = false; }, 900);
-    }
   });
 }
 
@@ -901,12 +874,10 @@ function initWheel(id){
 
 document.addEventListener('DOMContentLoaded', function(){
   buildTicks();
-  buildChoice('cx1'); initChoice('cx1');
   buildChoice('cxs'); initChoice('cxs');
-  buildChoice('cx2'); initChoice('cx2');
-  buildMem('mem1'); initMem('mem1');
-  buildDeck('d4'); initDeck('d4');
-  buildDeck('d5'); initDeck('d5');
+  buildChoice('cxf'); initChoice('cxf');
+  buildChoice('cxe'); initChoice('cxe');
+  ['d0','d3','d4','d5','d6'].forEach(function (k) { buildDeck(k); initDeck(k); });
   buildWheel('wheel1'); initWheel('wheel1');
   makeSnow();
 });
