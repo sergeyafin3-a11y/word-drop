@@ -19,6 +19,15 @@
 
 window.LESSONS = [
   {
+    id: 'revision',
+    title: 'Big Revision · since September',
+    sub: 'Holiday homework · grammar, words, songs, final check',
+    emoji: '🧠',
+    file: 'lesson-revision.html',
+    date: '28 Dec',
+    heads: '.section > h3'
+  },
+  {
     id: 'xmas2',
     title: 'Christmas · Second Edition',
     sub: 'Games, a song and the 2027 wheel',
