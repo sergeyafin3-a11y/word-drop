@@ -980,7 +980,7 @@ function initChoice(id){
       return;
     }
     row.classList.add('done');
-    if (b === good && !row.querySelector('.opt.no')) c.right++;   /* очко — только с первой попытки */
+    if (b === good){ if (!row.querySelector('.opt.no')) c.right++; }   /* очко — только с первой попытки */
     else b.classList.add('no');
     good.classList.add('ok');
     if (gap) gap.textContent = it.o[0];

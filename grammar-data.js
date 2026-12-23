@@ -254,7 +254,7 @@ window.GRAMMAR = [
       'She ___ (not / sleep) now | is not sleeping | not sleeping / is not sleeping',
       '___ he watching YouTube? | Is | Is / Does / Are',
       'I ___ (study) English right now | am studying | study / am studying',
-      'My mum ___ (cook) dinner | is cooking | cooks / is cooking',
+      'My mum ___ (cook) dinner | is cooking | cook / is cooking',
       'Look! The dog ___ (run) | is running | runs / is running',
       'We ___ (not / watch) TV | are not watching | not watch / are not watching',
       '___ you listening to me? | Are | Do / Are / Is',
