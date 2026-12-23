@@ -351,6 +351,19 @@ body{background:var(--paper);color:var(--ink)}
 .stab-note{margin:10px 0 0;font-size:15px;color:var(--ink)}
 .stab-note b{color:var(--accent)}
 #songmap .sec{scroll-margin-top:150px}
+/* Lesson 3: карточки «тяни и рассказывай» и маршрут */
+.deck{margin:12px 0}
+.dcard{border-radius:22px;padding:22px 18px;text-align:center;background:var(--grad);color:#fff;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid rgba(212,103,143,.45)}
+.dcard.idle{opacity:.85}
+.dcard .de{font-size:50px;line-height:1.1}
+.dcard small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#FFD9EA}
+.dcard p{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(20px,5vw,28px);line-height:1.22;color:#fff}
+.dcard.flip{animation:dflip .45s ease}
+@keyframes dflip{from{transform:rotateX(80deg);opacity:.3}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.dcard.flip{animation:none}}
+.route{border:2px dashed var(--accent);border-radius:18px;padding:12px 14px;margin:14px 0;display:grid;gap:6px;font-size:16px}
+.route > b:first-child{font-family:var(--display);font-weight:900;color:var(--accent)}
+.route span b{color:var(--accent)}
 .gram td small{font-weight:600;color:#F2C4D6;opacity:.9}
 /* Lesson 2: скажи по-английски */
 .sayw{display:grid;gap:10px;margin:12px 0}
@@ -458,6 +471,7 @@ body{background:var(--paper);color:var(--ink)}
       <button class="navbtn active" onclick="showLesson(1,this)">Lesson</button>
       <button class="navbtn" onclick="showLesson(2,this)">Homework</button>
       <button class="navbtn" onclick="showLesson(3,this)">Lesson 2</button>
+      <button class="navbtn" onclick="showLesson(4,this)">Lesson 3</button>
     </div>
   </div>
 
@@ -824,6 +838,39 @@ body{background:var(--paper);color:var(--ink)}
       <div class="ticks" data-n="5"></div>
 
       
+    </div>
+  </main>
+
+  <main id="lesson4" class="lesson">
+    <div class="section">
+      <div class="section-head">
+        <div><div class="kicker">Start here</div><h2>Lesson 3</h2></div>
+        <span class="time">16 min</span>
+      </div>
+      <div class="route"><b>📍 The route for the next lesson</b>
+        <span>1 · Here: speaking warm-up → comparing (test and cards)</span>
+        <span>2 · Then open the lesson <b>Christmas · Second Edition</b></span>
+      </div>
+
+      <h3>Warm-up · Holiday talk · 5 min</h3>
+      <div class="task"><b>Take a card and tell me.</b> A few sentences are enough.</div>
+      <div id="l3w" class="deck"></div>
+      <div class="ticks" data-n="6"></div>
+
+      <h3>Task 1 · Compare it! · 5 min</h3>
+      <div class="task"><b>Tap the right form.</b> Christmas edition. A wrong tap shows you why.</div>
+      <div id="l3q"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('l3q')">Start again</button>
+        <span class="score" id="l3q-score"></span></div>
+
+      <h3>Task 2 · Christmas or New Year? · 6 min</h3>
+      <div class="task"><b>Take a card and choose.</b> Use: <i>I think … is … than … because …</i></div>
+      <div id="l3c" class="deck"></div>
+      <div class="ticks" data-n="7"></div>
+
+      <div class="route"><b>✅ Done?</b>
+        <span>Open the lesson <b>Christmas · Second Edition</b> (Topics → first in the list).</span>
+      </div>
     </div>
   </main>
 
@@ -1260,6 +1307,59 @@ function initSong(){
   });
 }
 
+/* ---------- Lesson 3: тест на сравнение и карточки (без озвучки) ---------- */
+CH.l3q = { mode: 'learn', items: [
+  { q: 'Christmas is ___ than a normal day. Everybody is happy.', o: ['better', 'gooder', 'more good'], why: 'good — особое слово: good → better.' },
+  { q: 'The Christmas tree is ___ than me. It is two metres!', o: ['taller', 'more tall', 'tallest'], why: 'tall — короткое слово: tall → taller. Сравниваем два предмета, поэтому taller than.' },
+  { q: 'This present is ___ than that one. It costs 100 dollars and the other one costs 10.', o: ['more expensive', 'expensiver', 'most expensive'], why: 'expensive — длинное слово: more + слово. Предметов два, поэтому more expensive than.' },
+  { q: 'I think this is ___ Christmas song in the world!', o: ['the best', 'the better', 'the most good'], why: 'Лучшая из всех: good → better → the best. Перед превосходной степенью ставим the.' },
+  { q: 'In December the days are ___ than in July. It gets dark at four o’clock.', o: ['shorter', 'more short', 'shortest'], why: 'short — короткое слово: short → shorter. Два времени года, поэтому shorter than.' },
+  { q: 'Of all the gifts under the tree, this one is ___. It is as big as a TV!', o: ['the biggest', 'bigger', 'the most big'], why: 'Из всех подарков — значит превосходная степень. big → biggest, последняя буква удваивается.' }
+]};
+var DECK = {
+  l3w: { lead: 'Tell me…', cards: [
+    { e: '📅', t: 'how you spent the last few days' },
+    { e: '🌟', t: 'the best thing that happened this week' },
+    { e: '🎆', t: 'what you will do on New Year’s Eve' },
+    { e: '🎁', t: 'one present you want this year' },
+    { e: '🎬', t: 'the best film or series you watched in December' },
+    { e: '🏖️', t: 'your plans for the winter holidays' }
+  ]},
+  l3c: { lead: 'Choose and say why:', cards: [
+    { e: '🎄🎆', t: 'Which is more fun: Christmas or New Year?' },
+    { e: '❄️☀️', t: 'What is better for a holiday: snow or sun?' },
+    { e: '🎁👨‍👩‍👧', t: 'Which is more important: gifts or time with your family?' },
+    { e: '🎉🧳', t: 'Which is more tiring: a party or a long trip?' },
+    { e: '🌃🏙️', t: 'Which is more beautiful: a city in winter or a city in summer?' },
+    { e: '🎁😊', t: 'Which is easier: to give a gift or to get a gift?' },
+    { e: '👧👵', t: 'Who is more excited before the holidays: kids or adults?' }
+  ]}
+};
+function buildDeck(id){
+  var box = document.getElementById(id), d = DECK[id];
+  if (!box || !d) return;
+  d.order = chShuffle(d.cards.map(function (x, i) { return i; })); d.pos = -1;
+  box.innerHTML = '<div class="dcard idle"><div class="de">🃏</div><p>Press <b>Next card</b></p></div>' +
+    '<div class="row-btn"><button class="btn" type="button" data-act="next">Next card ➜</button>' +
+    '<span class="score">' + d.cards.length + ' cards</span></div>';
+}
+function initDeck(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act="next"]'), d = DECK[id];
+    if (!b || !box.contains(b)) return;
+    var now = Date.now(); if (box._t && now - box._t < 300) return; box._t = now;   /* быстрый двойной тап не пропускает карточку */
+    if (d.pos >= d.order.length - 1){ buildDeck(id); return; }
+    d.pos++;
+    var k = d.cards[d.order[d.pos]], card = box.querySelector('.dcard');
+    card.className = 'dcard flip';
+    card.innerHTML = '<div class="de">' + k.e + '</div><small>' + d.lead + '</small><p>' + k.t + '</p>';
+    box.querySelector('.score').textContent = 'Card ' + (d.pos + 1) + ' of ' + d.cards.length;
+    b.textContent = d.pos >= d.order.length - 1 ? '↺ Play again' : 'Next card ➜';
+  });
+}
+
 /* ---------- дождь (только в шапке, лёгкий) ---------- */
 function makeRain(){
   var box = document.getElementById('rain');
@@ -1286,6 +1386,9 @@ document.addEventListener('DOMContentLoaded', function(){
   buildChoice('hw3'); initChoice('hw3');
   buildChoice('hw4'); initChoice('hw4');
   buildSong(); initSong();
+  buildChoice('l3q'); initChoice('l3q');
+  buildDeck('l3w'); initDeck('l3w');
+  buildDeck('l3c'); initDeck('l3c');
   makeRain();
 });
 </script>
