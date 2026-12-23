@@ -855,7 +855,7 @@ body{background:var(--paper);color:var(--ink)}
       <h3>Warm-up · Holiday talk · 5 min</h3>
       <div class="task"><b>Take a card and tell me.</b> A few sentences are enough.</div>
       <div id="l3w" class="deck"></div>
-      <div class="ticks" data-n="5"></div>
+      <div class="ticks" data-n="6"></div>
 
       <h3>Task 1 · Compare it! · 5 min</h3>
       <div class="task"><b>Tap the right form.</b> Christmas edition. A wrong tap shows you why.</div>
@@ -1349,6 +1349,7 @@ function initDeck(id){
   box.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act="next"]'), d = DECK[id];
     if (!b || !box.contains(b)) return;
+    var now = Date.now(); if (box._t && now - box._t < 300) return; box._t = now;   /* быстрый двойной тап не пропускает карточку */
     if (d.pos >= d.order.length - 1){ buildDeck(id); return; }
     d.pos++;
     var k = d.cards[d.order[d.pos]], card = box.querySelector('.dcard');

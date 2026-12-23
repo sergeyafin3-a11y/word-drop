@@ -318,6 +318,19 @@ body{background:var(--paper);color:var(--ink)}
 /* правило сравнения: карточки с картинками */
 .gram .gl{color:#fff;font-size:16.5px;margin:6px 0}
 /* спокойные таблички: превосходная степень */
+/* Lesson 3: карточки «тяни и рассказывай» и маршрут */
+.deck{margin:12px 0}
+.dcard{border-radius:22px;padding:22px 18px;text-align:center;background:var(--grad);color:#fff;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid rgba(212,103,143,.45)}
+.dcard.idle{opacity:.85}
+.dcard .de{font-size:50px;line-height:1.1}
+.dcard small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#FFD9EA}
+.dcard p{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(20px,5vw,28px);line-height:1.22;color:#fff}
+.dcard.flip{animation:dflip .45s ease}
+@keyframes dflip{from{transform:rotateX(80deg);opacity:.3}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.dcard.flip{animation:none}}
+.route{border:2px dashed var(--accent);border-radius:18px;padding:12px 14px;margin:14px 0;display:grid;gap:6px;font-size:16px}
+.route > b:first-child{font-family:var(--display);font-weight:900;color:var(--accent)}
+.route span b{color:var(--accent)}
 .gram td small{font-weight:600;color:#F2C4D6;opacity:.9}
 /* Lesson 2: скажи по-английски */
 .sayw{display:grid;gap:10px;margin:12px 0}
@@ -473,6 +486,8 @@ body{background:var(--paper);color:var(--ink)}
 .route > b:first-child{font-family:var(--display);font-weight:900;color:var(--accent)}
 .route span b{color:var(--accent)}
 .dcard .dn{font-style:normal;font-weight:800;font-size:15px;color:#FFD98A;margin-top:6px}
+
+.lw-left{flex-basis:100%;font:800 17px var(--display);color:#FFE79A;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -499,7 +514,7 @@ body{background:var(--paper);color:var(--ink)}
       <h3>Warm-up · Holiday talk · 5 min</h3>
       <div class="task"><b>Take a card and tell me.</b> A few sentences are enough.</div>
       <div id="d0" class="deck"></div>
-      <div class="ticks" data-n="5"></div>
+      <div class="ticks" data-n="7"></div>
 
       <h3>Task 1 · The song · 10 min</h3>
       <div class="task"><b>Listen at home before the lesson.</b> Olivia Rodrigo and Jacob Collier sing an old Christmas song:
@@ -542,7 +557,7 @@ body{background:var(--paper);color:var(--ink)}
       <div class="ticks" data-n="6"></div>
 
       <h3>Task 6 · Never have I ever · 5 min</h3>
-      <div class="task"><b>Take a card.</b> Did you do it? Say <i>I have!</i> and tell the story. If not, say <i>Never!</i></div>
+      <div class="task"><b>Take a card.</b> Have you done it? Say <i>I have!</i> and tell the story. If not, say <i>Never!</i></div>
       <div id="d6" class="deck"></div>
       <div class="ticks" data-n="8"></div>
 
@@ -567,7 +582,7 @@ body{background:var(--paper);color:var(--ink)}
       <div class="ticks" data-n="7"></div>
 
       <h3>Finale · Your 2027 wheel · 5 min</h3>
-      <div class="task"><b>Spin the wheel.</b> Read your message out loud. Do you like it? Say: <i>I want this!</i> Then spin again!</div>
+      <div class="task"><b>Spin the wheel. You have 3 spins.</b> Read each message out loud. Do you like it? Say: <i>I want this!</i></div>
       <div id="wheel1"></div>
 
     </div>
@@ -681,25 +696,25 @@ CH.cxe = { mode: 'learn', items: [
   { q: '🔔🛷 Bells and a sleigh. Which song is it?', o: ['Jingle Bells', 'Silent Night', 'Let It Snow'], why: 'Jingle Bells — «Звените, колокольчики»: колокольчики и сани.' },
   { q: '🌙🤫 A quiet night. Which song is it?', o: ['Silent Night', 'Jingle Bells', 'Last Christmas'], why: 'Silent Night — «Тихая ночь», ночь и тишина.' },
   { q: '❄️❄️❄️ Snow, snow, snow. Which song is it?', o: ['Let It Snow', 'Jingle Bells', 'Silent Night'], why: 'Let It Snow — «Пусть идёт снег».' },
-  { q: '🎁❤️ “I don’t want a lot. I want only you.” Which song is it?', o: ['All I Want for Christmas Is You', 'Last Christmas', 'Jingle Bells'], why: 'All I Want for Christmas Is You — песня Mariah Carey: на Рождество мне нужен только ты.' },
-  { q: '❤️🎁➡️💔 A gift last year, a sad story now. Which song is it?', o: ['Last Christmas', 'Silent Night', 'Let It Snow'], why: 'Last Christmas — песня группы Wham!: в прошлое Рождество я подарил тебе сердце.' },
+  { q: '🎁❤️ No big presents, only one special person. Which song is it?', o: ['All I Want for Christmas Is You', 'Last Christmas', 'Jingle Bells'], why: 'All I Want for Christmas Is You — рождественская песня Mariah Carey.' },
+  { q: '❤️🎁➡️💔 A gift last year, a sad story now. Which song is it?', o: ['Last Christmas', 'Silent Night', 'Let It Snow'], why: 'Last Christmas — песня группы Wham! о грустной любви.' },
   { q: '🎅📞 “Santa, tell me…” Which song is it?', o: ['Santa Tell Me', 'Jingle Bells', 'Silent Night'], why: 'Santa Tell Me — песня Ariana Grande.' },
   { q: '🎄🎸💃 A party around the tree. Which song is it?', o: ['Rockin’ Around the Christmas Tree', 'Silent Night', 'Last Christmas'], why: 'Rockin’ Around the Christmas Tree — весёлая песня про танцы вокруг ёлки.' },
-  { q: '🏠🎄🎶 “I’ll be there… in my dreams.” Which song is it?', o: ['I’ll Be Home for Christmas', 'Jingle Bells', 'Let It Snow'], why: 'I’ll Be Home for Christmas — песня нашего урока: на Рождество я буду дома.' }
+  { q: '🏠🎄🎶 A person far away thinks about home. Which song is it?', o: ['I’ll Be Home for Christmas', 'Jingle Bells', 'Let It Snow'], why: 'I’ll Be Home for Christmas — песня нашего урока, она о доме на Рождество.' }
 ]};
 
 /* ---------- карточки: тяни и рассказывай ---------- */
 var DECK = {
   d0: { lead: 'Tell me…', cards: [
-    { e: '🎆', t: 'what you will do on New Year’s Eve' },
-    { e: '🎁', t: 'one present you want this year' },
     { e: '🍽️', t: 'your favourite holiday food' },
-    { e: '🏠', t: 'who will be at your home on New Year’s Eve' },
+    { e: '🎬', t: 'a film you always watch in winter' },
+    { e: '🧦', t: 'a family tradition you like' },
+    { e: '🌟', t: 'one thing you want to do in January' },
     { e: '🎶', t: 'the song you hear everywhere this month' },
     { e: '📸', t: 'the best photo on your phone from this year' },
     { e: '😴', t: 'your perfect day off' }
   ]},
-  d3: { lead: 'Describe it. Don’t say:', cards: [
+  d3: { lead: 'Describe:', cards: [
     { e: '🎤', t: 'a concert', n: 'Don’t say: sing, music, ticket' },
     { e: '🤳', t: 'a selfie', n: 'Don’t say: photo, phone, face' },
     { e: '🎧', t: 'headphones', n: 'Don’t say: music, ears, listen' },
@@ -752,6 +767,7 @@ function initDeck(id){
   box.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act="next"]'), d = DECK[id];
     if (!b || !box.contains(b)) return;
+    var now = Date.now(); if (box._t && now - box._t < 300) return; box._t = now;   /* быстрый двойной тап не пропускает карточку */
     if (d.pos >= d.order.length - 1){ buildDeck(id); return; }
     d.pos++;
     var k = d.cards[d.order[d.pos]], card = box.querySelector('.dcard');
@@ -785,6 +801,7 @@ var WHEEL = { items: [
   'Your friends will plan a surprise party for you. It will be the best party ever!',
   'You will find money in an old jacket. Time to buy concert tickets!'
 ]};
+var MAXSPINS = 3;   /* на уроке у колеса всего 3 попытки */
 var WH = { rot: 0, seen: [], cur: null, open: false }, SPIN = false;
 var WBELL = '<path d="M0-20C-13-20-14-5-16 7-17 13-22 15-22 19H22C22 15 17 13 16 7 14-5 13-20 0-20Z" fill="url(#lwGold)"/><path d="M-9-9C-11-3-11 3-12 10" fill="none" stroke="#FFF7D6" stroke-width="3" stroke-linecap="round"/><circle cy="22" r="5" fill="#A86E10"/>';
 function wheelBells(side){
@@ -804,7 +821,7 @@ function buildWheel(id){
   var box = document.getElementById(id);
   if (!box) return;
   var items = WHEEL.items, n = items.length, a = 360 / n, g = WH, r = Math.PI * a / 360;
-  var X = (184 * Math.sin(r)).toFixed(2), Y = (184 * Math.cos(r)).toFixed(2), done = g.seen.length >= n;
+  var X = (184 * Math.sin(r)).toFixed(2), Y = (184 * Math.cos(r)).toFixed(2), done = g.seen.length >= MAXSPINS;
   var sect = ['#B3262E', '#F6E9CF', '#1F6048'], shut = ['#F6E9CF', '#B3262E', '#F2B632'], slat = ['#D9C7A2', '#8E1A22', '#B97F14'];
   var h = '<div class="ls-wheel" data-wheel="' + id + '">' + wheelLights() + wheelBells('l') + wheelBells('r') +
     '<svg class="lw-drift" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C130 4 250 18 380 36S640 8 760 22 860 34 900 26V64H0Z" fill="#C9DAF5"/><path d="M0 50C160 28 300 34 450 48S720 34 900 46V64H0Z" fill="#fff"/></svg>' +
@@ -822,7 +839,7 @@ function buildWheel(id){
       '<path d="M-33 34C-33 28-20 31-12 30S8 31 16 29 33 28 33 34V39H-33Z" fill="#fff"/></g></g>';
   });
   h += '</g><circle r="34" fill="url(#lwGold)"/><path d="M0-25 6-9 23-8 10 3 15 20 0 10-15 20-10 3-23-8-6-9Z" fill="#fff"/></svg></div>' +
-    '<div class="lw-go">' + (done ? '<button class="btn ghost" type="button" data-lswreset="1">↺ Close all the windows</button>' : '<button class="spin" type="button" data-lswheel="1"' + (SPIN ? ' disabled' : '') + '>Spin the wheel</button>') +
+    '<div class="lw-go">' + (done ? '<span class="lw-left">All 3 spins are used!</span>' : '<span class="lw-left">Spins left: ' + (MAXSPINS - g.seen.length) + '</span>') + (done ? '<button class="btn ghost" type="button" data-lswreset="1">↺ Close all the windows</button>' : '<button class="spin" type="button" data-lswheel="1"' + (SPIN ? ' disabled' : '') + '>Spin the wheel</button>') +
     (g.cur != null ? '<button class="btn ghost" type="button" data-lswopen="1">Read number ' + (g.cur + 1) + ' again</button>' : '') + '</div>';
   if (g.open) h += '<div class="lw-show"><div class="lw-card"><div class="lw-in" role="status"><b>Number ' + (g.cur + 1) + ' · 2027</b><p>' + items[g.cur] + '</p></div><i class="lw-sh l"></i><i class="lw-sh r"></i></div><button class="btn ghost" type="button" data-lswclose="1">Back to the wheel</button></div>';
   box.innerHTML = h + '</div>';
@@ -837,7 +854,7 @@ function wheelReveal(id){
 function wheelSpin(id){
   var n = WHEEL.items.length, a = 360 / n, g = WH, pool = [];
   for (var j = 0; j < n; j++) if (g.seen.indexOf(j) < 0) pool.push(j);
-  if (SPIN || g.open || !pool.length) return;
+  if (SPIN || g.open || !pool.length || g.seen.length >= MAXSPINS) return;
   var win = pool[Math.floor(Math.random() * pool.length)], from = g.rot;
   /* останавливается не у границы сектора: спорить, что выпало, не придётся */
   var to = from + 2160 + (((-win * a + (Math.random() - .5) * a * .6 - from) % 360) + 360) % 360;
