@@ -497,8 +497,6 @@ body{background:var(--paper);color:var(--ink)}
         <div><div class="kicker">Holiday lesson</div><h2>Christmas · Second Edition</h2></div>
         <span class="time">48 min</span>
       </div>
-      <p class="teacher">Tap any phrase to hear it.</p>
-
       <h3>Warm-up · Compare it! · 6 min</h3>
       <div class="task"><b>Tap the right form.</b> Christmas edition. A wrong tap shows you why.</div>
       <div id="cx1"></div>
@@ -660,7 +658,7 @@ function initChoice(id){
       return;
     }
     row.classList.add('done');
-    if (b === good && !row.querySelector('.opt.no')) c.right++;   /* очко — только с первой попытки */
+    if (b === good){ if (!row.querySelector('.opt.no')) c.right++; }   /* очко — только с первой попытки */
     else b.classList.add('no');
     good.classList.add('ok');
     if (gap) gap.textContent = it.o[0];
@@ -784,9 +782,9 @@ function initMem(id){
       a.classList.add('got'); b.classList.add('got'); memSt.found++;
       if (sc) sc.textContent = memSt.found === MEM.pairs.length ? '🎉 All pairs in ' + memSt.moves + ' moves!' : 'Moves: ' + memSt.moves;
     } else {
-      memSt.lock = true;
+      memSt.lock = true; var st = memSt;
       if (sc) sc.textContent = 'Moves: ' + memSt.moves;
-      setTimeout(function () { a.classList.remove('up'); b.classList.remove('up'); memSt.lock = false; }, 900);
+      setTimeout(function () { a.classList.remove('up'); b.classList.remove('up'); st.lock = false; }, 900);
     }
   });
 }
