@@ -19,6 +19,15 @@
 
 window.LESSONS = [
   {
+    id: 'xmas2',
+    title: 'Christmas · Second Edition',
+    sub: 'Games, a song and the 2027 wheel',
+    emoji: '🔔',
+    file: 'lesson-xmas2.html',
+    date: '28 Dec',
+    heads: '.section > h3'
+  },
+  {
     id: 'less',
     title: 'Olivia Rodrigo · less',
     sub: 'Song lesson · memories, feelings, talking',

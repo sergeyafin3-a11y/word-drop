@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas · Second Edition</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;900&family=Karla:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<style>
+
+:root{
+  --ink:#171320; --muted:#6B6379; --line:#E7DFEC; --white:#fff; --paper:#F7F3F9;
+  --accent:#D6246E; --accent-soft:#FCE4EF;
+  --grad:linear-gradient(140deg,#2A0F33 0%,#6B1B4E 45%,#D6246E 100%);
+  --display:'Archivo','Helvetica Neue',system-ui,sans-serif;
+  --hero:'Anton','Archivo',system-ui,sans-serif;
+  --body:'Karla','Helvetica Neue',system-ui,sans-serif;
+}
+/* у каждой главы свой цвет — урок листается как журнал */
+.t1{--accent:#D6246E;--accent-soft:#FCE4EF;--grad:linear-gradient(140deg,#2A0F33,#6B1B4E 45%,#D6246E)}
+.t2{--accent:#2456C6;--accent-soft:#E2EAFB;--grad:linear-gradient(140deg,#0E1B3F,#23408F 45%,#2F7BE0)}
+.t3{--accent:#DC5A26;--accent-soft:#FCE8DE;--grad:linear-gradient(140deg,#3A1408,#8C3413 45%,#E2742F)}
+.t4{--accent:#7A34C8;--accent-soft:#EEE3FB;--grad:linear-gradient(140deg,#230C3D,#5A1F94 45%,#9A4FE0)}
+.t5{--accent:#0F7355;--accent-soft:#DAF0E7;--grad:linear-gradient(140deg,#06251C,#0E5E46 45%,#1E9B72)}
+.t6{--accent:#B3123C;--accent-soft:#FCE1E8;--grad:linear-gradient(140deg,#2E0310,#7C0A28 45%,#D1274F)}
+.t8{--accent:#B7791F;--accent-soft:#FBF0D8;--grad:linear-gradient(140deg,#2E1A02,#7A4B08 45%,#D99A1E)}
+.t7{--accent:#0E6E82;--accent-soft:#DDF1F6;--grad:linear-gradient(140deg,#03222A,#0A5263 45%,#1498B4)}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;line-height:1.05}
+h1{font-family:var(--hero);font-size:clamp(40px,9.5vw,78px);font-weight:400;
+  text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+h2{font-family:var(--display);font-size:clamp(25px,5.2vw,37px);font-weight:900;
+  letter-spacing:-.02em;color:var(--accent)}
+h3{font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.01em;margin:22px 0 10px}
+h4{font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.wrap{max-width:1080px;margin:0 auto;padding:14px}
+
+.topnav{position:sticky;top:0;z-index:20;background:rgba(247,243,249,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:0 -14px 14px;padding:10px 14px}
+.navrow{max-width:1080px;margin:auto;display:flex;gap:8px;overflow:auto;scrollbar-width:none}
+.navrow::-webkit-scrollbar{display:none}
+.navbtn{white-space:nowrap;border:1px solid var(--line);background:var(--white);color:var(--ink);
+  padding:10px 16px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;
+  font-family:var(--body);transition:transform .12s ease}
+.navbtn:hover{transform:translateY(-1px)}
+.navbtn.active{color:#fff;border-color:transparent}
+
+.hero{position:relative;border-radius:28px;overflow:hidden;padding:44px 26px 34px;color:#fff;
+  background:linear-gradient(140deg, rgba(26,6,34,.94) 0%, rgba(107,27,78,.82) 45%, rgba(214,36,110,.62) 100%),
+    url('city-four.jpg') center/cover no-repeat}
+.hero .kicker{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:#FFD0E4}
+.hero h1{margin:12px 0 16px;color:#fff}
+.hero p{max-width:34ch;color:#FCE7F2;font-size:18px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero .chips span{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.34);
+  border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700}
+.hero .glow{position:absolute;right:-60px;bottom:-70px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,#FFB6D5 0%,transparent 65%);opacity:.5}
+
+.poster{margin:18px auto;max-width:470px}
+.poster img{width:100%;display:block;aspect-ratio:736/946;border-radius:20px;border:1px solid var(--line)}
+.poster .pcap{margin-top:12px;font-family:var(--display);font-weight:700;font-size:16.5px;
+  line-height:1.4;text-align:center}
+.banner{position:relative;border-radius:22px;overflow:hidden;margin:18px 0}
+.banner img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.banner .cap{position:absolute;left:0;right:0;bottom:0;padding:16px;color:#fff;
+  background:linear-gradient(transparent,rgba(18,6,24,.9));font-family:var(--display);
+  font-size:clamp(17px,3.4vw,24px);font-weight:800;letter-spacing:-.01em;line-height:1.2}
+
+.section{background:var(--white);border:1px solid var(--line);border-radius:24px;
+  padding:26px;margin:18px 0;box-shadow:0 10px 30px rgba(60,20,70,.07)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:16px;padding-bottom:12px;border-bottom:3px solid var(--accent)}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.time{font-size:13px;font-weight:800;color:#fff;background:var(--accent);padding:6px 12px;border-radius:999px}
+.teacher{color:var(--muted);font-size:15.5px;background:var(--accent-soft);border-radius:16px;
+  padding:13px 15px;border-left:4px solid var(--accent)}
+
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+.who{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--white);
+  transition:transform .14s ease,box-shadow .14s ease}
+.who:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(60,20,70,.14)}
+.who img{aspect-ratio:3/4;object-fit:cover;width:100%;object-position:50% 22%}
+.who img.top{object-position:50% 8%}
+.who .body{padding:14px 15px}
+.who h4{font-size:21px;margin-bottom:2px;letter-spacing:-.015em}
+.who .job{color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.who p{font-size:15px;margin:6px 0 0;color:var(--muted)}
+
+.match{margin-top:8px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px;min-height:44px}
+.chip{background:var(--accent-soft);border:1px solid transparent;border-radius:999px;padding:10px 14px;
+  font-weight:800;font-size:15px;cursor:pointer;font-family:var(--body);color:var(--ink);
+  transition:transform .1s ease}
+.chip:hover{transform:translateY(-1px)}
+.bank .chip:nth-child(4n+2){background:#E2EAFB}
+.bank .chip:nth-child(4n+3){background:#FCE8DE}
+.bank .chip:nth-child(4n+4){background:#DAF0E7}
+.chip.sel{background:var(--accent);color:#fff}
+.chip.ok{background:#DAF0E7;color:#0F7355}
+.chip.no{background:#FBE0E4;color:#C2323F}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.slot{border:2px dashed var(--line);border-radius:20px;padding:13px;min-height:118px;cursor:pointer;
+  background:#FCFAFD}
+.slot.armed{border-color:var(--accent);background:var(--accent-soft)}
+.slot h4{font-size:18px;margin-bottom:8px;color:var(--accent)}
+.slot .in{display:flex;flex-wrap:wrap;gap:7px}
+.row-btn{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.score{font-weight:800;color:var(--accent);align-self:center}
+
+.grid{display:grid;gap:14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.card{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--white)}
+.card h4{font-size:18px;margin-bottom:3px;color:var(--accent)}
+.card .ru{color:var(--muted);font-size:15px}
+.phrase{background:var(--accent-soft);border-radius:14px;padding:11px 13px;margin-top:9px;font-weight:700}
+.speak{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:7px 11px;
+  font-weight:800;cursor:pointer;font-family:var(--body);font-size:14px}
+.speak:hover{filter:brightness(1.1)}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.wordbank span{border-radius:999px;padding:9px 13px;font-weight:800;font-size:15px;background:var(--accent-soft)}
+.wordbank span:nth-child(4n+2){background:#E2EAFB}
+.wordbank span:nth-child(4n+3){background:#FCE8DE}
+.wordbank span:nth-child(4n+4){background:#FBF0D8}
+
+.gram{border-radius:24px;padding:24px;background:var(--grad);color:#fff;margin:18px 0}
+.gram h3{color:#fff;margin:0 0 10px;font-size:22px;letter-spacing:-.01em}
+.gram table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15.5px}
+.gram td{padding:9px 10px 9px 0;border-bottom:1px solid rgba(255,255,255,.2);vertical-align:top}
+.gram td:first-child{font-weight:800;color:#FFD9EA;white-space:nowrap}
+.gram .ex{font-family:var(--display);font-weight:700;font-size:17.5px;margin-top:14px;color:#fff;opacity:.95}
+
+.task{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:0 18px 18px 0;
+  padding:14px 16px;margin:16px 0;font-weight:600}
+.task b{color:var(--accent);font-family:var(--display);font-weight:900;font-size:16.5px;
+  text-transform:uppercase;letter-spacing:.04em}
+.qrow{padding:12px 0;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+.qrow:first-child{border-top:0}
+.qn{font-family:var(--display);font-weight:900;color:var(--accent);min-width:22px;font-size:17px}
+.btn{border:0;background:var(--ink);color:#fff;border-radius:14px;padding:11px 16px;font-weight:800;
+  cursor:pointer;font-family:var(--body);font-size:15px}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:var(--white);color:var(--accent);border:2px solid var(--accent)}
+.reveal{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;background:#E9F5EF;
+  border:1px solid #C6E3D6;color:#0F4733;font-weight:700}
+.reveal.on{display:block}
+.pair{display:grid;gap:10px;margin-top:10px}
+.line{background:var(--accent-soft);border-radius:16px;padding:12px 14px}
+.line b{color:var(--accent);font-family:var(--display);font-weight:800}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.check:first-of-type{border-top:0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.progress-wrap{height:10px;border-radius:999px;background:#EDE6F2;overflow:hidden;margin:12px 0}
+.progress{height:100%;width:0;background:var(--grad);transition:width .2s}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:12px}
+.role{border-radius:22px;padding:18px;color:#fff;background:var(--grad)}
+.role.b{background:linear-gradient(140deg,#0E1B3F,#23408F 45%,#2F7BE0)}
+.role h4{color:#fff;font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
+.role p{font-size:15px;margin:0;color:rgba(255,255,255,.92)}
+/* перетаскивание: порядок истории */
+.sortbox{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.sort-item{display:flex;align-items:center;gap:11px;background:var(--white);border:2px solid var(--line);
+  border-radius:16px;padding:13px;font-weight:600;touch-action:pan-y;user-select:none}
+.sort-item .grip{color:var(--accent);font-size:22px;line-height:1;flex:0 0 auto;cursor:grab;
+  touch-action:none;display:flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;margin:-9px -6px -9px -9px;border-radius:12px}
+.sort-item.dragging{cursor:grabbing;border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:0 12px 26px rgba(40,10,50,.2)}
+.sort-item.ok{border-color:#2C7A5B}
+.sort-item.no{border-color:#C2323F}
+
+/* перетаскивание: слова в пропуски */
+.dbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px;min-height:46px}
+.dchip{background:var(--accent-soft);border:2px solid transparent;border-radius:999px;padding:12px 15px;
+  font-weight:800;font-size:15px;cursor:grab;touch-action:pan-y;user-select:none;font-family:var(--body)}
+.dchip.sel{background:var(--accent);color:#fff}
+.dchip.used{opacity:.22;pointer-events:none}
+.dchip.fly{position:fixed;z-index:99;pointer-events:none;background:var(--accent);color:#fff;
+  box-shadow:0 14px 28px rgba(30,10,40,.32);transform:translate(-50%,-50%)}
+.band{border-radius:16px;padding:13px 16px;margin:20px 0;font-family:var(--display);
+  font-weight:800;font-size:16px;line-height:1.4}
+.band.hw{background:#FFF3D6;border:1px solid #EFD28F;color:#6B4A05}
+/* поля, в которые ученик печатает ответ сам */
+.tline{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px;
+  font-weight:600;line-height:2.2;margin-bottom:10px}
+.tline .n{font-family:var(--display);font-weight:900;color:var(--accent);margin-right:8px}
+.tline .was{font-weight:800;color:#C2323F;text-decoration:underline wavy #C2323F 2px;
+  text-underline-offset:4px}
+.ti{font:inherit;font-weight:800;font-size:16px;color:var(--accent);background:#fff;
+  border:0;border-bottom:3px solid var(--accent);border-radius:8px 8px 0 0;padding:4px 8px;
+  width:9.5em;max-width:100%}
+.ti:focus{outline:3px solid var(--accent);outline-offset:3px}
+.ti.ok{border-color:#2C7A5B;color:#2C7A5B}
+.ti.no{border-color:#C2323F;color:#C2323F}
+.ts{font:inherit;font-weight:800;font-size:16px;color:var(--accent);background:#fff;
+  border:2px solid var(--accent);border-radius:12px;padding:8px 10px;max-width:100%}
+.ts.ok{border-color:#2C7A5B;color:#2C7A5B}
+.ts.no{border-color:#C2323F;color:#C2323F}
+/* объяснение показывается только если ответ неверный */
+.why{display:none;margin-top:8px;padding:10px 12px;border-radius:12px;background:#FDE8EC;
+  color:#8C1F2B;font-weight:700;font-size:15px;line-height:1.45}
+.why.on{display:block}
+.dlines{display:flex;flex-direction:column;gap:10px}
+.dline{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:13px;font-weight:600}
+.gap{display:inline-block;min-width:112px;min-height:32px;line-height:30px;vertical-align:middle;
+  border-bottom:3px solid var(--accent);text-align:center;font-weight:800;color:var(--accent);
+  padding:0 8px;cursor:pointer;border-radius:8px 8px 0 0}
+.gap.over{background:var(--accent-soft);outline:3px solid var(--accent);outline-offset:4px}
+.gap.ok{border-color:#2C7A5B;color:#2C7A5B}
+.gap.no{border-color:#C2323F;color:#C2323F}
+.ticks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.tlab{font-family:var(--display);font-weight:800;font-size:15px;color:var(--muted);margin-right:4px}
+.tick{width:42px;height:42px;border-radius:13px;border:2px solid var(--line);background:#fff;
+  font-family:var(--display);font-weight:900;font-size:16px;color:var(--muted);cursor:pointer}
+.tick.on{background:#2C7A5B;border-color:#2C7A5B;color:#fff}
+.tscore{font-weight:800;color:var(--accent);margin-left:8px;font-size:17px}
+.fpic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sline{background:var(--white);border:1px solid var(--line);border-radius:18px;
+  padding:14px;margin-bottom:12px}
+.sline.done{border-color:#2C7A5B}
+.stext{font-weight:600;line-height:1.6;font-size:16.5px}
+.stext .sgap{display:inline-block;min-width:92px;border-bottom:3px solid var(--accent);
+  text-align:center;font-weight:900;color:var(--accent);padding:0 6px}
+.sopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opt{background:var(--accent-soft);border:2px solid transparent;border-radius:999px;
+  padding:11px 15px;font-weight:800;font-size:15px;font-family:var(--body);cursor:pointer}
+.opt.ok{background:#2C7A5B;color:#fff}
+.opt.no{background:#FDE8EC;border-color:#C2323F;color:#8C1F2B}
+.opt.off{opacity:.35;pointer-events:none}
+.fwords{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fwords span{border-radius:999px;padding:6px 10px;font-weight:800;font-size:13.5px;
+  background:var(--accent-soft)}
+.fwords span:nth-child(3n+2){background:#E2EAFB}
+.fwords span:nth-child(3n+3){background:#FBF0D8}
+.fcards{display:grid;gap:14px;margin:14px 0}
+@media(min-width:720px){.fcards{grid-template-columns:1fr 1fr}}
+.fcard{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--white);
+  box-shadow:0 10px 26px rgba(30,10,40,.07)}
+.fscene{background:var(--accent-soft);padding:22px 16px;text-align:center;font-size:34px;letter-spacing:5px}
+.fbody{padding:14px 16px}
+.flabel{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;
+  padding:7px 13px;font-family:var(--display);font-weight:900;font-size:15px;margin-bottom:9px}
+.fsit{font-weight:600;line-height:1.5}
+.fcard .ru{color:var(--muted);font-size:14px;font-weight:700;margin-top:12px}
+.credits{color:var(--muted);font-size:13px;line-height:1.5;padding:18px 4px 34px}
+.lesson{display:none}
+.lesson.active{display:block}
+/* квиз по сериалу: тык — и сразу видно, верно или нет */
+.qzbar{display:flex;justify-content:space-between;align-items:center;
+  gap:10px;background:var(--accent);color:#fff;border-radius:999px;padding:9px 9px 9px 18px;
+  font-weight:800;margin:16px 0;box-shadow:0 8px 20px rgba(60,30,0,.18)}
+.qzbar .btn{background:#fff;color:var(--accent);padding:7px 13px;border-radius:999px;font-size:14px}
+.qzgrid{display:grid;gap:12px}
+@media(min-width:720px){.qzgrid{grid-template-columns:1fr 1fr}}
+.qz{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--white);
+  box-shadow:0 8px 22px rgba(30,10,40,.06)}
+.qz.done{border-color:var(--accent)}
+.qz .fpic{aspect-ratio:16/8}
+.qz .fpic.face{aspect-ratio:4/3;object-position:50% 18%}
+.qzb{padding:13px 15px 15px}
+.qzhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.qzn{font-family:var(--hero);font-size:30px;color:var(--accent);line-height:1}
+.qzhint{font-size:13px;font-weight:800;background:var(--accent-soft);border-radius:999px;padding:5px 10px}
+.qzq{font-weight:700;font-size:17.5px;line-height:1.4}
+.qzphrase{margin-top:11px;background:#FBF0D8;border-radius:12px;padding:8px 11px;font-size:15px;font-weight:600}
+.qzphrase b{color:var(--accent)}
+.qz:not(.done) .qzphrase{display:none}   /* фраза открывается после ответа, иначе она подсказка */
+.qztell{margin-top:11px;font-weight:700;font-size:15px;color:var(--muted)}
+.qzround{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:26px;
+  letter-spacing:.01em;color:var(--accent);margin:26px 0 10px}
+@media(prefers-reduced-motion:reduce){.who,.chip,.navbtn{transition:none}}
+@media(max-width:800px){
+  .wrap{padding:10px}
+  .gram td:first-child{white-space:normal}
+  .ti{width:100%;max-width:18em}
+  .tline{line-height:1.95}
+  .topnav{margin:0 -10px 12px;padding:9px 10px}
+  .hero{padding:32px 20px 26px;border-radius:22px}
+  .section{padding:18px;border-radius:20px}
+  .gram{padding:18px;border-radius:20px}
+  .banner img{aspect-ratio:16/10}
+}
+/* ---- общее для новых уроков ---- */
+.hero h1{font-size:clamp(46px,11vw,88px)}
+.phrase{cursor:pointer;padding:9px 12px;margin-top:7px}
+.phrase .en::after{content:" 🔊";font-size:12px;opacity:.45}
+.phrase .ru{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:1px}
+.phrase:active{filter:brightness(.95)}
+.vgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.vcard{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--white)}
+.vcard h4{font-size:18px;color:var(--accent);margin-bottom:4px}
+.vcard .ex{color:var(--muted);font-size:14.5px;margin-top:6px}
+.chat{display:flex;flex-direction:column;gap:8px;background:#EFEAF3;border-radius:22px;padding:14px;margin:14px 0}
+.msg{max-width:82%;background:#fff;border-radius:18px 18px 18px 4px;padding:8px 12px;font-weight:600;font-size:15.5px;
+  box-shadow:0 2px 6px rgba(30,10,40,.06)}
+.msg b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-radius:18px 18px 4px 18px}
+.msg.me b{color:#fff;opacity:.85}
+.msg .t{font-size:11.5px;opacity:.6;font-weight:700;margin-left:6px}
+.chq .qzhint{display:none}
+.say-tip{font-size:13px;color:var(--muted);font-weight:700;margin:-4px 0 10px}
+.invite{display:flex;gap:12px;align-items:flex-start}
+.invite .ic{font-size:24px;line-height:1.2;flex:0 0 auto}
+.slang td:first-child{white-space:nowrap}
+.cast.mini{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.cast.mini .who{display:flex;align-items:stretch}
+.cast.mini .fscene{flex:0 0 66px;padding:0;display:flex;align-items:center;justify-content:center;font-size:30px;letter-spacing:0}
+.cast.mini .body{padding:10px 13px}
+.cast.mini h4{font-size:18px}
+.cast.mini p{margin-top:2px;font-size:14.5px}
+  --accent:#D4678F;--accent-soft:#2A2035;--fill:#A8345F;
+  --grad:linear-gradient(140deg,#0C0912 0%,#2B1B3F 50%,#6B2A4C 100%)}
+body{background:var(--paper);color:var(--ink)}
+.navrow .navbtn.active{background:#6B2A4C}
+/* правило сравнения: карточки с картинками */
+.gram .gl{color:#fff;font-size:16.5px;margin:6px 0}
+/* спокойные таблички: превосходная степень */
+.gram td small{font-weight:600;color:#F2C4D6;opacity:.9}
+/* Lesson 2: скажи по-английски */
+.sayw{display:grid;gap:10px;margin:12px 0}
+.sayw .srow{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--white);display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
+.sayw .sru{font-weight:700}
+.sayw .btn{padding:8px 16px;min-height:0}
+.sayw .sen{grid-column:1/-1;display:none;font-family:var(--display);font-weight:600;color:var(--ink);font-size:18px;cursor:pointer}
+.sayw .sen b{font-weight:900;color:var(--accent)}
+.sayw .srow.on .sen{display:block}
+.topnav{background:rgba(16,13,22,.94)}
+/* шапка: размытый мост на фоне, Оливия справа, лёгкий дождь */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#0D0A14;min-height:380px}
+.hero::before{content:"";position:absolute;inset:-26px;z-index:0;background:url('dk-bridge.jpg') center/cover no-repeat;
+  filter:blur(6px) brightness(.85) saturate(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(10,8,20,.7) 0%,rgba(10,8,20,.3) 55%,rgba(10,8,20,.05) 100%),
+             linear-gradient(0deg,rgba(10,8,20,.55) 0%,transparent 40%)}
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.hero > .kicker,.hero > h1,.hero > p,.hero > .chips{position:relative;z-index:3}
+.hero .glow{display:none}
+.hero h1{font-size:clamp(84px,25vw,170px);text-transform:none;letter-spacing:.01em;line-height:.9;
+  text-shadow:0 2px 16px rgba(0,0,0,.65);margin:10px 0 14px}
+.hero .kicker{color:#D9B8E6}
+.hero p{color:#F0E8F6;text-shadow:0 1px 8px rgba(0,0,0,.85);max-width:21ch;font-size:17.5px}
+.hero .chips span{text-shadow:0 1px 4px rgba(0,0,0,.6);background:rgba(10,8,20,.5);border-color:rgba(255,255,255,.28)}
+@media(min-width:720px){.hero p{max-width:34ch}.hero-ph{right:2%}}
+.rain{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.rain i{position:absolute;top:-40px;width:1.5px;height:20px;border-radius:2px;
+  background:linear-gradient(transparent,rgba(195,208,255,.6));transform:rotate(14deg);animation:drop linear infinite}
+@keyframes drop{to{transform:translate(-70px,560px) rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){.rain{display:none}}
+/* тёмная тема: то, что в вёрстке урока было светлым */
+.time{background:var(--fill)}
+.btn{background:var(--fill);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--fill)}
+.tick{background:var(--accent-soft);color:var(--ink)}
+.opt{color:var(--ink)}
+.opt.no{background:#3A1B2A;border-color:#D1274F;color:#FFB3C6}
+.why{background:#3A1B2A;color:#FFB3C6}
+.wordbank span,.wordbank span:nth-child(n){background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+.band.hw{background:#2E2411;border:1px solid #6B5320;color:#F3D58A}
+.gram td:first-child{color:#F2C4D6}
+/* размытые полосы с местами из песни */
+.mood{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;margin:20px 0;min-height:150px;display:flex;align-items:flex-end}
+.mood::before{content:"";position:absolute;inset:-14px;z-index:-2;background:var(--bg) center/cover no-repeat;filter:blur(3px) brightness(.62) saturate(.9)}
+.mood::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,8,20,.7),rgba(10,8,20,.1))}
+.mood p{margin:0;padding:18px;color:#fff;font-family:var(--display);font-weight:800;font-size:clamp(18px,4.2vw,26px);
+  line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+/* разминка: соедини пары */
+.mtch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.mcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mbtn{border:2px solid var(--line);background:var(--accent-soft);border-radius:14px;padding:11px 8px;min-height:50px;
+  font:800 15px/1.25 var(--body);color:var(--ink);cursor:pointer;text-align:center;overflow-wrap:anywhere}
+.mbtn.sel{border-color:var(--accent);background:#3A2646;color:#fff}
+.mbtn.ok{border-color:#2C7A5B;background:#173D31;color:#8EE0BE;pointer-events:none}
+.mbtn.no{border-color:#D1274F;background:#3A1B2A;color:#FFB3C6;animation:shk .3s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.mbtn.no{animation:none}}
+/* прослушивание: какие слова слышишь */
+.hear .hchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.hchip{border:2px solid var(--line);background:var(--accent-soft);border-radius:999px;padding:9px 15px;
+  font:800 16px/1.1 var(--body);color:var(--ink);cursor:pointer}
+.hchip.on{border-color:var(--accent);background:#3A2646;color:#fff}
+.hchip.ok{border-color:#2C7A5B;background:#173D31;color:#8EE0BE}
+.hchip.no{border-color:#D1274F;background:#3A1B2A;color:#FFB3C6;text-decoration:line-through}
+.hchip.miss{border:2px dashed #2C7A5B;color:#8EE0BE}
+/* фото */
+.pics{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:12px 0}
+.pic{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--white)}
+.pic img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
+.pic figcaption{padding:9px 12px;font-weight:800;font-size:15px}
+.pic figcaption b{display:inline-block;background:var(--fill);color:#fff;border-radius:999px;min-width:24px;height:24px;line-height:24px;text-align:center;margin-right:6px;font-size:13px}
+/* части песни и словарь-справочник */
+.sec{border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0;background:var(--white)}
+.stag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:#fff;background:var(--fill);border-radius:999px;padding:4px 11px}
+.sec h4{margin:9px 0 4px}
+.gist{margin:0 0 6px;font-weight:600}
+.hchip .t{display:block}
+.hchip small{display:block;font-weight:700;font-size:12.5px;opacity:.9;margin-top:3px}
+.hchip.no{text-decoration:none}
+.hchip.no .t{text-decoration:line-through}
+.srev{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--accent-soft);font-weight:700;line-height:1.45}
+.sec.open .srev{display:block}
+.wbank{margin:14px 0}
+.wbank summary{cursor:pointer;font-weight:800;padding:12px 14px;border-radius:14px;background:var(--accent-soft);list-style:none}
+.wbank summary::-webkit-details-marker{display:none}
+.wbank[open] summary{margin-bottom:12px}
+/* чтение */
+.article{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px 18px 8px;font-size:17.5px;line-height:1.7}
+.article h4{font-family:var(--hero);font-weight:400;text-transform:uppercase;font-size:28px;color:var(--accent);margin-bottom:8px}
+.article mark{background:rgba(212,103,143,.28);border-radius:5px;padding:0 3px;font-weight:700;color:inherit}
+.article p{margin-bottom:14px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 14px;margin:12px 0;
+  background:var(--accent-soft);border-radius:18px;padding:14px 16px;font-size:15px}
+.gloss b{color:var(--accent)}
+.video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;margin:14px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ===== Christmas · Second Edition: ночь, золото, красный ===== */
+:root{--ink:#F6EFDD;--muted:#AEB8DA;--line:#33447A;--white:#15214A;--paper:#0B1533;
+  --accent:#F2B632;--accent-soft:#1F2E62;--fill:#B3262E;
+  --grad:linear-gradient(140deg,#0B1533 0%,#1F3A78 55%,#B3262E 130%)}
+body{background:var(--paper);color:var(--ink)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#0B1533;min-height:340px}
+.hero::before{content:"";position:absolute;inset:-20px;z-index:0;background:url('ny-lights.jpg') center/cover no-repeat;filter:blur(3px) brightness(.5) saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,rgba(11,21,51,.85) 0%,transparent 55%)}
+.hero > .kicker,.hero > h1,.hero > p,.hero > .chips{position:relative;z-index:3}
+.hero .glow{display:none}
+.hero .kicker{color:#FFD98A}
+.hero h1{font-size:clamp(52px,16vw,120px);line-height:.95;text-transform:none;letter-spacing:.01em;text-shadow:0 2px 16px rgba(0,0,0,.65);margin:10px 0 14px}
+.hero p{color:#FFF6E0;text-shadow:0 1px 8px rgba(0,0,0,.85);max-width:22ch;font-size:18px}
+.hero .chips span{text-shadow:0 1px 4px rgba(0,0,0,.6);background:rgba(11,21,51,.55);border-color:rgba(255,255,255,.3)}
+.snow{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-24px;color:#fff;font-style:normal;animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate(-40px,420px) rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+.time{background:var(--fill);color:#fff}
+.btn{background:var(--fill);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--fill)}
+.tick{background:var(--accent-soft);color:var(--ink)}
+.opt{color:var(--ink)}
+.opt.no{background:#3A1B2A;border-color:#D1274F;color:#FFB3C6}
+.why{background:#3A1B2A;color:#FFB3C6}
+.wordbank span,.wordbank span:nth-child(n){background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+.band.hw{background:#2E2411;border:1px solid #6B5320;color:#F3D58A}
+/* карточки: тяни и рассказывай */
+.deck{margin:12px 0}
+.dcard{border-radius:22px;padding:22px 18px;text-align:center;background:var(--grad);color:#fff;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid rgba(242,182,50,.45)}
+.dcard.idle{opacity:.85}
+.dcard .de{font-size:54px;line-height:1.1}
+.dcard small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#FFD98A}
+.dcard p{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(20px,5vw,28px);line-height:1.22;color:#fff}
+.dcard.flip{animation:dflip .45s ease}
+@keyframes dflip{from{transform:rotateX(80deg);opacity:.3}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.dcard.flip{animation:none}}
+/* мемори */
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media(min-width:560px){.mem{grid-template-columns:repeat(4,1fr)}}
+.mcard{position:relative;border:2px solid var(--line);border-radius:16px;aspect-ratio:1/1;min-height:86px;padding:4px;background:var(--accent-soft);color:var(--ink);cursor:pointer;font:inherit}
+.mcard .mb{font-size:34px}
+.mcard .mf{display:none;font-size:40px;line-height:1.1}
+.mcard .mf.word{font:800 15px/1.2 var(--display)}
+.mcard.up .mb,.mcard.got .mb{display:none}
+.mcard.up .mf,.mcard.got .mf{display:block}
+.mcard.up{border-color:var(--accent);background:#2A3C78}
+.mcard.got{border-color:#2C7A5B;background:#173D31;pointer-events:none}
+/* новогоднее колесо (из Lexicon Legend, PR 109) */
+.ls-wheel{position:relative;margin-top:14px;padding:92px 16px 74px;border-radius:24px;overflow:hidden;text-align:center;color:#FFF6E0;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 83% 31%,#fff,transparent),radial-gradient(1px 1px at 27% 48%,#fff,transparent),radial-gradient(1px 1px at 91% 56%,#fff,transparent),radial-gradient(1.5px 1.5px at 7% 66%,#fff,transparent),radial-gradient(ellipse at 50% 45%,#2B4A86 0,#14264F 55%,#0B1533 100%)}
+.lw-lights{position:absolute;top:0;left:0;width:100%;height:84px}.lw-lights .b{animation:lw-glow 2.4s ease-in-out infinite}.lw-lights .b:nth-child(3n){animation-delay:-.8s}.lw-lights .b:nth-child(3n+1){animation-delay:-1.6s}@keyframes lw-glow{0%,100%{opacity:1}50%{opacity:.35}}
+.lw-bell{position:absolute;top:34px;width:92px;height:104px;transform-origin:50% 0;animation:lw-swing 3.2s ease-in-out infinite}.lw-bell.l{left:2.5%}.lw-bell.r{right:2.5%;animation-delay:-1.6s}.ls-wheel.ring .lw-bell{animation-duration:.7s}@keyframes lw-swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.lw-drift{position:absolute;left:0;bottom:0;width:100%;height:64px;pointer-events:none}
+.lw-disc{position:relative;width:min(470px,100%);margin:0 auto}.lw-disc svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}.lw-disc .lw-ptr{position:absolute;z-index:1;top:-6%;left:50%;width:15%;margin-left:-7.5%;transform-origin:50% 8%}
+.lw-num{font:800 15px var(--display);text-anchor:middle}
+.lw-go{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin-top:20px}.lw-go .spin{border:0;border-radius:99px;padding:15px 34px;font:800 20px var(--display);color:#4A1206;background:linear-gradient(#FFE79A,#F2B632);box-shadow:0 6px 0 #A86E10,0 14px 24px rgba(0,0,0,.35);cursor:pointer}.lw-go .spin:active{transform:translateY(4px);box-shadow:0 2px 0 #A86E10}.lw-go .spin:disabled{opacity:.6;cursor:default}.lw-go .btn.ghost,.lw-show .btn.ghost{color:#FFF6E0;border-color:rgba(255,246,224,.5)}
+.lw-show{position:absolute;z-index:3;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:20px;background:rgba(8,15,38,.93);perspective:1400px}
+.lw-card{position:relative;box-sizing:border-box;width:min(520px,82%);min-height:340px;border:10px solid #FFF6E0;border-radius:50% 50% 10px 10px/34% 34% 3% 3%;box-shadow:0 0 90px rgba(255,205,96,.55);background:radial-gradient(ellipse at 50% 60%,#FFF9E6 0,#FFE6A6 70%,#FFCF6B 100%);transform-style:preserve-3d}
+.lw-card::after{content:'';position:absolute;left:-32px;right:-32px;bottom:-30px;height:24px;border-radius:14px 14px 6px 6px;background:linear-gradient(#fff,#DCE8FA)}
+.lw-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:320px;box-sizing:border-box;padding:64px 34px 30px;color:#43170C}.lw-in b{font:800 17px var(--display);color:#A3212B}.lw-in p{margin:0;color:#43170C;font-size:clamp(20px,3.2vw,29px);line-height:1.32;font-weight:650;text-wrap:balance}
+.lw-sh{position:absolute;top:0;bottom:0;width:50%;box-sizing:border-box;border:3px solid #7E1620;background:repeating-linear-gradient(#C5303B 0 16px,#A9232E 16px 20px);transition:transform 1.5s cubic-bezier(.3,.05,.25,1)}.lw-sh.l{left:0;border-radius:100% 0 0 0/34% 0 0 0;transform-origin:0 50%;transform:rotateY(-112deg)}.lw-sh.r{right:0;border-radius:0 100% 0 0/0 34% 0 0;transform-origin:100% 50%;transform:rotateY(112deg)}
+.lw-show.shut .lw-sh{transform:rotateY(0);transition:none}.lw-show .lw-in,.lw-show .btn.ghost{transition:opacity .7s .7s}.lw-show.shut .lw-in,.lw-show.shut .btn.ghost{opacity:0;transition:none}.lw-show .btn.ghost{font-size:17px}
+@media (max-width:560px){.ls-wheel{padding-left:8px;padding-right:8px}.lw-bell{width:62px;height:70px}.lw-in{padding:56px 18px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main id="lesson1" class="lesson active">
+    <div class="hero">
+      <div class="snow" id="snow"></div>
+      <div class="kicker">Holiday lesson · Second Edition</div>
+      <h1>Christmas</h1>
+      <p>Games, one song and a wheel that knows your 2027.</p>
+      <div class="chips"><span>games</span><span>a song</span><span>comparing</span><span>speaking</span></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div><div class="kicker">Holiday lesson</div><h2>Christmas · Second Edition</h2></div>
+        <span class="time">48 min</span>
+      </div>
+      <h3>Warm-up · Compare it! · 6 min</h3>
+      <div class="task"><b>Tap the right form.</b> Christmas edition. A wrong tap shows you why.</div>
+      <div id="cx1"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cx1')">Start again</button>
+        <span class="score" id="cx1-score"></span></div>
+
+      <h3>Task 1 · The song · 8 min</h3>
+      <div class="task"><b>Listen at home before the lesson.</b> Olivia Rodrigo and Jacob Collier sing an old Christmas song:
+        <i>“I’ll Be Home for Christmas”</i>. Your teacher sends it to you. Then do this.</div>
+      <div class="task"><b>Fill the gap.</b> Words and phrases from the song.</div>
+      <div id="cxs"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxs')">Start again</button>
+        <span class="score" id="cxs-score"></span></div>
+      <div class="pair">
+        <div class="line"><b>Home.</b> Where will you be on Christmas Eve? Who will be with you?</div>
+        <div class="line"><b>Feelings.</b> Is the song happy or sad? Why do you think so?</div>
+        <div class="line"><b>Voices.</b> Is it better with a band or with only voices? Why?</div>
+        <div class="line"><b>Best song.</b> What is the best Christmas or winter song for you?</div>
+      </div>
+      <div class="ticks" data-n="4"></div>
+
+      <h3>Task 2 · Guess the gift · 5 min</h3>
+      <div class="task"><b>What is it?</b> Read the clue and tap the gift.</div>
+      <div id="cx2"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cx2')">Start again</button>
+        <span class="score" id="cx2-score"></span></div>
+
+      <h3>Task 3 · Memory game · 5 min</h3>
+      <div class="task"><b>Find the pairs.</b> A picture and its word. When you find a pair, say a sentence with the word.</div>
+      <div id="mem1" class="mem"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildMem('mem1')">Play again</button>
+        <span class="score" id="mem1-score"></span></div>
+
+      <h3>Task 4 · Best and worst · 7 min</h3>
+      <div class="task"><b>Take a card and tell me.</b> Use: <i>The best … is … because …</i> or <i>The worst … was … because …</i></div>
+      <div id="d4" class="deck"></div>
+      <div class="ticks" data-n="8"></div>
+
+      <h3>Task 5 · Christmas or New Year? · 6 min</h3>
+      <div class="task"><b>Take a card and choose.</b> Use: <i>I think … is … than … because …</i></div>
+      <div id="d5" class="deck"></div>
+      <div class="ticks" data-n="7"></div>
+
+      <h3>Task 6 · Two truths and a lie · 6 min</h3>
+      <div class="task"><b>Say three sentences about your winter. Two are true. One is a lie.</b> Your teacher guesses which one is the lie. Then swap!</div>
+      <div class="pair">
+        <div class="line"><b>Example.</b> <i>Last winter I went to the mountains. I have a snowman at home. I got a new phone for Christmas.</i></div>
+      </div>
+      <div class="wordbank">
+        <span>Last winter I…</span><span>At Christmas I always…</span><span>I have never…</span>
+        <span>My best present was…</span><span>On New Year’s Eve I…</span>
+      </div>
+      <div class="ticks" data-n="3"></div>
+
+      <h3>Extra · Would you rather?</h3>
+      <div class="wordbank">
+        <span>go to your favourite singer’s concert or get a new phone?</span><span>spend Christmas at the sea or in the snow?</span>
+        <span>have a snowball fight or build a big snowman?</span><span>open presents first or give presents first?</span>
+        <span>eat only sweets or only pizza for a week?</span><span>travel to a new country at New Year or stay at home with friends?</span>
+        <span>meet your favourite singer or win a trip around the world?</span>
+      </div>
+      <div class="ticks" data-n="7"></div>
+
+      <h3>Finale · Your 2027 wheel · 5 min</h3>
+      <div class="task"><b>Spin the wheel.</b> Read your message out loud. Do you like it? Say: <i>I want this!</i> Then spin again!</div>
+      <div id="wheel1"></div>
+
+    </div>
+  </main>
+
+  <div class="credits">
+    Photo via Wikimedia Commons under a free licence: tree lights — epSos.de, CC BY 2.0.
+    The song — Olivia Rodrigo and Jacob Collier, a cappella cover (2025) of the classic Christmas song.
+    The lyrics are not printed here: listen to the song at home.
+  </div>
+</div>
+
+<script>
+/* ---------- озвучка ---------- */
+var voice = null;
+function pickVoice(){
+  var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  voice = vs.filter(function(v){ return /en-US|en-GB/.test(v.lang); })[0] || vs[0] || null;
+}
+if (window.speechSynthesis){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text){
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  if (voice) u.voice = voice;
+  u.rate = .95;
+  speechSynthesis.speak(u);
+}
+
+/* устное задание проверяет преподаватель: отмечает верные ответы и видит счёт */
+function buildTicks(){
+  document.querySelectorAll('.ticks').forEach(function(box){
+    var n = parseInt(box.dataset.n, 10) || 0;
+    if (!n || box.dataset.ready) return;
+    var h = '<span class="tlab">Score</span>';
+    for (var i = 1; i <= n; i++) h += '<button class="tick" type="button">' + i + '</button>';
+    box.innerHTML = h + '<span class="tscore">0 / ' + n + '</span>';
+    box.dataset.ready = '1';
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.tick');
+      if (!b) return;
+      b.classList.toggle('on');
+      box.querySelector('.tscore').textContent =
+        box.querySelectorAll('.tick.on').length + ' / ' + n;
+    });
+  });
+}
+
+/* ---------- выбор ответа: learn — ошибка объясняет и даёт ещё попытку; quiz — одна попытка ---------- */
+var CH = {};
+function chShuffle(a){
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function chScore(id){
+  var c = CH[id], s = document.getElementById(id + '-score');
+  if (s) s.textContent = c.right + ' / ' + c.items.length;
+}
+function buildChoice(id){
+  var box = document.getElementById(id), c = CH[id];
+  if (!box || !c) return;
+  c.right = 0;
+  box.innerHTML = c.items.map(function (it, i) {
+    var q = it.q.split('___');
+    var text = q.length > 1 ? q[0] + '<span class="sgap">&nbsp;</span>' + q[1] : it.q;
+    var opts = chShuffle(it.o).map(function (o) {
+      return '<button class="opt" type="button"' + (o === it.o[0] ? ' data-r="1"' : '') + '>' + o + '</button>';
+    }).join('');
+    return '<div class="sline chq" data-i="' + i + '">' +
+      (it.img ? '<img class="fpic" src="' + it.img + '" alt="" loading="lazy" style="border-radius:12px;margin-bottom:10px">' : '') +
+      '<div class="stext"><span class="qn">' + (i + 1) + '</span> ' + text + '</div>' +
+      '<div class="sopts">' + opts + '</div>' +
+      '<div class="why"></div>' +
+      (it.tell ? '<div class="qztell" style="display:none">🗣 ' + it.tell + '</div>' : '') +
+      '</div>';
+  }).join('');
+  chScore(id);
+}
+function initChoice(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt');
+    if (!b || !box.contains(b)) return;
+    var row = b.closest('.sline');
+    if (!row || row.classList.contains('done') || b.classList.contains('no')) return;
+    var c = CH[id], it = c.items[+row.dataset.i], why = row.querySelector('.why');
+    var good = row.querySelector('.opt[data-r]');
+    var gap = row.querySelector('.sgap');
+    if (b !== good && c.mode === 'learn'){
+      b.classList.add('no');
+      if (it.why){ why.textContent = it.why; why.classList.add('on'); }
+      return;
+    }
+    row.classList.add('done');
+    if (b === good){ if (!row.querySelector('.opt.no')) c.right++; }   /* очко — только с первой попытки */
+    else b.classList.add('no');
+    good.classList.add('ok');
+    if (gap) gap.textContent = it.o[0];
+    if (c.mode === 'learn') why.classList.remove('on');
+    else if (b !== good && it.why){ why.textContent = it.why; why.classList.add('on'); }
+    row.querySelectorAll('.opt').forEach(function (x) { if (x !== b && x !== good) x.classList.add('off'); });
+    var t = row.querySelector('.qztell'); if (t) t.style.display = '';
+    chScore(id);
+  });
+}
+/* тык по фразе — она звучит */
+document.addEventListener('click', function (e) {
+  var p = e.target.closest('.phrase');
+  if (!p) return;
+  var en = p.querySelector('.en');
+  say((en || p).textContent);
+});
+
+
+/* ---------- вопросы ---------- */
+CH.cx1 = { mode: 'learn', items: [
+  { q: 'Christmas is ___ than a normal day. Everybody is happy.', o: ['better', 'gooder', 'more good'], why: 'good — особое слово: good → better.' },
+  { q: 'The Christmas tree is ___ than me. It is two metres!', o: ['taller', 'more tall', 'tallest'], why: 'tall — короткое слово: tall → taller. Сравниваем два предмета, поэтому taller than.' },
+  { q: 'This present is ___ than that one. It costs 100 dollars and the other one costs 10.', o: ['more expensive', 'expensiver', 'most expensive'], why: 'expensive — длинное слово: more + слово. Предметов два, поэтому more expensive than.' },
+  { q: 'I think this is ___ Christmas song in the world!', o: ['the best', 'the better', 'the most good'], why: 'Лучшая из всех: good → better → the best. Перед превосходной степенью ставим the.' },
+  { q: 'In December the days are ___ than in July. It gets dark at four o’clock.', o: ['shorter', 'more short', 'shortest'], why: 'short — короткое слово: short → shorter. Два времени года, поэтому shorter than.' },
+  { q: 'Of all the gifts under the tree, this one is ___. It is as big as a TV!', o: ['the biggest', 'bigger', 'the most big'], why: 'Из всех подарков — значит превосходная степень. big → biggest, последняя буква удваивается.' }
+]};
+CH.cxs = { mode: 'learn', items: [
+  { q: 'It is December 24th. Tonight is Christmas ___.', o: ['Eve', 'Day', 'Dream'], why: 'Christmas Eve — «канун Рождества», вечер 24 декабря.' },
+  { q: 'People hang a green plant over the door at Christmas. It is called ___.', o: ['mistletoe', 'a snowman', 'a candle'], why: 'mistletoe — омела, зелёное растение, которое вешают на Рождество.' },
+  { q: 'Mum puts the presents under the ___.', o: ['tree', 'sea', 'river'], why: 'Подарки кладут под ёлку: under the tree.' },
+  { q: 'I will be ___ for Christmas, with my family.', o: ['home', 'house', 'road'], why: 'be home for Christmas — «быть дома на Рождество». После be без предлога: home.' },
+  { q: 'I miss my family. I see them only ___ my dreams.', o: ['in', 'on', 'at'], why: 'in my dreams — «во сне, в моих мечтах».' },
+  { q: 'In my dream there is ___ outside. Everything is white.', o: ['snow', 'sun', 'rain'], why: 'Всё белое — это snow, снег.' }
+]};
+CH.cx2 = { mode: 'learn', items: [
+  { q: '🎧 You use them to listen to music.', o: ['headphones', 'a helmet', 'a mirror'], why: 'headphones — наушники.' },
+  { q: '🧣 You wear it round your neck when it is cold.', o: ['a scarf', 'a hat', 'gloves'], why: 'scarf — шарф. Шапка надевается на голову, перчатки — на руки.' },
+  { q: '🎟️ You need it to go to a concert.', o: ['a ticket', 'a candle', 'a key'], why: 'ticket — билет.' },
+  { q: '📱 You can take photos and send messages with it.', o: ['a phone', 'a candle', 'a book'], why: 'phone — телефон.' },
+  { q: '🧦 You wear them on your feet.', o: ['socks', 'gloves', 'scarves'], why: 'socks — носки. Перчатки (gloves) надевают на руки.' },
+  { q: '🕯️ It gives a little light and smells nice.', o: ['a candle', 'a mirror', 'a spoon'], why: 'candle — свеча.' },
+  { q: '📚 You read it before you go to sleep.', o: ['a book', 'a ball', 'a bag'], why: 'book — книга.' },
+  { q: '🧸 A small child sleeps with it.', o: ['a teddy bear', 'a candle', 'a key'], why: 'teddy bear — плюшевый мишка.' }
+]};
+
+/* ---------- карточки: тяни и рассказывай ---------- */
+var DECK = {
+  d4: { lead: 'Tell me about…', cards: [
+    { e: '🎁', t: 'the best present you ever got' },
+    { e: '😬', t: 'the worst present you ever got' },
+    { e: '🎶', t: 'the best Christmas or winter song' },
+    { e: '🍽️', t: 'the most delicious food on the holiday table' },
+    { e: '🎬', t: 'the funniest film you know' },
+    { e: '🌍', t: 'the most beautiful place you have seen' },
+    { e: '🎤', t: 'the best concert you have been to (or you want to go to)' },
+    { e: '📅', t: 'the best day of this year' }
+  ]},
+  d5: { lead: 'Choose and say why:', cards: [
+    { e: '🎄🎆', t: 'Which is more fun: Christmas or New Year?' },
+    { e: '❄️☀️', t: 'What is better for a holiday: snow or sun?' },
+    { e: '🎁👨‍👩‍👧', t: 'Which is more important: gifts or time with your family?' },
+    { e: '🎉🧳', t: 'Which is more tiring: a party or a long trip?' },
+    { e: '🌃🏙️', t: 'Which is more beautiful: a city in winter or a city in summer?' },
+    { e: '🎁😊', t: 'Which is easier: to give a gift or to get a gift?' },
+    { e: '👧👵', t: 'Who is more excited before Christmas: kids or adults?' }
+  ]}
+};
+function buildDeck(id){
+  var box = document.getElementById(id), d = DECK[id];
+  if (!box || !d) return;
+  d.order = chShuffle(d.cards.map(function (x, i) { return i; })); d.pos = -1;
+  box.innerHTML = '<div class="dcard idle"><div class="de">🃏</div><p>Press <b>Next card</b></p></div>' +
+    '<div class="row-btn"><button class="btn" type="button" data-act="next">Next card ➜</button>' +
+    '<span class="score">' + d.cards.length + ' cards</span></div>';
+}
+function initDeck(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act="next"]'), d = DECK[id];
+    if (!b || !box.contains(b)) return;
+    if (d.pos >= d.order.length - 1){ buildDeck(id); return; }
+    d.pos++;
+    var k = d.cards[d.order[d.pos]], card = box.querySelector('.dcard');
+    card.className = 'dcard flip';
+    card.innerHTML = '<div class="de">' + k.e + '</div><small>' + d.lead + '</small><p>' + k.t + '</p>';
+    box.querySelector('.score').textContent = "Card " + (d.pos + 1) + " of " + d.cards.length;
+    b.textContent = d.pos >= d.order.length - 1 ? '↺ Play again' : 'Next card ➜';
+    say(k.t);
+  });
+}
+
+/* ---------- мемори: картинка и слово ---------- */
+var MEM = { pairs: [['🎁', 'a present'], ['🎄', 'a Christmas tree'], ['❄️', 'snow'], ['🔔', 'a bell'], ['⭐', 'a star'], ['🧦', 'a sock']] };
+var memSt = { first: null, lock: false, moves: 0, found: 0 };
+function buildMem(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  memSt = { first: null, lock: false, moves: 0, found: 0 };
+  var cards = [];
+  MEM.pairs.forEach(function (p, i) { cards.push({ p: i, t: p[0], w: 0 }); cards.push({ p: i, t: p[1], w: 1 }); });
+  box.innerHTML = chShuffle(cards).map(function (c) {
+    return '<button class="mcard" type="button" data-p="' + c.p + '" data-w="' + c.w + '"><span class="mb">❓</span><span class="mf' + (c.w ? ' word' : '') + '">' + c.t + '</span></button>';
+  }).join('');
+  var s = document.getElementById(id + '-score'); if (s) s.textContent = 'Moves: 0';
+}
+function initMem(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.mcard');
+    if (!b || !box.contains(b) || memSt.lock || b.classList.contains('up') || b.classList.contains('got')) return;
+    b.classList.add('up');
+    if (b.dataset.w === '1') say(b.querySelector('.mf').textContent);
+    if (!memSt.first){ memSt.first = b; return; }
+    var a = memSt.first; memSt.first = null; memSt.moves++;
+    var sc = document.getElementById(id + '-score');
+    if (a.dataset.p === b.dataset.p && a.dataset.w !== b.dataset.w){
+      a.classList.add('got'); b.classList.add('got'); memSt.found++;
+      if (sc) sc.textContent = memSt.found === MEM.pairs.length ? '🎉 All pairs in ' + memSt.moves + ' moves!' : 'Moves: ' + memSt.moves;
+    } else {
+      memSt.lock = true; var st = memSt;
+      if (sc) sc.textContent = 'Moves: ' + memSt.moves;
+      setTimeout(function () { a.classList.remove('up'); b.classList.remove('up'); st.lock = false; }, 900);
+    }
+  });
+}
+
+/* ---------- снег в шапке ---------- */
+function makeSnow(){
+  var box = document.getElementById('snow');
+  if (!box) return;
+  var h = '';
+  for (var i = 0; i < 28; i++){
+    h += '<i style="left:' + ((i * 37) % 100) + '%;font-size:' + (10 + (i * 5) % 13) + 'px;animation-duration:' + (7 + (i * 3) % 7) + 's;animation-delay:-' + ((i * 1.7) % 9).toFixed(1) + 's;opacity:' + (0.4 + (i % 5) / 10).toFixed(1) + '">❄</i>';
+  }
+  box.innerHTML = h;
+}
+
+/* ---------- колесо 2027 (из приложения Lexicon Legend, PR 109; тексты — для Артёма, A2) ---------- */
+var WHEEL = { items: [
+  'You will go to a concert of your favourite singer. You will sing every song!',
+  'A new song will come out, and it will be your number one in 2027.',
+  'You will meet Olivia Rodrigo and take a photo together. Yes, really!',
+  'A new season of your favourite series will come out. It will be the best one!',
+  'You will visit a new city and take a hundred beautiful photos.',
+  'A friend will send you a funny message, and you will laugh all day.',
+  'You will get an A in your hardest test. Your mum will be so proud!',
+  'Your friends will plan a surprise party for you. It will be the best party ever!',
+  'You will find money in an old jacket. Time to buy concert tickets!'
+]};
+var WH = { rot: 0, seen: [], cur: null, open: false }, SPIN = false;
+var WBELL = '<path d="M0-20C-13-20-14-5-16 7-17 13-22 15-22 19H22C22 15 17 13 16 7 14-5 13-20 0-20Z" fill="url(#lwGold)"/><path d="M-9-9C-11-3-11 3-12 10" fill="none" stroke="#FFF7D6" stroke-width="3" stroke-linecap="round"/><circle cy="22" r="5" fill="#A86E10"/>';
+function wheelBells(side){
+  return '<svg class="lw-bell ' + side + '" viewBox="-46 -12 92 104" aria-hidden="true"><path d="M0-12V20" stroke="#A3212B" stroke-width="4"/><g transform="translate(-15 47) rotate(20)">' + WBELL + '</g><g transform="translate(15 47) rotate(-20)">' + WBELL + '</g>' +
+    '<path d="M0 20C-12 4-34 4-32 18-30 32-10 30 0 20 12 4 34 4 32 18 30 32 10 30 0 20ZM-2 22-16 46-8 44-4 50 2 24ZM2 22 16 46 8 44 4 50-2 24Z" fill="#D8333F"/><circle cy="20" r="6" fill="#A3212B"/></svg>';
+}
+function wheelLights(){
+  var h = '<svg class="lw-lights" viewBox="0 0 900 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true">', cols = ['#FF6B6B', '#FFD35C', '#6BE3A4', '#7CC4FF'];
+  for (var k = 0; k < 6; k++) h += '<path d="M' + k * 150 + ' 6Q' + (k * 150 + 75) + ' 66 ' + (k + 1) * 150 + ' 6" fill="none" stroke="#2F7D5B" stroke-width="5"/>';
+  for (var n = 0; n < 30; n++){
+    var t = (n % 5 + .5) / 5, x = 150 * (Math.floor(n / 5) + t), y = 6 + 120 * t * (1 - t);
+    h += '<g class="b"><circle cx="' + x + '" cy="' + (y + 11).toFixed(1) + '" r="13" fill="' + cols[n % 4] + '" opacity=".28"/><ellipse cx="' + x + '" cy="' + (y + 11).toFixed(1) + '" rx="5.5" ry="8" fill="' + cols[n % 4] + '"/></g>';
+  }
+  return h + '</svg>';
+}
+function buildWheel(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  var items = WHEEL.items, n = items.length, a = 360 / n, g = WH, r = Math.PI * a / 360;
+  var X = (184 * Math.sin(r)).toFixed(2), Y = (184 * Math.cos(r)).toFixed(2), done = g.seen.length >= n;
+  var sect = ['#B3262E', '#F6E9CF', '#1F6048'], shut = ['#F6E9CF', '#B3262E', '#F2B632'], slat = ['#D9C7A2', '#8E1A22', '#B97F14'];
+  var h = '<div class="ls-wheel" data-wheel="' + id + '">' + wheelLights() + wheelBells('l') + wheelBells('r') +
+    '<svg class="lw-drift" viewBox="0 0 900 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C130 4 250 18 380 36S640 8 760 22 860 34 900 26V64H0Z" fill="#C9DAF5"/><path d="M0 50C160 28 300 34 450 48S720 34 900 46V64H0Z" fill="#fff"/></svg>' +
+    '<div class="lw-disc"><svg class="lw-ptr" viewBox="-30 -26 60 78" aria-hidden="true">' + WBELL + '<path d="M-9 28H9L0 48Z" fill="#fff"/></svg>' +
+    '<svg viewBox="-206 -206 412 412" role="img" aria-label="A wheel with ' + n + ' windows, ' + g.seen.length + ' open"><defs><linearGradient id="lwGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE79A"/><stop offset=".5" stop-color="#F2B632"/><stop offset="1" stop-color="#C07C12"/></linearGradient></defs>' +
+    '<circle r="204" fill="url(#lwGold)"/><circle r="187" fill="#7E1620"/>';
+  for (var q = 0; q < 24; q++) h += '<circle cx="' + (195.5 * Math.sin(q * Math.PI / 12)).toFixed(1) + '" cy="' + (195.5 * Math.cos(q * Math.PI / 12)).toFixed(1) + '" r="4" fill="' + (q % 2 ? '#fff' : '#D8333F') + '"/>';
+  h += '<g class="lw-rot" transform="rotate(' + g.rot.toFixed(2) + ')">';
+  items.forEach(function (x, j) {
+    var c = j % 3, open = g.seen.indexOf(j) >= 0;
+    h += '<g transform="rotate(' + j * a + ')"><path d="M0 0L-' + X + '-' + Y + 'A184 184 0 0 1 ' + X + '-' + Y + 'Z" fill="' + sect[c] + '"/><g class="lw-win' + (open ? ' open' : '') + '" transform="translate(0 -122)">' +
+      '<path d="M-28 33V-8A28 28 0 0 1 28-8V33Z" fill="#fff"/><path d="M-23 29V-8A23 23 0 0 1 23-8V29Z" fill="' + (open ? '#FFD35C' : shut[c]) + '"/>' +
+      (open ? '<path d="M-23 29-35 35V-10L-23-8ZM23 29 35 35V-10L23-8Z" fill="' + shut[c] + '" stroke="' + slat[c] + '"/><path d="M0-15 5-3 18-3 8 5 12 17 0 10-12 17-8 5-18-3-5-3Z" fill="#fff"/>' :
+        '<path d="M-19-9H-4M4-9H19M-19-1H-4M4-1H19M-19 16H-4M4 16H19M-19 23H-4M4 23H19M0-31V29" stroke="' + slat[c] + '" stroke-width="2.5"/><circle cy="7" r="12.5" fill="#fff"/><text class="lw-num" y="12.5" fill="#43170C" data-a="' + j * a + '" transform="rotate(' + (-(g.rot + j * a)).toFixed(2) + ' 0 7)">' + (j + 1) + '</text>') +
+      '<path d="M-33 34C-33 28-20 31-12 30S8 31 16 29 33 28 33 34V39H-33Z" fill="#fff"/></g></g>';
+  });
+  h += '</g><circle r="34" fill="url(#lwGold)"/><path d="M0-25 6-9 23-8 10 3 15 20 0 10-15 20-10 3-23-8-6-9Z" fill="#fff"/></svg></div>' +
+    '<div class="lw-go">' + (done ? '<button class="btn ghost" type="button" data-lswreset="1">↺ Close all the windows</button>' : '<button class="spin" type="button" data-lswheel="1"' + (SPIN ? ' disabled' : '') + '>Spin the wheel</button>') +
+    (g.cur != null ? '<button class="btn ghost" type="button" data-lswopen="1">Read number ' + (g.cur + 1) + ' again</button>' : '') + '</div>';
+  if (g.open) h += '<div class="lw-show"><div class="lw-card"><div class="lw-in" role="status"><b>Number ' + (g.cur + 1) + ' · 2027</b><p>' + items[g.cur] + '</p></div><i class="lw-sh l"></i><i class="lw-sh r"></i></div><button class="btn ghost" type="button" data-lswclose="1">Back to the wheel</button></div>';
+  box.innerHTML = h + '</div>';
+}
+function wheelReveal(id){
+  var w = document.querySelector('[data-wheel="' + id + '"]'), c = w && w.querySelector('.lw-show');
+  if (!c) return;
+  c.classList.add('shut'); w.classList.add('ring'); void c.offsetWidth;
+  setTimeout(function () { c.classList.remove('shut'); }, 500);
+  setTimeout(function () { w.classList.remove('ring'); }, 3000);
+}
+function wheelSpin(id){
+  var n = WHEEL.items.length, a = 360 / n, g = WH, pool = [];
+  for (var j = 0; j < n; j++) if (g.seen.indexOf(j) < 0) pool.push(j);
+  if (SPIN || g.open || !pool.length) return;
+  var win = pool[Math.floor(Math.random() * pool.length)], from = g.rot;
+  /* останавливается не у границы сектора: спорить, что выпало, не придётся */
+  var to = from + 2160 + (((-win * a + (Math.random() - .5) * a * .6 - from) % 360) + 360) % 360;
+  var finish = function () { g.cur = win; g.seen.push(win); g.rot = to % 360; g.open = true; };
+  var w = document.querySelector('[data-wheel="' + id + '"]'), disc = w && w.querySelector('.lw-rot'), ptr = w && w.querySelector('.lw-ptr');
+  if (!disc || !window.requestAnimationFrame){ finish(); buildWheel(id); wheelReveal(id); return; }
+  SPIN = true; w.classList.add('ring'); w.querySelector('.lw-go .spin').disabled = true;
+  var t0 = null, sec = null, kick = 0, nums = w.querySelectorAll('.lw-num');
+  var frame = function (now) {
+    if (t0 == null) t0 = now;
+    var t = Math.min(1, (now - t0) / 6200), rot = from + (to - from) * (1 - Math.pow(1 - t, 3.4)), cell = Math.floor((rot + a / 2) / a);
+    if (cell !== sec){ sec = cell; kick = now; }
+    disc.setAttribute('transform', 'rotate(' + rot.toFixed(2) + ')');
+    [].forEach.call(nums, function (x) { x.setAttribute('transform', 'rotate(' + (-(rot + +x.getAttribute('data-a'))).toFixed(2) + ' 0 7)'); });
+    ptr.style.transform = 'rotate(' + (-20 * Math.max(0, 1 - (now - kick) / 160)).toFixed(1) + 'deg)';
+    if (t < 1){ requestAnimationFrame(frame); return; }
+    setTimeout(function () { SPIN = false; finish(); buildWheel(id); wheelReveal(id); }, 450);
+  };
+  requestAnimationFrame(frame);
+}
+function initWheel(id){
+  var box = document.getElementById(id);
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || !box.contains(b)) return;
+    if (b.dataset.lswheel){ wheelSpin(id); return; }
+    if (b.dataset.lswopen){ if (SPIN) return; WH.open = true; buildWheel(id); wheelReveal(id); return; }
+    if (b.dataset.lswclose){ WH.open = false; buildWheel(id); return; }
+    if (b.dataset.lswreset){ WH.seen = []; WH.cur = null; WH.open = false; buildWheel(id); }
+  });
+}
+/* ---------- конец колеса ---------- */
+
+document.addEventListener('DOMContentLoaded', function(){
+  buildTicks();
+  buildChoice('cx1'); initChoice('cx1');
+  buildChoice('cxs'); initChoice('cxs');
+  buildChoice('cx2'); initChoice('cx2');
+  buildMem('mem1'); initMem('mem1');
+  buildDeck('d4'); initDeck('d4');
+  buildDeck('d5'); initDeck('d5');
+  buildWheel('wheel1'); initWheel('wheel1');
+  makeSnow();
+});
+</script>
+</body>
+</html>
