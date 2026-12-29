@@ -503,6 +503,21 @@ body{background:var(--paper);color:var(--ink)}
 .sc2027 .sp.a{top:12px;left:14px}.sc2027 .sp.b{top:16px;right:16px;animation-delay:-.8s}.sc2027 .sp.c{bottom:14px;left:18px;animation-delay:-1.6s}.sc2027 .sp.d{bottom:18px;right:14px;animation-delay:-.4s}
 @keyframes sc-tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.sc2027,.sc2027 .sp{animation:none}}
+
+/* запись голоса (как в приложении Вари): записать, послушать, отправить учителю */
+.rec{margin:14px 0 22px;padding:14px;border-radius:18px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink)}
+.rec-h{font:800 17px var(--display);margin-bottom:8px}
+.rec-hint{margin:8px 0 0;font-size:14px;opacity:.85}
+.rec .btn{display:inline-block;margin:6px 8px 0 0}
+.rec .btn.go{background:#C2185B;font-size:18px;padding:14px 22px}
+.rec .btn.stop{background:#222;font-size:18px;padding:14px 22px}
+.rec .btn.send{background:#1F6048;font-size:18px;padding:14px 22px}
+.rec audio{display:block;width:100%;margin:8px 0}
+.rec a.btn{text-decoration:none}
+.rec-live{display:flex;align-items:center;gap:10px;font:800 20px var(--display);margin:4px 0}
+.rec-live i{width:14px;height:14px;border-radius:50%;background:#D1274F;animation:rec-pulse 1s ease-in-out infinite}
+@keyframes rec-pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.rec-live i{animation:none}}
 </style>
 </head>
 <body>
@@ -510,7 +525,7 @@ body{background:var(--paper);color:var(--ink)}
   <main id="lesson1" class="lesson active">
     <div class="hero">
       <div class="snow" id="snow"></div>
-      <div class="kicker">Holiday lesson · Second Edition</div>
+      <div class="kicker">Holiday lesson · Do it at home</div>
       <h1>Christmas</h1>
       <p>Games, one song and a wheel that knows your 2027.</p>
       <div class="chips"><span>games</span><span>a song</span><span>speaking</span><span>2027</span></div>
@@ -518,22 +533,23 @@ body{background:var(--paper);color:var(--ink)}
 
     <div class="section">
       <div class="section-head">
-        <div><div class="kicker">Holiday lesson</div><h2>Christmas · Second Edition</h2></div>
-        <span class="time">54 min</span>
+        <div><div class="kicker">Holiday lesson · at home</div><h2>Christmas · Second Edition</h2></div>
+        <span class="time">65 min</span>
       </div>
-      <div class="route"><b>📍 The route for today</b>
-        <span>1 · Start with <b>less</b> → tab <b>Lesson 3</b> (speaking warm-up and comparing)</span>
-        <span>2 · Then here: Warm-up → Tasks 1–7 → Extra → the 2027 wheel</span>
+      <div class="route"><b>🏠 How to do this lesson at home</b>
+        <span>1 · Go in order: Warm-up → Tasks 1–7 → Extra → the 2027 wheel. It is about 65 minutes. You can do half today and half tomorrow.</span>
+        <span>2 · <b>🎙 Speaking tasks</b> have a pink <b>Record</b> button. Press it, speak, then press <b>Stop</b> and listen.</span>
+        <span>3 · Happy? Press <b>📤 Send to my teacher</b> and choose Telegram. Send it before you close the page!</span>
       </div>
 
-      <h3>Warm-up · Holiday talk · 5 min</h3>
-      <div class="task"><b>Take a card and tell me.</b> A few sentences are enough.</div>
+      <h3>Warm-up · Holiday talk · 6 min</h3>
+      <div class="task"><b>Take 3 cards and answer them.</b> Press <b>Next card</b> three times. Say 2–3 sentences for each card.</div>
       <div id="d0" class="deck"></div>
-      <div class="ticks" data-n="7"></div>
+      <div class="rec" data-rec="w0"></div>
 
-      <h3>Task 1 · The song · 10 min</h3>
-      <div class="task"><b>Listen at home before the lesson.</b> Olivia Rodrigo and Jacob Collier sing an old Christmas song:
-        <i>“I’ll Be Home for Christmas”</i>. Your teacher sends it to you. Then do this.</div>
+      <h3>Task 1 · The song · 12 min</h3>
+      <div class="task"><b>Listen first.</b> Your teacher sent you the song: Olivia Rodrigo and Jacob Collier sing an old Christmas song,
+        <i>“I’ll Be Home for Christmas”</i>. Listen two times. Then do this.</div>
       <div class="task"><b>Fill the gap.</b> Words and phrases from the song.</div>
       <div id="cxs"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxs')">Start again</button>
@@ -542,13 +558,14 @@ body{background:var(--paper);color:var(--ink)}
       <div id="cxf"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxf')">Start again</button>
         <span class="score" id="cxf-score"></span></div>
+      <div class="task"><b>Now talk about the song.</b> Choose 2 questions and answer them. Say why!</div>
       <div class="pair">
         <div class="line"><b>Home.</b> Where will you be on New Year’s Eve? Who will be with you?</div>
         <div class="line"><b>Feelings.</b> Is the song happy or sad? Why do you think so?</div>
         <div class="line"><b>Voices.</b> Is it better with a band or with only voices? Why?</div>
         <div class="line"><b>Best song.</b> What is the best winter song for you?</div>
       </div>
-      <div class="ticks" data-n="4"></div>
+      <div class="rec" data-rec="t1"></div>
 
       <h3>Task 2 · Guess the song · 4 min</h3>
       <div class="task"><b>Read the clue and guess the song.</b> A wrong tap shows you why.</div>
@@ -556,28 +573,28 @@ body{background:var(--paper);color:var(--ink)}
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxe')">Start again</button>
         <span class="score" id="cxe-score"></span></div>
 
-      <h3>Task 3 · Don’t say it! · 7 min</h3>
-      <div class="task"><b>Describe the word. Your teacher guesses.</b> You cannot say the words under it! Then swap.</div>
+      <h3>Task 3 · Don’t say it! · 8 min</h3>
+      <div class="task"><b>Describe 3 words.</b> Press <b>Next card</b>. Explain the word in 2–3 sentences, but do not say the words under it! Record yourself. Your teacher will guess your words in the lesson.</div>
       <div id="d3" class="deck"></div>
-      <div class="ticks" data-n="8"></div>
+      <div class="rec" data-rec="t3"></div>
 
-      <h3>Task 4 · Best and worst · 7 min</h3>
-      <div class="task"><b>Take a card and tell me.</b> Use: <i>The best … is … because …</i> or <i>The worst … was … because …</i></div>
+      <h3>Task 4 · Best and worst · 8 min</h3>
+      <div class="task"><b>Take 3 cards and tell me.</b> Use: <i>The best … is … because …</i> or <i>The worst … was … because …</i></div>
       <div id="d4" class="deck"></div>
-      <div class="ticks" data-n="8"></div>
+      <div class="rec" data-rec="t4"></div>
 
-      <h3>Task 5 · Emoji story · 5 min</h3>
-      <div class="task"><b>Look at the emojis and tell a story.</b> Who is there? Where are they? What happens?</div>
+      <h3>Task 5 · Emoji story · 6 min</h3>
+      <div class="task"><b>Look at the emojis and tell a story.</b> Who is there? Where are they? What happens? Say 6–8 sentences.</div>
       <div id="d5" class="deck"></div>
-      <div class="ticks" data-n="6"></div>
+      <div class="rec" data-rec="t5"></div>
 
-      <h3>Task 6 · Never have I ever · 5 min</h3>
-      <div class="task"><b>Take a card.</b> Have you done it? Say <i>I have!</i> and tell the story. If not, say <i>Never!</i></div>
+      <h3>Task 6 · Never have I ever · 6 min</h3>
+      <div class="task"><b>Take 3 cards.</b> Have you done it? Say <i>I have!</i> and tell the story. If not, say <i>Never!</i> and say why.</div>
       <div id="d6" class="deck"></div>
-      <div class="ticks" data-n="8"></div>
+      <div class="rec" data-rec="t6"></div>
 
       <h3>Task 7 · Two truths and a lie · 6 min</h3>
-      <div class="task"><b>Say three sentences about your winter. Two are true. One is a lie.</b> Your teacher guesses which one is the lie. Then swap!</div>
+      <div class="task"><b>Say three sentences about your winter. Two are true. One is a lie.</b> Do not say which one is the lie! Your teacher will guess in the lesson.</div>
       <div class="pair">
         <div class="line"><b>Example.</b> <i>Last winter I went to the mountains. I have a snowman at home. I got a new phone for Christmas.</i></div>
       </div>
@@ -585,20 +602,22 @@ body{background:var(--paper);color:var(--ink)}
         <span>Last winter I…</span><span>At New Year I always…</span><span>I have never…</span>
         <span>My best present was…</span><span>On New Year’s Eve I…</span>
       </div>
-      <div class="ticks" data-n="3"></div>
+      <div class="rec" data-rec="t7"></div>
 
       <h3>Extra · Would you rather?</h3>
+      <div class="task"><b>If you have time:</b> choose 3 questions. Say your choice and why.</div>
       <div class="wordbank">
         <span>go to your favourite singer’s concert or get a new phone?</span><span>spend New Year at the sea or in the snow?</span>
         <span>have a snowball fight or build a big snowman?</span><span>open presents first or give presents first?</span>
         <span>eat only sweets or only pizza for a week?</span><span>travel to a new country at New Year or stay at home with friends?</span>
         <span>meet your favourite singer or win a trip around the world?</span>
       </div>
-      <div class="ticks" data-n="7"></div>
+      <div class="rec" data-rec="x1"></div>
 
       <h3>Finale · Your 2027 wheel · 5 min</h3>
       <div class="task"><b>Spin the wheel. You have 3 spins.</b> Read each message out loud. Do you like it? Say: <i>I want this!</i></div>
       <div id="wheel1"></div>
+      <div class="band hw"><b>Done? 🎉</b> Check that your teacher has all your voice messages. Then send me a screenshot of your 2027 card 📸</div>
 
     </div>
   </main>
@@ -611,21 +630,81 @@ body{background:var(--paper);color:var(--ink)}
 </div>
 
 <script>
-/* устное задание проверяет преподаватель: отмечает верные ответы и видит счёт */
-function buildTicks(){
-  document.querySelectorAll('.ticks').forEach(function(box){
-    var n = parseInt(box.dataset.n, 10) || 0;
-    if (!n || box.dataset.ready) return;
-    var h = '<span class="tlab">Score</span>';
-    for (var i = 1; i <= n; i++) h += '<button class="tick" type="button">' + i + '</button>';
-    box.innerHTML = h + '<span class="tscore">0 / ' + n + '</span>';
-    box.dataset.ready = '1';
-    box.addEventListener('click', function(e){
-      var b = e.target.closest('.tick');
-      if (!b) return;
-      b.classList.toggle('on');
-      box.querySelector('.tscore').textContent =
-        box.querySelectorAll('.tick.on').length + ' / ' + n;
+/* ---------- запись голоса: запись в браузере, послушать, «Поделиться» телефона (Telegram…) или сохранить файлом ---------- */
+var REC = {}, RECT = null;
+function recOK(){ var n = window.navigator; return !!(window.MediaRecorder && n && n.mediaDevices && n.mediaDevices.getUserMedia); }
+function recExt(m){ return /mp4/.test(m) ? 'm4a' : /ogg/.test(m) ? 'ogg' : 'webm'; }
+function recFile(id, m){ return 'christmas-' + id + '.' + recExt(m || ''); }
+function recClock(s){ return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+function recDraw(id){
+  var box = document.querySelector('.rec[data-rec="' + id + '"]');
+  if (!box) return;
+  var r = REC[id] || {}, h = '<div class="rec-h">🎙 Record your answer</div>';
+  if (!recOK()) h += '<p class="rec-hint">Recording does not work in this browser. Record a voice message on your phone and send it to your teacher.</p>';
+  else if (r.state === 'wait') h += '<p class="rec-hint">Allow the microphone to start…</p>';
+  else if (r.state === 'rec') h += '<div class="rec-live"><i></i><span class="rec-clock">0:00</span></div><button class="btn stop" type="button" data-ra="stop">⏹ Stop</button><p class="rec-hint">Recording… speak now.</p>';
+  else if (r.state === 'done'){
+    h += '<audio controls src="' + r.url + '"></audio>' +
+      (navigator.share ? '<button class="btn send" type="button" data-ra="share">📤 Send to my teacher</button>' : '') +
+      '<a class="btn ghost" download="' + recFile(id, r.mime) + '" href="' + r.url + '">⬇ Save the recording</a>' +
+      '<button class="btn ghost" type="button" data-ra="start">↺ Record again</button>' +
+      '<p class="rec-hint">' + (r.note || (navigator.share ? 'Choose Telegram and send it. Send it before you close the page!' : 'Save the recording and send the file to your teacher.')) + '</p>';
+  } else {
+    h += '<button class="btn go" type="button" data-ra="start">🎙 Record</button>' +
+      '<p class="rec-hint">' + (r.state === 'err' ? (r.msg || 'The microphone is not available. Allow it in the browser settings and try again.') : 'Press Record, speak, then press Stop.') + '</p>';
+  }
+  box.innerHTML = h;
+}
+function recStopAll(){ Object.keys(REC).forEach(function (k){ var r = REC[k]; if (r && r.state === 'rec' && r.mr) r.mr.stop(); }); }
+function recStart(id){
+  var cur = REC[id];
+  if (cur && (cur.state === 'wait' || cur.state === 'rec')) return;
+  recStopAll();
+  var got = null, had = cur && cur.state === 'done' ? cur : null;
+  REC[id] = { state: 'wait' }; recDraw(id);
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream){
+    got = stream;
+    var mr = new MediaRecorder(stream), chunks = [], t0 = Date.now();
+    mr.ondataavailable = function (e){ if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = function (){
+      stream.getTracks().forEach(function (t){ t.stop(); });
+      clearInterval(RECT);
+      var mime = mr.mimeType || 'audio/webm', blob = new Blob(chunks, { type: mime });
+      if (had && had.url) URL.revokeObjectURL(had.url);
+      if (!blob.size){ REC[id] = { state: 'err', msg: 'Nothing was recorded. Try again.' }; recDraw(id); return; }
+      REC[id] = { state: 'done', blob: blob, mime: mime, url: URL.createObjectURL(blob) }; recDraw(id);
+    };
+    mr.start(); REC[id] = { state: 'rec', mr: mr }; recDraw(id);
+    clearInterval(RECT);
+    RECT = setInterval(function (){
+      var c = document.querySelector('.rec[data-rec="' + id + '"] .rec-clock');
+      if (c) c.textContent = recClock(Math.floor((Date.now() - t0) / 1000));
+    }, 500);
+  }).catch(function (){
+    if (got) got.getTracks().forEach(function (t){ t.stop(); });
+    REC[id] = had ? { state: 'done', blob: had.blob, mime: had.mime, url: had.url, note: 'The microphone is not available. Allow it in the browser settings and try again.' } : { state: 'err' };
+    recDraw(id);
+  });
+}
+function recShare(id){
+  var r = REC[id];
+  if (!r || !r.blob) return;
+  var f = new File([r.blob], recFile(id, r.mime), { type: r.mime });
+  var fail = function (){ r.note = 'Sharing does not work here. Press “Save the recording” and send the file.'; recDraw(id); };
+  if (!navigator.share || (navigator.canShare && !navigator.canShare({ files: [f] }))){ fail(); return; }
+  navigator.share({ files: [f], title: 'My speaking answer' }).then(function (){}, function (err){ if (!err || err.name !== 'AbortError') fail(); });
+}
+function initRec(){
+  document.querySelectorAll('.rec[data-rec]').forEach(function (box){
+    var id = box.dataset.rec;
+    recDraw(id);
+    box.addEventListener('click', function (e){
+      var b = e.target.closest('[data-ra]');
+      if (!b || !box.contains(b)) return;
+      var a = b.dataset.ra;
+      if (a === 'start') recStart(id);
+      else if (a === 'stop'){ var r = REC[id]; if (r && r.mr) r.mr.stop(); }
+      else if (a === 'share') recShare(id);
     });
   });
 }
@@ -912,7 +991,7 @@ function initWheel(id){
 /* ---------- конец колеса ---------- */
 
 document.addEventListener('DOMContentLoaded', function(){
-  buildTicks();
+  initRec();
   buildChoice('cxs'); initChoice('cxs');
   buildChoice('cxf'); initChoice('cxf');
   buildChoice('cxe'); initChoice('cxe');
