@@ -504,6 +504,11 @@ body{background:var(--paper);color:var(--ink)}
 @keyframes sc-tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.sc2027,.sc2027 .sp{animation:none}}
 
+/* письменный ответ: написать и отправить учителю */
+.wr{margin:14px 0 22px;padding:14px;border-radius:18px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink)}
+.wr textarea{display:block;box-sizing:border-box;width:100%;min-height:130px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#101C45;color:var(--ink);font:inherit;font-size:17px;line-height:1.4;resize:vertical}
+.wr .btn{display:inline-block;margin:8px 8px 0 0}
+.wr .btn.send{background:#1F6048;font-size:18px;padding:14px 22px}
 /* запись голоса (как в приложении Вари): записать, послушать, отправить учителю */
 .rec{margin:14px 0 22px;padding:14px;border-radius:18px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink)}
 .rec-h{font:800 17px var(--display);margin-bottom:8px}
@@ -534,18 +539,19 @@ body{background:var(--paper);color:var(--ink)}
     <div class="section">
       <div class="section-head">
         <div><div class="kicker">Holiday lesson · at home</div><h2>Christmas · Second Edition</h2></div>
-        <span class="time">65 min</span>
+        <span class="time">60 min</span>
       </div>
       <div class="route"><b>🏠 How to do this lesson at home</b>
-        <span>1 · Go in order: Warm-up → Tasks 1–7 → Extra → the 2027 wheel. It is about 65 minutes. If you stop in the middle, send your recordings first.</span>
-        <span>2 · <b>🎙 Speaking tasks</b> have a pink <b>Record</b> button. Press it, speak, then press <b>Stop</b> and listen.</span>
-        <span>3 · Happy? Press <b>📤 Send to my teacher</b> and choose Telegram. Send it before you close the page!</span>
+        <span>1 · Go in order: Warm-up → Tasks 1–7 → Extra → the 2027 wheel. It is about 60 minutes. If you stop in the middle, send your answers first.</span>
+        <span>2 · <b>✍️ Writing</b> (Warm-up, Task 1): write in the box and press <b>Send</b>.</span>
+        <span>3 · <b>🎙 Speaking games</b> (Tasks 3, 5, 7): press the pink <b>Record</b> button, speak, then press <b>Stop</b> and listen.</span>
+        <span>4 · Press <b>📤 Send to my teacher</b> and choose Telegram. Do not close the page before you send!</span>
       </div>
 
       <h3>Warm-up · Holiday talk · 6 min</h3>
-      <div class="task"><b>Take 3 cards and answer them.</b> Press <b>Next card</b> three times. Say 2–3 sentences for each card.</div>
+      <div class="task"><b>Answer 3 cards, one by one.</b> Press <b>Next card</b>, write 1–2 sentences about it, then press <b>Next card</b> again. Start each answer with the card topic, for example: <i>Holiday food: …</i></div>
       <div id="d0" class="deck"></div>
-      <div class="rec" data-rec="w0"></div>
+      <div class="wr" data-wr="w0" data-title="Christmas · Warm-up · Holiday talk" data-ph="Holiday food: …&#10;Winter film: …&#10;January: …"></div>
 
       <h3>Task 1 · The song · 12 min</h3>
       <div class="task"><b>Listen first.</b> Your teacher sent you the song: Olivia Rodrigo and Jacob Collier sing an old Christmas song,
@@ -558,14 +564,14 @@ body{background:var(--paper);color:var(--ink)}
       <div id="cxf"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxf')">Start again</button>
         <span class="score" id="cxf-score"></span></div>
-      <div class="task"><b>Now talk about the song.</b> Choose 2 questions and answer them. Say why!</div>
+      <div class="task"><b>Now write about the song.</b> Choose 2 questions and answer them in 2–3 sentences. Say why! Start with the name: <i>Home: …</i></div>
       <div class="pair">
         <div class="line"><b>Home.</b> Where will you be on New Year’s Eve? Who will be with you?</div>
         <div class="line"><b>Feelings.</b> Is the song happy or sad? Why do you think so?</div>
         <div class="line"><b>Voices.</b> Is it better with a band or with only voices? Why?</div>
         <div class="line"><b>Best song.</b> What is the best winter song for you?</div>
       </div>
-      <div class="rec" data-rec="t1"></div>
+      <div class="wr" data-wr="t1" data-title="Christmas · Task 1 · The song" data-ph="Home: …&#10;Voices: …"></div>
 
       <h3>Task 2 · Guess the song · 4 min</h3>
       <div class="task"><b>Read the clue and guess the song.</b> A wrong tap shows you why.</div>
@@ -578,20 +584,22 @@ body{background:var(--paper);color:var(--ink)}
       <div id="d3" class="deck"></div>
       <div class="rec" data-rec="t3"></div>
 
-      <h3>Task 4 · Best and worst · 8 min</h3>
-      <div class="task"><b>Take 3 cards and tell me.</b> Use: <i>The best … is … because …</i> or <i>The worst … was … because …</i></div>
-      <div id="d4" class="deck"></div>
-      <div class="rec" data-rec="t4"></div>
+      <h3>Task 4 · Best and worst · 5 min</h3>
+      <div class="task"><b>Choose the right word.</b> <i>the oldest</i>, <i>the most interesting</i>… A wrong tap shows you why.</div>
+      <div id="cxb"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxb')">Start again</button>
+        <span class="score" id="cxb-score"></span></div>
 
       <h3>Task 5 · Emoji story · 6 min</h3>
       <div class="task"><b>Look at the emojis and tell a story.</b> Who is there? Where are they? What happens? Say 6–8 sentences.</div>
       <div id="d5" class="deck"></div>
       <div class="rec" data-rec="t5"></div>
 
-      <h3>Task 6 · Never have I ever · 6 min</h3>
-      <div class="task"><b>Take 3 cards.</b> Have you done it? Say <i>I have!</i> and tell the story. If not, say <i>Never!</i> and say why.</div>
-      <div id="d6" class="deck"></div>
-      <div class="rec" data-rec="t6"></div>
+      <h3>Task 6 · Never have I ever · 5 min</h3>
+      <div class="task"><b>Choose the right word.</b> <i>Have you ever…? They have never…</i> A wrong tap shows you why.</div>
+      <div id="cxn"></div>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxn')">Start again</button>
+        <span class="score" id="cxn-score"></span></div>
 
       <h3>Task 7 · Two truths and a lie · 6 min</h3>
       <div class="task"><b>Say three sentences about your winter. Two are true. One is a lie.</b> Do not say which one is the lie! Your teacher will guess in the lesson.</div>
@@ -605,19 +613,18 @@ body{background:var(--paper);color:var(--ink)}
       <div class="rec" data-rec="t7"></div>
 
       <h3>Extra · Would you rather?</h3>
-      <div class="task"><b>If you have time:</b> choose 3 questions. Say your choice and why.</div>
+      <div class="task"><b>Just for fun.</b> Choose 3 questions. What do you choose? Why? Tell your teacher in our lesson!</div>
       <div class="wordbank">
         <span>go to your favourite singer’s concert or get a new phone?</span><span>spend New Year at the sea or in the snow?</span>
         <span>have a snowball fight or build a big snowman?</span><span>open presents first or give presents first?</span>
         <span>eat only sweets or only pizza for a week?</span><span>travel to a new country at New Year or stay at home with friends?</span>
         <span>meet your favourite singer or win a trip around the world?</span>
       </div>
-      <div class="rec" data-rec="x1"></div>
 
       <h3>Finale · Your 2027 wheel · 5 min</h3>
       <div class="task"><b>Spin the wheel. You have 3 spins.</b> Read each message out loud. Do you like it? Say: <i>I want this!</i></div>
       <div id="wheel1"></div>
-      <div class="band hw"><b>Done? 🎉</b> Check that your teacher has all your voice messages. Then send your teacher a screenshot of your 2027 card 📸</div>
+      <div class="band hw"><b>Done? 🎉</b> Send your teacher: your two texts, your three voice messages and a screenshot of your 2027 card 📸</div>
 
     </div>
   </main>
@@ -721,6 +728,44 @@ function initRec(){
   });
 }
 
+/* ---------- письменный ответ: набрать и отправить учителю («Поделиться» телефона, иначе копируем) ---------- */
+var WRK = 'wordDrop.xmas2', WRS = {};
+try { var wrRaw = JSON.parse(localStorage.getItem(WRK) || '{}'); if (wrRaw && typeof wrRaw === 'object') Object.keys(wrRaw).forEach(function (k){ if (typeof wrRaw[k] === 'string') WRS[k] = wrRaw[k]; }); } catch (e) { WRS = {}; }
+function wrSave(){ try { localStorage.setItem(WRK, JSON.stringify(WRS)); return true; } catch (e) { return false; } }
+function wrSay(box, msg){ var s = box.querySelector('.wr-say'); if (s) s.textContent = msg; }
+function wrSend(box){
+  var id = box.dataset.wr, ta = box.querySelector('textarea'), txt = ta.value.trim();
+  if (!txt){ wrSay(box, 'Write your answers first ✍️'); return; }
+  var msg = box.dataset.title + '\n\n' + txt;
+  if (navigator.share){
+    navigator.share({ title: box.dataset.title, text: msg }).then(function (){ wrSay(box, 'Shared ✓'); }, function (err){
+      if (!err || (err.name !== 'AbortError' && err.name !== 'InvalidStateError')) wrCopy(box, msg);
+    });
+    return;
+  }
+  wrCopy(box, msg);
+}
+function wrCopy(box, msg){
+  var ta = box.querySelector('textarea');
+  var manual = function (){ ta.focus(); ta.select(); wrSay(box, 'Select all, copy, and send it to your teacher.'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function (){ wrSay(box, 'Copied ✓ Now paste it in Telegram.'); }, manual);
+  else manual();
+}
+function initWr(){
+  document.querySelectorAll('.wr[data-wr]').forEach(function (box){
+    var id = box.dataset.wr;
+    box.innerHTML = '<div class="rec-h">✍️ Write your answers</div><textarea rows="5" placeholder="' + (box.dataset.ph || '') + '"></textarea>' +
+      '<button class="btn send" type="button">📤 Send to my teacher</button><p class="rec-hint wr-say">Write here, then press Send.</p>';
+    var ta = box.querySelector('textarea');
+    ta.value = WRS[id] || '';
+    ta.addEventListener('input', function (){
+      WRS[id] = ta.value;
+      wrSay(box, wrSave() ? 'Saved on this phone ✓' : 'Could not save here. Send your text before you close the page.');
+    });
+    box.querySelector('.btn.send').addEventListener('click', function (){ wrSend(box); });
+  });
+}
+
 /* ---------- выбор ответа: learn — ошибка объясняет и даёт ещё попытку; quiz — одна попытка ---------- */
 var CH = {};
 function chShuffle(a){
@@ -798,6 +843,22 @@ CH.cxf = { mode: 'learn', items: [
   { q: 'The song is about a person who wants to be at home for Christmas.', o: ['True', 'False'], why: 'Да: в песне человек мечтает оказаться дома на Рождество.' },
   { q: 'Olivia and Jacob shared their version in the summer.', o: ['False', 'True'], why: 'Нет: они показали эту версию в декабре 2025 года, перед Рождеством.' }
 ]};
+CH.cxb = { mode: 'learn', items: [
+  { q: 'This is a very good song. It is ___ song of the year.', o: ['the best', 'the goodest', 'the most good'], why: 'good — better — the best: особая форма, её надо запомнить.' },
+  { q: 'Last year I got a bad present. It was ___ present ever.', o: ['the worst', 'the baddest', 'the most bad'], why: 'bad — worse — the worst: тоже особая форма.' },
+  { q: 'The tree in the square is ___ tree in our city.', o: ['the biggest', 'the most big', 'the bigger'], why: 'Короткое прилагательное: the + -est, а согласная удваивается: big — the biggest.' },
+  { q: 'This film is ___ film I know. I laughed all night!', o: ['the funniest', 'the most funny', 'the funnyest'], why: 'funny — the funniest: -y меняется на -i и добавляется -est. Не «the most funny»: так говорят про длинные слова.' },
+  { q: 'Pizza is ___ food on our holiday table.', o: ['the most delicious', 'the deliciousest', 'the more delicious'], why: 'Длинное прилагательное: the most + прилагательное.' },
+  { q: 'This is ___ place I have ever seen.', o: ['the most beautiful', 'the beautifullest', 'the more beautiful'], why: 'beautiful — длинное слово (3 слога): the most beautiful. Окончания -est у таких слов не бывает.' }
+]};
+CH.cxn = { mode: 'learn', items: [
+  { q: 'Have you ever ___ to a big concert?', o: ['been', 'went', 'be'], why: 'Have you ever + третья форма глагола: be — was — been.' },
+  { q: 'I have ___ got lost in a new city. I always use a map!', o: ['never', 'ever', 'not never'], why: 'I have never… — «я никогда не…». Ever так в утверждении не ставится.' },
+  { q: 'She has ___ a whole season in one night.', o: ['watched', 'watch', 'watching'], why: 'has + третья форма: watched (правильный глагол, окончание -ed).' },
+  { q: 'We have never ___ the same food for a whole week.', o: ['eaten', 'ate', 'eat'], why: 'eat — ate — eaten. После have нужна третья форма: eaten.' },
+  { q: '___ you ever left your homework at home?', o: ['Have', 'Did', 'Are'], why: 'Вопрос «Ты когда-нибудь…?»: Have you ever + третья форма (left — от leave).' },
+  { q: 'He has ___ the bus because he woke up late.', o: ['missed', 'miss', 'missing'], why: 'has + третья форма: missed.' }
+]};
 CH.cxe = { mode: 'learn', items: [
   { q: '🔔🛷 Bells and a sleigh. Which song is it?', o: ['Jingle Bells', 'Silent Night', 'Let It Snow'], why: 'Jingle Bells — «Звените, колокольчики»: колокольчики и сани.' },
   { q: '🌙🤫 A quiet night. Which song is it?', o: ['Silent Night', 'Jingle Bells', 'Last Christmas'], why: 'Silent Night — «Тихая ночь», ночь и тишина.' },
@@ -811,7 +872,7 @@ CH.cxe = { mode: 'learn', items: [
 
 /* ---------- карточки: тяни и рассказывай ---------- */
 var DECK = {
-  d0: { lead: 'Tell me…', cards: [
+  d0: { lead: 'Write about…', cards: [
     { e: '🍽️', t: 'your favourite holiday food' },
     { e: '🎬', t: 'a film you always watch in winter' },
     { e: '🧦', t: 'a family tradition you like' },
@@ -830,16 +891,6 @@ var DECK = {
     { e: '📺', t: 'a series', n: 'Don’t say: watch, episode, TV' },
     { e: '🎶', t: 'a playlist', n: 'Don’t say: song, music, app' }
   ]},
-  d4: { lead: 'Tell me about…', cards: [
-    { e: '🎁', t: 'the best present you ever got' },
-    { e: '😬', t: 'the worst present you ever got' },
-    { e: '🎶', t: 'the best winter song' },
-    { e: '🍽️', t: 'the most delicious food on the holiday table' },
-    { e: '🎬', t: 'the funniest film you know' },
-    { e: '🌍', t: 'the most beautiful place you have seen' },
-    { e: '🎤', t: 'the best concert you have been to (or you want to go to)' },
-    { e: '📅', t: 'the best day of this year' }
-  ]},
   d5: { lead: 'Tell a story:', cards: [
     { e: '✈️🌧️😱🏨', t: 'First… then… in the end…' },
     { e: '🎟️🎶😭❤️', t: 'First… then… in the end…' },
@@ -847,16 +898,6 @@ var DECK = {
     { e: '🚗🌃🎄🤔', t: 'First… then… in the end…' },
     { e: '🛍️🎁😅💸', t: 'First… then… in the end…' },
     { e: '❄️⛷️😂🍫', t: 'First… then… in the end…' }
-  ]},
-  d6: { lead: 'Never have I ever…', cards: [
-    { e: '🎤', t: 'been to a big concert' },
-    { e: '🧭', t: 'got lost in a new city' },
-    { e: '😴', t: 'fallen asleep during a film' },
-    { e: '🍕', t: 'eaten the same food for a whole week' },
-    { e: '📚', t: 'forgotten my homework at home' },
-    { e: '🎁', t: 'got a present I really did not like' },
-    { e: '📱', t: 'watched a whole season in one night' },
-    { e: '🚌', t: 'missed a bus because I woke up late' }
   ]}
 };
 function buildDeck(id){
@@ -1004,10 +1045,13 @@ function initWheel(id){
 
 document.addEventListener('DOMContentLoaded', function(){
   initRec();
+  initWr();
   buildChoice('cxs'); initChoice('cxs');
   buildChoice('cxf'); initChoice('cxf');
+  buildChoice('cxb'); initChoice('cxb');
+  buildChoice('cxn'); initChoice('cxn');
   buildChoice('cxe'); initChoice('cxe');
-  ['d0','d3','d4','d5','d6'].forEach(function (k) { buildDeck(k); initDeck(k); });
+  ['d0','d3','d5'].forEach(function (k) { buildDeck(k); initDeck(k); });
   buildWheel('wheel1'); initWheel('wheel1');
   makeSnow();
 });
