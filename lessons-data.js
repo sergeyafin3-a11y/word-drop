@@ -30,7 +30,7 @@ window.LESSONS = [
   {
     id: 'xmas2',
     title: 'Christmas · Second Edition',
-    sub: 'Games, a song and the 2027 wheel',
+    sub: 'Homework · speak, record, send to your teacher',
     emoji: '🔔',
     file: 'lesson-xmas2.html',
     date: '28 Dec',
