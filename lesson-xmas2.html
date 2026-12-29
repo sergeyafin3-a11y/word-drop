@@ -549,9 +549,9 @@ body{background:var(--paper);color:var(--ink)}
       </div>
 
       <h3>Warm-up · Holiday talk · 6 min</h3>
-      <div class="task"><b>Take 3 cards and answer them.</b> Press <b>Next card</b> three times. Write 1–2 sentences for each card.</div>
+      <div class="task"><b>Answer 3 cards, one by one.</b> Press <b>Next card</b>, write 1–2 sentences about it, then press <b>Next card</b> again. Start each answer with the card topic, for example: <i>Holiday food: …</i></div>
       <div id="d0" class="deck"></div>
-      <div class="wr" data-wr="w0" data-title="Christmas · Warm-up · Holiday talk" data-ph="1. …&#10;2. …&#10;3. …"></div>
+      <div class="wr" data-wr="w0" data-title="Christmas · Warm-up · Holiday talk" data-ph="Holiday food: …&#10;Winter film: …&#10;January: …"></div>
 
       <h3>Task 1 · The song · 12 min</h3>
       <div class="task"><b>Listen first.</b> Your teacher sent you the song: Olivia Rodrigo and Jacob Collier sing an old Christmas song,
@@ -564,14 +564,14 @@ body{background:var(--paper);color:var(--ink)}
       <div id="cxf"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxf')">Start again</button>
         <span class="score" id="cxf-score"></span></div>
-      <div class="task"><b>Now write about the song.</b> Choose 2 questions and answer them in 2–3 sentences. Say why!</div>
+      <div class="task"><b>Now write about the song.</b> Choose 2 questions and answer them in 2–3 sentences. Say why! Start with the name: <i>Home: …</i></div>
       <div class="pair">
         <div class="line"><b>Home.</b> Where will you be on New Year’s Eve? Who will be with you?</div>
         <div class="line"><b>Feelings.</b> Is the song happy or sad? Why do you think so?</div>
         <div class="line"><b>Voices.</b> Is it better with a band or with only voices? Why?</div>
         <div class="line"><b>Best song.</b> What is the best winter song for you?</div>
       </div>
-      <div class="wr" data-wr="t1" data-title="Christmas · Task 1 · The song" data-ph="Question 1: …&#10;Question 2: …"></div>
+      <div class="wr" data-wr="t1" data-title="Christmas · Task 1 · The song" data-ph="Home: …&#10;Voices: …"></div>
 
       <h3>Task 2 · Guess the song · 4 min</h3>
       <div class="task"><b>Read the clue and guess the song.</b> A wrong tap shows you why.</div>
@@ -585,7 +585,7 @@ body{background:var(--paper);color:var(--ink)}
       <div class="rec" data-rec="t3"></div>
 
       <h3>Task 4 · Best and worst · 5 min</h3>
-      <div class="task"><b>Choose the right word.</b> <i>The best</i>, <i>the worst</i>, <i>the biggest</i>… A wrong tap shows you why.</div>
+      <div class="task"><b>Choose the right word.</b> <i>the oldest</i>, <i>the most interesting</i>… A wrong tap shows you why.</div>
       <div id="cxb"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxb')">Start again</button>
         <span class="score" id="cxb-score"></span></div>
@@ -596,7 +596,7 @@ body{background:var(--paper);color:var(--ink)}
       <div class="rec" data-rec="t5"></div>
 
       <h3>Task 6 · Never have I ever · 5 min</h3>
-      <div class="task"><b>Choose the right word.</b> <i>Have you ever…? I have never…</i> A wrong tap shows you why.</div>
+      <div class="task"><b>Choose the right word.</b> <i>Have you ever…? They have never…</i> A wrong tap shows you why.</div>
       <div id="cxn"></div>
       <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxn')">Start again</button>
         <span class="score" id="cxn-score"></span></div>
@@ -731,7 +731,7 @@ function initRec(){
 /* ---------- письменный ответ: набрать и отправить учителю («Поделиться» телефона, иначе копируем) ---------- */
 var WRK = 'wordDrop.xmas2', WRS = {};
 try { var wrRaw = JSON.parse(localStorage.getItem(WRK) || '{}'); if (wrRaw && typeof wrRaw === 'object') Object.keys(wrRaw).forEach(function (k){ if (typeof wrRaw[k] === 'string') WRS[k] = wrRaw[k]; }); } catch (e) { WRS = {}; }
-function wrSave(){ try { localStorage.setItem(WRK, JSON.stringify(WRS)); } catch (e) {} }
+function wrSave(){ try { localStorage.setItem(WRK, JSON.stringify(WRS)); return true; } catch (e) { return false; } }
 function wrSay(box, msg){ var s = box.querySelector('.wr-say'); if (s) s.textContent = msg; }
 function wrSend(box){
   var id = box.dataset.wr, ta = box.querySelector('textarea'), txt = ta.value.trim();
@@ -755,10 +755,13 @@ function initWr(){
   document.querySelectorAll('.wr[data-wr]').forEach(function (box){
     var id = box.dataset.wr;
     box.innerHTML = '<div class="rec-h">✍️ Write your answers</div><textarea rows="5" placeholder="' + (box.dataset.ph || '') + '"></textarea>' +
-      '<button class="btn send" type="button">📤 Send to my teacher</button><p class="rec-hint wr-say">Your text is saved on this phone.</p>';
+      '<button class="btn send" type="button">📤 Send to my teacher</button><p class="rec-hint wr-say">Write here, then press Send.</p>';
     var ta = box.querySelector('textarea');
     ta.value = WRS[id] || '';
-    ta.addEventListener('input', function (){ WRS[id] = ta.value; wrSave(); });
+    ta.addEventListener('input', function (){
+      WRS[id] = ta.value;
+      wrSay(box, wrSave() ? 'Saved on this phone ✓' : 'Could not save here. Send your text before you close the page.');
+    });
     box.querySelector('.btn.send').addEventListener('click', function (){ wrSend(box); });
   });
 }
@@ -844,17 +847,17 @@ CH.cxb = { mode: 'learn', items: [
   { q: 'This is a very good song. It is ___ song of the year.', o: ['the best', 'the goodest', 'the most good'], why: 'good — better — the best: особая форма, её надо запомнить.' },
   { q: 'Last year I got a bad present. It was ___ present ever.', o: ['the worst', 'the baddest', 'the most bad'], why: 'bad — worse — the worst: тоже особая форма.' },
   { q: 'The tree in the square is ___ tree in our city.', o: ['the biggest', 'the most big', 'the bigger'], why: 'Короткое прилагательное: the + -est, а согласная удваивается: big — the biggest.' },
-  { q: 'This film is ___ film I know. I laughed all night!', o: ['the funniest', 'the most funny', 'the funnyest'], why: 'funny — the funniest: -y меняется на -i и добавляется -est.' },
+  { q: 'This film is ___ film I know. I laughed all night!', o: ['the funniest', 'the most funny', 'the funnyest'], why: 'funny — the funniest: -y меняется на -i и добавляется -est. Не «the most funny»: так говорят про длинные слова.' },
   { q: 'Pizza is ___ food on our holiday table.', o: ['the most delicious', 'the deliciousest', 'the more delicious'], why: 'Длинное прилагательное: the most + прилагательное.' },
-  { q: 'This is ___ place I have ever seen.', o: ['the most beautiful', 'the beautifullest', 'the more beautiful'], why: 'Длинное прилагательное: the most beautiful.' }
+  { q: 'This is ___ place I have ever seen.', o: ['the most beautiful', 'the beautifullest', 'the more beautiful'], why: 'beautiful — длинное слово (3 слога): the most beautiful. Окончания -est у таких слов не бывает.' }
 ]};
 CH.cxn = { mode: 'learn', items: [
   { q: 'Have you ever ___ to a big concert?', o: ['been', 'went', 'be'], why: 'Have you ever + третья форма глагола: be — was — been.' },
-  { q: 'I have ___ got lost in a new city. This is my first time!', o: ['never', 'ever', 'not never'], why: 'I have never… — «я никогда не…». Ever так в утверждении не ставится.' },
+  { q: 'I have ___ got lost in a new city. I always use a map!', o: ['never', 'ever', 'not never'], why: 'I have never… — «я никогда не…». Ever так в утверждении не ставится.' },
   { q: 'She has ___ a whole season in one night.', o: ['watched', 'watch', 'watching'], why: 'has + третья форма: watched (правильный глагол, окончание -ed).' },
   { q: 'We have never ___ the same food for a whole week.', o: ['eaten', 'ate', 'eat'], why: 'eat — ate — eaten. После have нужна третья форма: eaten.' },
-  { q: '___ you ever forgotten your homework at home?', o: ['Have', 'Did', 'Are'], why: 'Вопрос «Ты когда-нибудь…?»: Have you ever + третья форма.' },
-  { q: 'He has ___ a bus because he woke up late.', o: ['missed', 'miss', 'missing'], why: 'has + третья форма: missed.' }
+  { q: '___ you ever left your homework at home?', o: ['Have', 'Did', 'Are'], why: 'Вопрос «Ты когда-нибудь…?»: Have you ever + третья форма (left — от leave).' },
+  { q: 'He has ___ the bus because he woke up late.', o: ['missed', 'miss', 'missing'], why: 'has + третья форма: missed.' }
 ]};
 CH.cxe = { mode: 'learn', items: [
   { q: '🔔🛷 Bells and a sleigh. Which song is it?', o: ['Jingle Bells', 'Silent Night', 'Let It Snow'], why: 'Jingle Bells — «Звените, колокольчики»: колокольчики и сани.' },
