@@ -523,6 +523,11 @@ body{background:var(--paper);color:var(--ink)}
 .rec-live i{width:14px;height:14px;border-radius:50%;background:#D1274F;animation:rec-pulse 1s ease-in-out infinite}
 @keyframes rec-pulse{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.rec-live i{animation:none}}
+/* отправить результаты учителю */
+.sendbox{margin:14px 0}
+.sendbox .btn.send{background:#1F6048;color:#fff;font-size:18px;padding:14px 22px}
+.sendbox .say{margin:8px 0 0;font-size:14px;opacity:.9}
+.sendbox textarea{display:block;box-sizing:border-box;width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:15px}
 </style>
 </head>
 <body>
@@ -546,6 +551,7 @@ body{background:var(--paper);color:var(--ink)}
         <span>2 · <b>✍️ Writing</b> (Warm-up, Task 1): write in the box and press <b>Send</b>.</span>
         <span>3 · <b>🎙 Speaking games</b> (Tasks 3, 5, 7): press the pink <b>Record</b> button, speak, then press <b>Stop</b> and listen.</span>
         <span>4 · Press <b>📤 Send to my teacher</b> and choose Telegram. Do not close the page before you send!</span>
+        <span>5 · At the very end (or before you stop) press <b>📤 Send my results</b>: your teacher gets your test scores.</span>
       </div>
 
       <h3>Warm-up · Holiday talk · 6 min</h3>
@@ -558,11 +564,11 @@ body{background:var(--paper);color:var(--ink)}
         <i>“I’ll Be Home for Christmas”</i>. Listen two times. Then do this.</div>
       <div class="task"><b>Fill the gap.</b> Words and phrases from the song.</div>
       <div id="cxs"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxs')">Start again</button>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="restartChoice('cxs')">Start again</button>
         <span class="score" id="cxs-score"></span></div>
       <div class="task"><b>True or false?</b> Facts about the song.</div>
       <div id="cxf"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxf')">Start again</button>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="restartChoice('cxf')">Start again</button>
         <span class="score" id="cxf-score"></span></div>
       <div class="task"><b>Now write about the song.</b> Choose 2 questions and answer them in 2–3 sentences. Say why! Start with the name: <i>Home: …</i></div>
       <div class="pair">
@@ -576,7 +582,7 @@ body{background:var(--paper);color:var(--ink)}
       <h3>Task 2 · Guess the song · 4 min</h3>
       <div class="task"><b>Read the clue and guess the song.</b> A wrong tap shows you why.</div>
       <div id="cxe"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxe')">Start again</button>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="restartChoice('cxe')">Start again</button>
         <span class="score" id="cxe-score"></span></div>
 
       <h3>Task 3 · Don’t say it! · 8 min</h3>
@@ -587,7 +593,7 @@ body{background:var(--paper);color:var(--ink)}
       <h3>Task 4 · Best and worst · 5 min</h3>
       <div class="task"><b>Choose the right word.</b> <i>the oldest</i>, <i>the most interesting</i>… A wrong tap shows you why.</div>
       <div id="cxb"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxb')">Start again</button>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="restartChoice('cxb')">Start again</button>
         <span class="score" id="cxb-score"></span></div>
 
       <h3>Task 5 · Emoji story · 6 min</h3>
@@ -598,7 +604,7 @@ body{background:var(--paper);color:var(--ink)}
       <h3>Task 6 · Never have I ever · 5 min</h3>
       <div class="task"><b>Choose the right word.</b> <i>Have you ever…? They have never…</i> A wrong tap shows you why.</div>
       <div id="cxn"></div>
-      <div class="row-btn"><button class="btn ghost" type="button" onclick="buildChoice('cxn')">Start again</button>
+      <div class="row-btn"><button class="btn ghost" type="button" onclick="restartChoice('cxn')">Start again</button>
         <span class="score" id="cxn-score"></span></div>
 
       <h3>Task 7 · Two truths and a lie · 6 min</h3>
@@ -624,7 +630,8 @@ body{background:var(--paper);color:var(--ink)}
       <h3>Finale · Your 2027 wheel · 5 min</h3>
       <div class="task"><b>Spin the wheel. You have 3 spins.</b> Read each message out loud. Do you like it? Say: <i>I want this!</i></div>
       <div id="wheel1"></div>
-      <div class="band hw"><b>Done? 🎉</b> Send your teacher: your two texts, your three voice messages and a screenshot of your 2027 card 📸</div>
+      <div class="band hw"><b>Done? 🎉</b> 1) Press <b>Send my results</b>: your teacher gets your test scores and your 2027 wheel. 2) Make sure you also sent your two texts and your three voice messages.</div>
+      <div class="sendbox" id="sendbox"><button class="btn send" id="sendres" type="button">📤 Send my results</button><p class="say">Press it before you close the lesson. Choose Telegram.</p></div>
 
     </div>
   </main>
@@ -728,6 +735,55 @@ function initRec(){
   });
 }
 
+/* баллы тестов и колесо запоминаем отдельно: закрыл урок — результат не пропал */
+var RESK = 'wordDrop.xmas2r', RESS = { q: {}, w: [] };
+try {
+  var rr = JSON.parse(localStorage.getItem(RESK) || '{}') || {};
+  Object.keys(rr.q || {}).forEach(function (k){ var x = rr.q[k]; if (x && isFinite(x.r) && isFinite(x.n) && x.n > 0) RESS.q[k] = { r: +x.r, n: +x.n }; });
+  if (Array.isArray(rr.w)) rr.w.forEach(function (j){ if (typeof j === 'number' && j >= 0 && j < 9 && j % 1 === 0 && RESS.w.indexOf(j) < 0 && RESS.w.length < 3) RESS.w.push(j); });
+} catch (e) { RESS = { q: {}, w: [] }; }
+function resSave(){ try { localStorage.setItem(RESK, JSON.stringify(RESS)); } catch (e) {} }
+function resQuiz(id){
+  var box = document.getElementById(id), c = CH[id];
+  if (box && c){ var n = box.querySelectorAll('.sline.done').length; if (n){ RESS.q[id] = { r: c.right, n: n }; resSave(); } }
+}
+function restartChoice(id){ delete RESS.q[id]; resSave(); buildChoice(id); }
+var RESQ = [['cxs', 'Task 1 · Fill the gap'], ['cxf', 'Task 1 · True or false'], ['cxe', 'Task 2 · Guess the song'], ['cxb', 'Task 4 · Best and worst'], ['cxn', 'Task 6 · Never have I ever']];
+function resultsText(){
+  var L = ['Christmas · Second Edition · my results', ''];
+  RESQ.forEach(function (q) {
+    var box = document.getElementById(q[0]), c = CH[q[0]], n = box ? box.querySelectorAll('.sline.done').length : 0, g = RESS.q[q[0]], right = c.right;
+    if (!n && g){ n = g.n; right = g.r; }   /* урок закрывали: берём сохранённое */
+    L.push(q[1] + ': ' + (n ? right + ' / ' + c.items.length + (n < c.items.length ? ' (answered ' + n + ')' : '') : 'not done yet'));
+  });
+  var ws = WH.seen.length ? WH.seen : RESS.w;
+  L.push('', '2027 wheel: ' + (ws.length ? ws.length + ' of ' + MAXSPINS + ' spins' : 'not spun yet'));
+  ws.forEach(function (j, k) { L.push((k + 1) + '. ' + WHEEL.items[j]); });
+  return L.join('\n');
+}
+/* ---------- отправить результаты учителю: «Поделиться» телефона, иначе копируем ---------- */
+function sendResults(){
+  var box = document.getElementById('sendbox'), say = box.querySelector('.say'), msg = resultsText();
+  var old = box.querySelector('textarea'); if (old) box.removeChild(old);
+  say.textContent = '';
+  var manual = function (){
+    var ta = box.querySelector('textarea');
+    if (!ta){ ta = document.createElement('textarea'); ta.readOnly = true; box.appendChild(ta); }
+    ta.value = msg; ta.focus(); ta.select();
+    say.textContent = 'Select all, copy, and send it to your teacher.';
+  };
+  var copy = function (){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function (){ say.textContent = 'Copied ✓ Now paste it in Telegram.'; }, manual);
+    else manual();
+  };
+  if (navigator.share){
+    navigator.share({ title: msg.split('\n')[0], text: msg }).then(function (){ say.textContent = 'Shared ✓'; }, function (err){
+      if (!err || (err.name !== 'AbortError' && err.name !== 'InvalidStateError')) copy();
+    });
+    return;
+  }
+  copy();
+}
 /* ---------- письменный ответ: набрать и отправить учителю («Поделиться» телефона, иначе копируем) ---------- */
 var WRK = 'wordDrop.xmas2', WRS = {};
 try { var wrRaw = JSON.parse(localStorage.getItem(WRK) || '{}'); if (wrRaw && typeof wrRaw === 'object') Object.keys(wrRaw).forEach(function (k){ if (typeof wrRaw[k] === 'string') WRS[k] = wrRaw[k]; }); } catch (e) { WRS = {}; }
@@ -823,6 +879,7 @@ function initChoice(id){
     row.querySelectorAll('.opt').forEach(function (x) { if (x !== b && x !== good) x.classList.add('off'); });
     var t = row.querySelector('.qztell'); if (t) t.style.display = '';
     chScore(id);
+    resQuiz(id);
   });
 }
 
@@ -1012,7 +1069,7 @@ function wheelSpin(id){
   var win = pool[Math.floor(Math.random() * pool.length)], from = g.rot;
   /* останавливается не у границы сектора: спорить, что выпало, не придётся */
   var to = from + 2160 + (((-win * a + (Math.random() - .5) * a * .6 - from) % 360) + 360) % 360;
-  var finish = function () { g.cur = win; g.seen.push(win); g.rot = to % 360; g.open = true; };
+  var finish = function () { g.cur = win; g.seen.push(win); g.rot = to % 360; g.open = true; RESS.w = g.seen.slice(); resSave(); };
   var w = document.querySelector('[data-wheel="' + id + '"]'), disc = w && w.querySelector('.lw-rot'), ptr = w && w.querySelector('.lw-ptr');
   if (!disc || !window.requestAnimationFrame){ finish(); buildWheel(id); wheelReveal(id); return; }
   SPIN = true; w.classList.add('ring'); w.querySelector('.lw-go .spin').disabled = true;
@@ -1038,7 +1095,7 @@ function initWheel(id){
     if (b.dataset.lswheel){ wheelSpin(id); return; }
     if (b.dataset.lswopen){ if (SPIN) return; WH.open = true; buildWheel(id); wheelReveal(id); return; }
     if (b.dataset.lswclose){ WH.open = false; buildWheel(id); return; }
-    if (b.dataset.lswreset){ WH.seen = []; WH.cur = null; WH.open = false; buildWheel(id); }
+    if (b.dataset.lswreset){ WH.seen = []; WH.cur = null; WH.open = false; RESS.w = []; resSave(); buildWheel(id); }
   });
 }
 /* ---------- конец колеса ---------- */
@@ -1046,12 +1103,14 @@ function initWheel(id){
 document.addEventListener('DOMContentLoaded', function(){
   initRec();
   initWr();
+  document.getElementById('sendres').addEventListener('click', sendResults);
   buildChoice('cxs'); initChoice('cxs');
   buildChoice('cxf'); initChoice('cxf');
   buildChoice('cxb'); initChoice('cxb');
   buildChoice('cxn'); initChoice('cxn');
   buildChoice('cxe'); initChoice('cxe');
   ['d0','d3','d5'].forEach(function (k) { buildDeck(k); initDeck(k); });
+  WH.seen = RESS.w.slice();
   buildWheel('wheel1'); initWheel('wheel1');
   makeSnow();
 });
