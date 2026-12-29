@@ -523,6 +523,11 @@ body{background:var(--paper);color:var(--ink)}
 .rec-live i{width:14px;height:14px;border-radius:50%;background:#D1274F;animation:rec-pulse 1s ease-in-out infinite}
 @keyframes rec-pulse{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.rec-live i{animation:none}}
+/* отправить результаты учителю */
+.sendbox{margin:14px 0}
+.sendbox .btn.send{background:#1F6048;color:#fff;font-size:18px;padding:14px 22px}
+.sendbox .say{margin:8px 0 0;font-size:14px;opacity:.9}
+.sendbox textarea{display:block;box-sizing:border-box;width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:15px}
 </style>
 </head>
 <body>
@@ -624,7 +629,8 @@ body{background:var(--paper);color:var(--ink)}
       <h3>Finale · Your 2027 wheel · 5 min</h3>
       <div class="task"><b>Spin the wheel. You have 3 spins.</b> Read each message out loud. Do you like it? Say: <i>I want this!</i></div>
       <div id="wheel1"></div>
-      <div class="band hw"><b>Done? 🎉</b> Send your teacher: your two texts, your three voice messages and a screenshot of your 2027 card 📸</div>
+      <div class="band hw"><b>Done? 🎉</b> 1) Press <b>Send my results</b>: your teacher gets your test scores and your 2027 wheel. 2) Make sure you also sent your two texts and your three voice messages.</div>
+      <div class="sendbox" id="sendbox"><button class="btn send" id="sendres" type="button">📤 Send my results</button><p class="say">Press it when you finish. Choose Telegram.</p></div>
 
     </div>
   </main>
@@ -728,6 +734,38 @@ function initRec(){
   });
 }
 
+var RESQ = [['cxs', 'Task 1 · Fill the gap'], ['cxf', 'Task 1 · True or false'], ['cxe', 'Task 2 · Guess the song'], ['cxb', 'Task 4 · Best and worst'], ['cxn', 'Task 6 · Never have I ever']];
+function resultsText(){
+  var L = ['Christmas · Second Edition · my results', ''];
+  RESQ.forEach(function (q) {
+    var box = document.getElementById(q[0]), c = CH[q[0]], n = box ? box.querySelectorAll('.sline.done').length : 0;
+    L.push(q[1] + ': ' + (n ? c.right + ' / ' + c.items.length + (n < c.items.length ? ' (answered ' + n + ')' : '') : 'not done yet'));
+  });
+  L.push('', '2027 wheel: ' + (WH.seen.length ? WH.seen.length + ' of ' + MAXSPINS + ' spins' : 'not spun yet'));
+  WH.seen.forEach(function (j, k) { L.push((k + 1) + '. ' + WHEEL.items[j]); });
+  return L.join('\n');
+}
+/* ---------- отправить результаты учителю: «Поделиться» телефона, иначе копируем ---------- */
+function sendResults(){
+  var box = document.getElementById('sendbox'), say = box.querySelector('.say'), msg = resultsText();
+  var manual = function (){
+    var ta = box.querySelector('textarea');
+    if (!ta){ ta = document.createElement('textarea'); ta.readOnly = true; box.appendChild(ta); }
+    ta.value = msg; ta.focus(); ta.select();
+    say.textContent = 'Select all, copy, and send it to your teacher.';
+  };
+  var copy = function (){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function (){ say.textContent = 'Copied ✓ Now paste it in Telegram.'; }, manual);
+    else manual();
+  };
+  if (navigator.share){
+    navigator.share({ title: msg.split('\n')[0], text: msg }).then(function (){ say.textContent = 'Shared ✓'; }, function (err){
+      if (!err || (err.name !== 'AbortError' && err.name !== 'InvalidStateError')) copy();
+    });
+    return;
+  }
+  copy();
+}
 /* ---------- письменный ответ: набрать и отправить учителю («Поделиться» телефона, иначе копируем) ---------- */
 var WRK = 'wordDrop.xmas2', WRS = {};
 try { var wrRaw = JSON.parse(localStorage.getItem(WRK) || '{}'); if (wrRaw && typeof wrRaw === 'object') Object.keys(wrRaw).forEach(function (k){ if (typeof wrRaw[k] === 'string') WRS[k] = wrRaw[k]; }); } catch (e) { WRS = {}; }
@@ -1046,6 +1084,7 @@ function initWheel(id){
 document.addEventListener('DOMContentLoaded', function(){
   initRec();
   initWr();
+  document.getElementById('sendres').addEventListener('click', sendResults);
   buildChoice('cxs'); initChoice('cxs');
   buildChoice('cxf'); initChoice('cxf');
   buildChoice('cxb'); initChoice('cxb');

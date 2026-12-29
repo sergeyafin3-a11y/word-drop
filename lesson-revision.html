@@ -467,6 +467,12 @@ body{background:var(--paper);color:var(--ink)}
 .hero > .kicker,.hero > h1,.hero > p,.hero > .chips{position:relative;z-index:1}
 .topnav{display:none}
 
+
+/* отправить результаты учителю */
+.sendbox{margin:14px 0}
+.sendbox .btn.send{background:#1F6048;color:#fff;font-size:18px;padding:14px 22px}
+.sendbox .say{margin:8px 0 0;font-size:14px;opacity:.9}
+.sendbox textarea{display:block;box-sizing:border-box;width:100%;min-height:150px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:15px}
 </style>
 </head>
 <body>
@@ -488,7 +494,8 @@ body{background:var(--paper);color:var(--ink)}
       <div class="nostore" id="nostore">⚠️ This browser cannot save your answers. Do each task in one go.</div>
       <div class="ov" id="ov"></div>
       <div id="rvbox"></div>
-      <div class="band hw">Send me 📸 a screenshot of your Final check score.</div>
+      <div class="band hw"><b>Finished?</b> Press <b>Send my results</b> and choose Telegram. Your teacher gets all your scores. No screenshot needed.</div>
+      <div class="sendbox" id="sendbox"><button class="btn send" id="sendres" type="button">📤 Send my results</button><p class="say">Press it any time: it sends what you have done so far.</p></div>
       <div class="row-btn"><button class="btn ghost" type="button" id="wipe">Erase all my answers</button></div>
     </div>
   </main>
@@ -627,6 +634,46 @@ function goTo(id){
   var t = (el && el.previousElementSibling && el.previousElementSibling.previousElementSibling) || el;
   if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+function resultsText(){
+  var bs = blocks(), L = ['Big Revision · my results', ''], fin = null;
+  bs.forEach(function (b) {
+    var d = ST.done[b.id], name = b.final ? 'Final check' : 'Task ' + b.num + ' · ' + b.name;
+    L.push(name + ': ' + (d ? d.s + ' / ' + d.t : 'not done yet'));
+    if (b.final) fin = b;
+  });
+  if (fin && ST.done[fin.id]){
+    var by = {}, order = [];
+    fin.items.forEach(function (it) {
+      if (!by[it.sec]){ by[it.sec] = { g: 0, t: 0 }; order.push(it.sec); }
+      by[it.sec].t++;
+      if (ST.sel[qid(fin, it)] === it.o[0]) by[it.sec].g++;
+    });
+    L.push('', 'Final check by topic:');
+    order.forEach(function (n) { L.push(n + ': ' + by[n].g + ' / ' + by[n].t); });
+  }
+  return L.join('\n');
+}
+/* ---------- отправить результаты учителю: «Поделиться» телефона, иначе копируем ---------- */
+function sendResults(){
+  var box = document.getElementById('sendbox'), say = box.querySelector('.say'), msg = resultsText();
+  var manual = function (){
+    var ta = box.querySelector('textarea');
+    if (!ta){ ta = document.createElement('textarea'); ta.readOnly = true; box.appendChild(ta); }
+    ta.value = msg; ta.focus(); ta.select();
+    say.textContent = 'Select all, copy, and send it to your teacher.';
+  };
+  var copy = function (){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function (){ say.textContent = 'Copied ✓ Now paste it in Telegram.'; }, manual);
+    else manual();
+  };
+  if (navigator.share){
+    navigator.share({ title: msg.split('\n')[0], text: msg }).then(function (){ say.textContent = 'Shared ✓'; }, function (err){
+      if (!err || (err.name !== 'AbortError' && err.name !== 'InvalidStateError')) copy();
+    });
+    return;
+  }
+  copy();
+}
 function init(){
   stLoad();
   var bs = blocks(), html = '';
@@ -677,6 +724,7 @@ function init(){
       goTo(next.id);
     } else if (r){ e.preventDefault(); goTo(r.dataset.go); }
   });
+  document.getElementById('sendres').addEventListener('click', sendResults);
   document.getElementById('wipe').addEventListener('click', function () {
     if (!window.confirm('Erase all your answers in Big Revision? This cannot be undone.')) return;
     ST.sel = {}; ST.done = {}; stSave(); bs.forEach(buildBlock); overview();
