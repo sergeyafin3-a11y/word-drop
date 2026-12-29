@@ -495,7 +495,7 @@ body{background:var(--paper);color:var(--ink)}
       <div class="ov" id="ov"></div>
       <div id="rvbox"></div>
       <div class="band hw"><b>Finished?</b> Press <b>Send my results</b> and choose Telegram. Your teacher gets all your scores. No screenshot needed.</div>
-      <div class="sendbox" id="sendbox"><button class="btn send" id="sendres" type="button">📤 Send my results</button><p class="say">Press it any time: it sends what you have done so far.</p></div>
+      <div class="sendbox" id="sendbox"><button class="btn send" id="sendres" type="button">📤 Send my results</button><p class="say">Press it before you close the lesson. It sends what you have done so far.</p></div>
       <div class="row-btn"><button class="btn ghost" type="button" id="wipe">Erase all my answers</button></div>
     </div>
   </main>
@@ -637,8 +637,8 @@ function goTo(id){
 function resultsText(){
   var bs = blocks(), L = ['Big Revision · my results', ''], fin = null;
   bs.forEach(function (b) {
-    var d = ST.done[b.id], name = b.final ? 'Final check' : 'Task ' + b.num + ' · ' + b.name;
-    L.push(name + ': ' + (d ? d.s + ' / ' + d.t : 'not done yet'));
+    var d = ST.done[b.id], a = answered(b), name = b.final ? 'Final check' : 'Task ' + b.num + ' · ' + b.name;
+    L.push(name + ': ' + (d ? d.s + ' / ' + d.t : a ? 'answered ' + a + ' / ' + b.items.length + ', not checked yet' : 'not done yet'));
     if (b.final) fin = b;
   });
   if (fin && ST.done[fin.id]){
@@ -656,6 +656,8 @@ function resultsText(){
 /* ---------- отправить результаты учителю: «Поделиться» телефона, иначе копируем ---------- */
 function sendResults(){
   var box = document.getElementById('sendbox'), say = box.querySelector('.say'), msg = resultsText();
+  var old = box.querySelector('textarea'); if (old) box.removeChild(old);
+  say.textContent = '';
   var manual = function (){
     var ta = box.querySelector('textarea');
     if (!ta){ ta = document.createElement('textarea'); ta.readOnly = true; box.appendChild(ta); }
