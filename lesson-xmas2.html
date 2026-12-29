@@ -537,7 +537,7 @@ body{background:var(--paper);color:var(--ink)}
         <span class="time">65 min</span>
       </div>
       <div class="route"><b>🏠 How to do this lesson at home</b>
-        <span>1 · Go in order: Warm-up → Tasks 1–7 → Extra → the 2027 wheel. It is about 65 minutes. You can do half today and half tomorrow.</span>
+        <span>1 · Go in order: Warm-up → Tasks 1–7 → Extra → the 2027 wheel. It is about 65 minutes. If you stop in the middle, send your recordings first.</span>
         <span>2 · <b>🎙 Speaking tasks</b> have a pink <b>Record</b> button. Press it, speak, then press <b>Stop</b> and listen.</span>
         <span>3 · Happy? Press <b>📤 Send to my teacher</b> and choose Telegram. Send it before you close the page!</span>
       </div>
@@ -617,7 +617,7 @@ body{background:var(--paper);color:var(--ink)}
       <h3>Finale · Your 2027 wheel · 5 min</h3>
       <div class="task"><b>Spin the wheel. You have 3 spins.</b> Read each message out loud. Do you like it? Say: <i>I want this!</i></div>
       <div id="wheel1"></div>
-      <div class="band hw"><b>Done? 🎉</b> Check that your teacher has all your voice messages. Then send me a screenshot of your 2027 card 📸</div>
+      <div class="band hw"><b>Done? 🎉</b> Check that your teacher has all your voice messages. Then send your teacher a screenshot of your 2027 card 📸</div>
 
     </div>
   </main>
@@ -631,7 +631,7 @@ body{background:var(--paper);color:var(--ink)}
 
 <script>
 /* ---------- запись голоса: запись в браузере, послушать, «Поделиться» телефона (Telegram…) или сохранить файлом ---------- */
-var REC = {}, RECT = null;
+var REC = {};
 function recOK(){ var n = window.navigator; return !!(window.MediaRecorder && n && n.mediaDevices && n.mediaDevices.getUserMedia); }
 function recExt(m){ return /mp4/.test(m) ? 'm4a' : /ogg/.test(m) ? 'ogg' : 'webm'; }
 function recFile(id, m){ return 'christmas-' + id + '.' + recExt(m || ''); }
@@ -646,9 +646,9 @@ function recDraw(id){
   else if (r.state === 'done'){
     h += '<audio controls src="' + r.url + '"></audio>' +
       (navigator.share ? '<button class="btn send" type="button" data-ra="share">📤 Send to my teacher</button>' : '') +
-      '<a class="btn ghost" download="' + recFile(id, r.mime) + '" href="' + r.url + '">⬇ Save the recording</a>' +
+      (!navigator.share || r.failed ? '<a class="btn ghost" download="' + recFile(id, r.mime) + '" href="' + r.url + '">⬇ Save the recording</a>' : '') +
       '<button class="btn ghost" type="button" data-ra="start">↺ Record again</button>' +
-      '<p class="rec-hint">' + (r.note || (navigator.share ? 'Choose Telegram and send it. Send it before you close the page!' : 'Save the recording and send the file to your teacher.')) + '</p>';
+      '<p class="rec-hint">' + (r.note || (navigator.share ? 'Choose Telegram and send it. Do not close the page before you send it!' : 'Save the recording and send the file to your teacher.')) + '</p>';
   } else {
     h += '<button class="btn go" type="button" data-ra="start">🎙 Record</button>' +
       '<p class="rec-hint">' + (r.state === 'err' ? (r.msg || 'The microphone is not available. Allow it in the browser settings and try again.') : 'Press Record, speak, then press Stop.') + '</p>';
@@ -659,8 +659,9 @@ function recStopAll(){ Object.keys(REC).forEach(function (k){ var r = REC[k]; if
 function recStart(id){
   var cur = REC[id];
   if (cur && (cur.state === 'wait' || cur.state === 'rec')) return;
+  if (Object.keys(REC).some(function (k){ return REC[k] && REC[k].state === 'wait'; })) return;   /* микрофон ещё включается */
   recStopAll();
-  var got = null, had = cur && cur.state === 'done' ? cur : null;
+  var got = null, tm = null, had = cur && cur.state === 'done' ? cur : null;
   REC[id] = { state: 'wait' }; recDraw(id);
   navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream){
     got = stream;
@@ -668,19 +669,22 @@ function recStart(id){
     mr.ondataavailable = function (e){ if (e.data && e.data.size) chunks.push(e.data); };
     mr.onstop = function (){
       stream.getTracks().forEach(function (t){ t.stop(); });
-      clearInterval(RECT);
-      var mime = mr.mimeType || 'audio/webm', blob = new Blob(chunks, { type: mime });
+      clearInterval(tm);
+      var mime = mr.mimeType || (chunks[0] && chunks[0].type) || 'audio/mp4', blob = new Blob(chunks, { type: mime });
+      if (!blob.size){   /* пусто: прежняя хорошая запись не пропадает */
+        REC[id] = had ? { state: 'done', blob: had.blob, mime: had.mime, url: had.url, note: 'Nothing was recorded. Your first recording is still here.' } : { state: 'err', msg: 'Nothing was recorded. Try again.' };
+        recDraw(id); return;
+      }
       if (had && had.url) URL.revokeObjectURL(had.url);
-      if (!blob.size){ REC[id] = { state: 'err', msg: 'Nothing was recorded. Try again.' }; recDraw(id); return; }
       REC[id] = { state: 'done', blob: blob, mime: mime, url: URL.createObjectURL(blob) }; recDraw(id);
     };
     mr.start(); REC[id] = { state: 'rec', mr: mr }; recDraw(id);
-    clearInterval(RECT);
-    RECT = setInterval(function (){
+    tm = setInterval(function (){
       var c = document.querySelector('.rec[data-rec="' + id + '"] .rec-clock');
       if (c) c.textContent = recClock(Math.floor((Date.now() - t0) / 1000));
     }, 500);
   }).catch(function (){
+    clearInterval(tm);
     if (got) got.getTracks().forEach(function (t){ t.stop(); });
     REC[id] = had ? { state: 'done', blob: had.blob, mime: had.mime, url: had.url, note: 'The microphone is not available. Allow it in the browser settings and try again.' } : { state: 'err' };
     recDraw(id);
@@ -689,10 +693,18 @@ function recStart(id){
 function recShare(id){
   var r = REC[id];
   if (!r || !r.blob) return;
+  if (r.sharing) return;   /* двойной тап не открывает меню дважды */
   var f = new File([r.blob], recFile(id, r.mime), { type: r.mime });
-  var fail = function (){ r.note = 'Sharing does not work here. Press “Save the recording” and send the file.'; recDraw(id); };
+  var fail = function (){ r.failed = true; r.note = 'Sharing does not work here. Press “Save the recording” and send the file.'; recDraw(id); };
   if (!navigator.share || (navigator.canShare && !navigator.canShare({ files: [f] }))){ fail(); return; }
-  navigator.share({ files: [f], title: 'My speaking answer' }).then(function (){}, function (err){ if (!err || err.name !== 'AbortError') fail(); });
+  r.sharing = true;
+  navigator.share({ files: [f], title: 'My speaking answer' }).then(function (){
+    r.sharing = false; r.note = 'Shared ✓ If you want, you can share it again.'; recDraw(id);
+  }, function (err){
+    r.sharing = false;
+    if (err && (err.name === 'AbortError' || err.name === 'InvalidStateError')) return;
+    fail();
+  });
 }
 function initRec(){
   document.querySelectorAll('.rec[data-rec]').forEach(function (box){
